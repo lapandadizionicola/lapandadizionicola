@@ -1200,7 +1200,7 @@ main {
 
 .collab-section {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.2rem 1.5rem;
   padding-top: 0;
   padding-bottom: 5rem;
@@ -1241,6 +1241,15 @@ main {
   transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
 }
 
+.collab-card-main {
+  border-color: rgba(107,155,90,0.3);
+  box-shadow: 0 18px 52px rgba(30,48,31,0.1), 0 0 0 2px rgba(107,155,90,0.06);
+}
+
+.collab-card-main .collab-label {
+  color: #4f763f;
+}
+
 .collab-card:hover,
 .collab-card:focus-visible {
   transform: translateY(-4px);
@@ -1269,9 +1278,40 @@ main {
   object-fit: contain;
 }
 
+.collab-home-monogram,
+.collab-object-monogram {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(107,155,90,0.25);
+  background:
+    radial-gradient(circle at 50% 40%, rgba(143,191,122,0.22), transparent 70%),
+    var(--accent-soft);
+  color: var(--accent-hover);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.collab-home-monogram {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 16px;
+  font-size: 1.05rem;
+}
+
 .collab-home-logo {
   object-fit: contain;
   padding: 0.2rem;
+}
+
+.collab-home-evo-logo,
+.collab-object-evo-logo {
+  border-color: #1f1f1f;
+  background: #1f1f1f;
+}
+
+.collab-object-evo-logo {
+  padding: 0.35rem;
 }
 
 .collab-mark {
@@ -1356,6 +1396,10 @@ main {
   padding-bottom: 5rem;
 }
 
+.collab-story-main {
+  scroll-margin-top: 5.5rem;
+}
+
 .collab-story-intro {
   max-width: 760px;
   margin-bottom: 1.75rem;
@@ -1410,6 +1454,13 @@ main {
 .collab-object-logo {
   object-fit: contain;
   padding: 0.45rem;
+}
+
+.collab-object-monogram {
+  width: 9rem;
+  height: 7rem;
+  border-radius: 16px;
+  font-size: 2rem;
 }
 
 .collab-object::-webkit-details-marker {
@@ -1605,14 +1656,16 @@ main {
   }
 
   .collab-object-image,
-  .collab-object-logo {
+  .collab-object-logo,
+  .collab-object-monogram {
     width: 100%;
     height: 12rem;
     flex-basis: 100%;
     border-radius: 15px;
   }
 
-  .collab-object-logo {
+  .collab-object-logo,
+  .collab-object-monogram {
     height: 8rem;
   }
 
