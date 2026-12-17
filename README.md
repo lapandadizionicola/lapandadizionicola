@@ -6,7 +6,7 @@ Sito multi-pagina per la pagina TikTok **@lapandadizionicola**.
 
 ```
 lapanda-site/
-├── index.html          ← Home + profilo TikTok integrato
+├── index.html          ← Home + profilo TikTok integratot
 ├── bio.html            ← Storia e bio
 ├── modifiche.html      ← Pezzi e modifiche
 ├── galleria.html       ← Gallery fotografica con carosello
