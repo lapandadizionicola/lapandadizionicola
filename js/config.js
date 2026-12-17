@@ -1,3 +1,5 @@
-// Project Settings > API. Usa SOLO la chiave publishable/anon, mai la secret/service_role.
-window.PANDA = { url: '', key: '' };
-window.db = PANDA.url && PANDA.key && window.supabase ? supabase.createClient(PANDA.url, PANDA.key) : null;
+// Inserisci le chiavi pubbliche del progetto Supabase. Non inserire MAI la service_role key.
+window.PANDA_CONFIG = {
+  supabaseUrl: "https://TUO-PROGETTO.supabase.co",
+  supabaseAnonKey: "TUA_SUPABASE_ANON_KEY"
+};

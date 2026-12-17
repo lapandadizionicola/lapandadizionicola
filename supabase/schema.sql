@@ -1,42 +1,69 @@
--- Esegui tutto in Supabase > SQL Editor (una volta sola)
-create table public.staff (user_id uuid primary key references auth.users on delete cascade);
-create function public.is_staff() returns boolean language sql security definer set search_path='' stable
-as $$ select exists(select 1 from public.staff where user_id = auth.uid()) $$;
 
-create table public.notizie (id bigint generated always as identity primary key,
-  titolo text not null, testo text not null, immagine text, pubblicato boolean not null default true, creato timestamptz not null default now());
-create table public.collaboratori (id bigint generated always as identity primary key,
-  nome text not null, descrizione text not null, prodotto text, logo text, link text, pubblicato boolean not null default true, creato timestamptz not null default now());
-create table public.video (id bigint generated always as identity primary key,
-  titolo text not null, url text not null check (url ~ '^https://(www\.)?tiktok\.com/.+/video/[0-9]+'), pubblicato boolean not null default true, creato timestamptz not null default now());
-create table public.modifiche (id bigint generated always as identity primary key,
-  titolo text not null, descrizione text not null, immagine text, link text, pubblicato boolean not null default true, creato timestamptz not null default now());
-create table public.messaggi (id bigint generated always as identity primary key,
-  nome text not null check (char_length(nome) between 1 and 80),
-  email text not null check (char_length(email) between 5 and 120),
-  messaggio text not null check (char_length(messaggio) between 1 and 2000), creato timestamptz not null default now());
+-- Esegui tutto nel Supabase SQL Editor.
+create extension if not exists pgcrypto;
+create table if not exists public.profiles (
+ id uuid primary key references auth.users(id) on delete cascade,
+ display_name text,
+ role text not null default 'staff' check (role in ('owner','staff')),
+ created_at timestamptz not null default now()
+);
+create or replace function public.is_staff()
+returns boolean language sql stable security definer set search_path=public
+as $$ select exists(select 1 from public.profiles where id=auth.uid() and role in ('owner','staff')); $$;
+create or replace function public.is_owner()
+returns boolean language sql stable security definer set search_path=public
+as $$ select exists(select 1 from public.profiles where id=auth.uid() and role='owner'); $$;
 
-alter table public.staff enable row level security;
-do $$ declare t text; begin
-  foreach t in array array['notizie','collaboratori','video','modifiche'] loop
-    execute format('alter table public.%I enable row level security', t);
-    execute format('create policy leggi on public.%I for select using (pubblicato or public.is_staff())', t);
-    execute format('create policy gestisci on public.%I for all to authenticated using (public.is_staff()) with check (public.is_staff())', t);
-    execute format('grant select on public.%I to anon, authenticated', t);
-    execute format('grant insert, update, delete on public.%I to authenticated', t);
-  end loop;
-end $$;
+create table if not exists public.news (
+ id uuid primary key default gen_random_uuid(), title text not null, excerpt text, content text,
+ cover_url text, published boolean not null default false, published_at timestamptz default now(),
+ created_at timestamptz not null default now(), updated_at timestamptz not null default now()
+);
+create table if not exists public.collaborators (
+ id uuid primary key default gen_random_uuid(), name text not null, kind text, description text,
+ logo_url text, website_url text, sort_order integer not null default 0,
+ published boolean not null default true, created_at timestamptz not null default now()
+);
+create table if not exists public.tiktok_videos (
+ id uuid primary key default gen_random_uuid(), title text, url text not null, description text,
+ sort_order integer not null default 0, published boolean not null default true,
+ created_at timestamptz not null default now()
+);
+create table if not exists public.team_members (
+ id uuid primary key default gen_random_uuid(), name text not null, role text, bio text,
+ photo_url text, sort_order integer not null default 0, published boolean not null default true,
+ created_at timestamptz not null default now()
+);
+alter table public.profiles enable row level security;
+alter table public.news enable row level security;
+alter table public.collaborators enable row level security;
+alter table public.tiktok_videos enable row level security;
+alter table public.team_members enable row level security;
 
-alter table public.messaggi enable row level security;
-create policy invia on public.messaggi for insert to anon, authenticated with check (true);
-create policy leggi on public.messaggi for select to authenticated using (public.is_staff());
-create policy elimina on public.messaggi for delete to authenticated using (public.is_staff());
-grant insert on public.messaggi to anon, authenticated;
-grant select, delete on public.messaggi to authenticated;
+-- Lettura profilo proprio; i ruoli non sono modificabili da staff.
+create policy "profile read self or owner" on public.profiles for select to authenticated using (id=auth.uid() or public.is_owner());
+create policy "owner manage profiles" on public.profiles for all to authenticated using (public.is_owner()) with check (public.is_owner());
 
-insert into storage.buckets (id, name, public) values ('media','media',true);
-create policy staff_media on storage.objects for all to authenticated
-  using (bucket_id='media' and public.is_staff()) with check (bucket_id='media' and public.is_staff());
+-- Pubblico legge solo contenuti pubblicati; staff può gestire tutti i contenuti.
+create policy "public read published news" on public.news for select to anon,authenticated using (published or public.is_staff());
+create policy "staff manage news" on public.news for all to authenticated using (public.is_staff()) with check (public.is_staff());
+create policy "public read published collaborators" on public.collaborators for select to anon,authenticated using (published or public.is_staff());
+create policy "staff manage collaborators" on public.collaborators for all to authenticated using (public.is_staff()) with check (public.is_staff());
+create policy "public read published tiktok" on public.tiktok_videos for select to anon,authenticated using (published or public.is_staff());
+create policy "staff manage tiktok" on public.tiktok_videos for all to authenticated using (public.is_staff()) with check (public.is_staff());
+create policy "public read published team" on public.team_members for select to anon,authenticated using (published or public.is_staff());
+create policy "staff manage team" on public.team_members for all to authenticated using (public.is_staff()) with check (public.is_staff());
 
--- Dopo aver creato l'utente in Authentication > Users, abilitalo:
--- insert into public.staff select id from auth.users where email = 'TUA@EMAIL';
+-- Storage: bucket pubblico per foto/loghi; upload consentito solo allo staff.
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
+values('panda-media','panda-media',true,10485760,array['image/jpeg','image/png','image/webp','image/svg+xml'])
+on conflict(id) do nothing;
+create policy "public view panda media" on storage.objects for select to anon,authenticated using (bucket_id='panda-media');
+create policy "staff upload panda media" on storage.objects for insert to authenticated with check (bucket_id='panda-media' and public.is_staff());
+create policy "staff update panda media" on storage.objects for update to authenticated using (bucket_id='panda-media' and public.is_staff()) with check (bucket_id='panda-media' and public.is_staff());
+create policy "staff delete panda media" on storage.objects for delete to authenticated using (bucket_id='panda-media' and public.is_staff());
+
+-- DOPO aver creato il primo utente da Authentication > Users, esegui sostituendo UUID e nome:
+-- insert into public.profiles(id,display_name,role) values('UUID-UTENTE','Amministratore','owner');
+-- Per invitare altro staff: Authentication > Users > Invite user, poi:
+-- insert into public.profiles(id,display_name,role) values('UUID-NUOVO-UTENTE','Nome collaboratore','staff');
