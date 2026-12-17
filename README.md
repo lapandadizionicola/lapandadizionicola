@@ -62,3 +62,9 @@ Metti le nuove foto nella cartella `imm` e aggiungi un blocco `<figure class="ga
 - HTML e CSS completamente separati
 - Nessun framework esterno obbligatorio
 - Menu hamburger automatico su schermi piccoli
+
+## Supabase e area staff
+1. Crea un progetto su supabase.com ed esegui `supabase/schema.sql` nel SQL Editor.
+2. In Authentication disattiva le nuove registrazioni, crea il tuo utente, poi esegui l'ultima riga (commentata) di `schema.sql` con la tua email.
+3. Inserisci URL e chiave publishable/anon in `js/config.js`.
+4. Copia questi file sopra il sito esistente (conserva `js/site.js` e `imm/`) e apri `staff.html`.

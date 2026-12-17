@@ -44,6 +44,7 @@
         <a href="index.html">Home</a>
         <a href="bio.html">Bio</a>
         <a href="modifiche.html">Modifiche</a>
+        <a href="notizie.html">Notizie</a>
         <a href="galleria.html">Gallery</a>
         <a href="collaborazioni.html">Collaborazioni</a>
         <a href="contatti.html" class="active">Contatti</a>
@@ -112,6 +113,12 @@
 
       </div>
     </section>
+  <form class="msg-form" id="msg-form" hidden><h2>Scrivici dal sito</h2>
+<label>Nome<input name="nome" required maxlength="80"></label><label>Email<input name="email" type="email" required maxlength="120"></label>
+<label>Messaggio<textarea name="messaggio" rows="5" required maxlength="2000"></textarea></label>
+<input class="trap" name="sito" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="privacy"><input type="checkbox" required> Acconsento all’uso di questi dati per ricevere una risposta.</label>
+<button class="btn btn-primary">Invia messaggio</button><output></output></form>
   </main>
 
   <footer class="site-footer">
@@ -125,6 +132,7 @@
         <a href="index.html">Home</a>
         <a href="bio.html">Bio &amp; Storia</a>
         <a href="modifiche.html">Modifiche</a>
+        <a href="notizie.html">Notizie</a>
         <a href="galleria.html">Gallery</a>
         <a href="collaborazioni.html">Collaborazioni</a>
         <a href="contatti.html">Contatti</a>
@@ -136,10 +144,13 @@
     </div>
     <div class="footer-bottom">
       <span>© 2026 La Panda di Zio Nicola</span>
-      <span>Fatto con passione, rigorosamente 4x4.</span>
+      <span>Fatto con passione, rigorosamente 4x4. · <a href="staff.html">Area staff</a></span>
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/db.js"></script>
   <script src="js/site.js"></script>
 </body>
 </html>

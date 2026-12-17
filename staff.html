@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Area staff | La Panda di Zio Nicola</title>
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="css/style.css"></head>
+<body class="staff">
+<header><h1>Officina staff</h1><a href="index.html">Torna al sito</a><button id="out" hidden>Esci</button></header>
+<p id="status" role="status"></p>
+<form id="login" class="panel"><label>Email<input name="email" type="email" required></label><label>Password<input name="password" type="password" required></label><button>Entra</button></form>
+<div id="dash" hidden><nav id="tabs"></nav><form id="edit" class="panel"></form><ul id="rows"></ul></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script><script src="js/staff.js"></script>
+</body></html>

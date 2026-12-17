@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@700;800&display=swap');
 /* ========================================
    La Panda di Zio Nicola - Style Sheet (Modern)
    ======================================== */
@@ -1200,7 +1201,7 @@ main {
 
 .collab-section {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.2rem 1.5rem;
   padding-top: 0;
   padding-bottom: 5rem;
@@ -1264,6 +1265,14 @@ main {
   gap: 1rem;
 }
 
+.collab-brand > div {
+  min-width: 0;
+}
+
+.collab-brand h3 {
+  overflow-wrap: anywhere;
+}
+
 .collab-home-image,
 .collab-home-logo {
   flex: 0 0 auto;
@@ -1308,6 +1317,16 @@ main {
 .collab-object-evo-logo {
   border-color: #1f1f1f;
   background: #1f1f1f;
+}
+
+.collab-home-cuglia-logo {
+  width: 8.5rem;
+  padding: 0.3rem;
+}
+
+.collab-object-cuglia-logo {
+  background: #fff;
+  padding: 0.4rem;
 }
 
 .collab-object-evo-logo {
@@ -3470,3 +3489,87 @@ main {
     transition: none;
   }
 }
+
+/* ======== TEMA "PANDA 4X4" (prevale sugli stili sopra) ======== */
+:root{--bosco:#1c3628;--salvia:#5f7f6c;--nebbia:#eef1ec;--paraurti:#202322;--freccia:#f08a24;--riga:#d5ddd3;
+--accent:#4f7560;--accent-hover:#365746;--accent-soft:#e2ebe4;--accent-glow:transparent;--radius:18px;--radius-sm:10px;--radius-full:10px;
+--font:Barlow,system-ui,sans-serif;--titoli:"Barlow Condensed","Arial Narrow",sans-serif}
+body{font-family:var(--font);background:var(--nebbia);color:var(--paraurti);font-size:17px;letter-spacing:0}
+h1,h2,h3,.section-title,.logo,.footer-brand,.collab-object-copy strong{font-family:var(--titoli);letter-spacing:0!important;line-height:1.05}
+.section-title,.creator-heading .section-title,.collab-heading .section-title,.collab-story-intro .section-title,.gallery-heading .section-title{font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--bosco)}
+.hero-eyebrow,.section-eyebrow,.hero-signature,.loader-kicker{display:none}
+.site-header,.site-footer{background:var(--paraurti);backdrop-filter:none}
+.site-header{border-bottom:4px solid var(--salvia);box-shadow:none}.site-header::after{display:none}
+.header-inner{max-width:1240px}.logo{font-size:1.35rem}
+.logo span,.footer-brand span{background:none;-webkit-text-fill-color:currentColor;color:#b9d3c2;animation:none}
+.nav a{font-size:.95rem}.nav a:not(.active)::after{background:var(--freccia)}
+.nav a.active{background:var(--freccia);color:var(--paraurti);border-color:transparent;box-shadow:none}
+
+/* Hero: carrozzeria verde opaca e paraurti nero */
+.home-hero,.page-hero{background:var(--salvia);border-bottom:18px solid var(--paraurti);color:#fff}
+.home-hero{min-height:0;padding:3.5rem 1.5rem}
+.home-hero::before,.home-hero::after,.page-hero::after,.hero-art-ring,.hero-art-label{display:none}
+.home-hero-inner{max-width:1180px;min-height:0;gap:2rem}.home-hero-art{min-height:0}
+.home-hero h1,.page-hero h1{font-size:clamp(3.2rem,8vw,6.5rem);font-weight:800;line-height:.95}
+.home-hero h1 span,.page-hero h1 span{background:none;-webkit-text-fill-color:#fff;color:#fff}
+.home-hero .tagline,.page-hero-inner>div>p:last-child{color:#fff;font-size:1.15rem}
+.hero-badge,.page-hero-inner>img{animation:none;border:0;transform:none;box-shadow:0 22px 40px -18px #0009}
+.hero-badge{width:min(100%,480px)}
+.page-hero,.page-hero-inner{min-height:0}.page-hero-inner{max-width:1180px;padding-block:2.75rem}
+
+/* Pulsanti */
+.btn{min-height:48px;box-shadow:none;background-image:none}.btn::after{display:none}.btn:hover{transform:translateY(-2px)}
+.btn-primary,.btn-primary:hover,.home-hero .btn-primary,.home-hero .btn-primary:hover,.mod-links .btn-primary{background:var(--paraurti);color:#fff;box-shadow:none}
+.btn-primary:hover{background:#000}
+.home-hero .btn-primary,.home-hero .btn-primary:hover{background:var(--freccia);color:var(--paraurti)}
+.home-hero .btn-outline{border:2px solid #fff}
+
+/* Riquadri */
+.bio-card,.contact-card,.mod-card,.creator-embed,.mod-cta,.collab-card,.collab-disclosure{background:#fff;border:1px solid var(--riga);border-radius:var(--radius);box-shadow:none}
+.mod-card,.collab-card,.p-card{border-bottom:10px solid var(--paraurti)}
+.mod-card:hover,.collab-card:hover{transform:translateY(-4px);box-shadow:0 18px 30px -20px #1c362899}
+.bio-card:hover,.contact-card:hover,.creator-embed:hover{transform:none;box-shadow:none}
+.mod-img,.mod-card:hover .mod-img{height:120px;background:var(--bosco);transform:none;filter:none;justify-content:flex-start;padding-left:1.4rem;font-size:3rem;border-bottom:5px solid var(--freccia)}
+.mod-img::before,.mod-img::after{display:none}.mod-body h3,.feature h3{font-size:1.5rem}.mod-body p{color:#4d554f;font-size:1rem}
+.mod-links{flex-direction:row;flex-wrap:wrap}.tag{border-radius:6px}
+
+/* Collaborazioni: main partner a tutta larghezza */
+.collab-section{grid-template-columns:repeat(3,minmax(0,1fr))}.collab-heading{margin:0}
+.collab-card-main{grid-column:1/-1;background:var(--bosco);color:#fff;border-color:var(--bosco) var(--bosco) var(--paraurti)}
+.collab-card-main h3,.collab-card-main .collab-label,.collab-card-main .collab-card-link{color:#fff}
+.collab-card-main .collab-product{color:#fff;background:#ffffff1c}
+.collab-story{padding-block:2.5rem}
+
+/* Storia: la timeline è una strada */
+.bio-content{max-width:920px!important}
+.timeline{padding-left:3.4rem}.timeline::before{left:0;width:30px;top:0;bottom:0;border-radius:6px;background:repeating-linear-gradient(#fff 0 14px,transparent 14px 28px) center/3px 100% no-repeat var(--paraurti)}
+.timeline-item::before{left:-2.85rem;width:18px;height:18px;background:var(--freccia);box-shadow:none}
+.timeline-item strong{font:700 1.3rem var(--titoli)}.features-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.feature{background:var(--nebbia);text-align:left;border:0}
+.site-footer{border-top:8px solid var(--salvia)}.site-footer::before{display:none}
+.footer-desc,.footer-col a,.footer-bottom{color:#b8c0ba}
+
+/* Contenuti dal database */
+.p-section{padding-block:2.5rem}.p-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:1.25rem;margin-top:1.5rem}
+.p-card{display:flex;flex-direction:column;overflow:hidden;background:#fff;border-radius:var(--radius)}
+.p-card>img{width:100%;aspect-ratio:4/3;object-fit:cover}.p-body{padding:1.2rem}.p-body h3{font-size:1.6rem;margin-bottom:.5rem}
+.p-body p{white-space:pre-line;overflow-wrap:anywhere;margin-bottom:.8rem}.p-meta{font-weight:700;color:var(--accent)}
+.p-video iframe,.p-play{width:100%;aspect-ratio:9/16;border:0}.p-play{background:var(--bosco);color:#fff;font:700 1.6rem var(--titoli);cursor:pointer}
+
+/* Moduli e area staff */
+.msg-form,.staff .panel{display:grid;gap:.9rem;max-width:700px;margin:1.5rem auto;padding:1.5rem;background:#fff;border:1px solid var(--riga);border-top:8px solid var(--salvia);border-radius:var(--radius)}
+.msg-form[hidden],.staff [hidden]{display:none}.msg-form label,.staff label{display:grid;gap:.3rem;font-weight:600;text-transform:capitalize}
+.msg-form input,.msg-form textarea,.staff input,.staff textarea{font:inherit;padding:.7rem;border:2px solid var(--riga);border-radius:var(--radius-sm);min-width:0}
+.msg-form .privacy{display:flex;gap:.5rem;text-transform:none}.msg-form .trap{position:absolute;left:-9999px}
+.staff{padding:1rem}.staff header{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;background:var(--paraurti);color:#fff;padding:1rem 1.25rem;border-radius:var(--radius);border-bottom:6px solid var(--salvia)}
+.staff textarea{min-height:130px}.staff button{font:600 1rem var(--font);padding:.65rem 1.1rem;border:0;border-radius:var(--radius-sm);background:var(--bosco);color:#fff;cursor:pointer;text-transform:capitalize}
+.staff button[aria-pressed=true]{background:var(--freccia);color:var(--paraurti)}.staff nav{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:1rem}
+.staff #status{text-align:center;min-height:1.6em}.staff ul{width:100%;max-width:700px;margin:auto}
+.staff li{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;padding:.8rem 1rem;margin-bottom:.5rem;background:#fff;border-radius:var(--radius-sm);overflow-wrap:anywhere}
+.staff li strong{flex:1}.staff li p{order:3;width:100%}
+
+@media(max-width:1080px){
+.menu-toggle{display:block}.nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:1rem;background:var(--paraurti)}.nav.open{display:flex}}
+@media(max-width:768px){
+.collab-section{grid-template-columns:1fr}.home-hero h1{font-size:clamp(3.2rem,15vw,5rem)}.home-hero{padding-top:2.5rem}
+.page-hero h1{font-size:clamp(2.4rem,9vw,4rem)}}
