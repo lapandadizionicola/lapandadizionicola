@@ -1,6 +1,957 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#263d2b"><meta name="description" content="La Panda di Zio Nicola: una Panda 4x4 old style, avventure, modifiche e community."><title>Home | La Panda di Zio Nicola</title><link rel="stylesheet" href="css/style.css"><link rel="icon" href="favicon.svg" type="image/svg+xml"></head><body><div class="topline"></div><header class="site-header"><div class="wrap navrow"><a class="brand" href="index.html"><img src="TuleS-ottimizzata.jpg" alt="">La Panda di <em>Zio Nicola</em></a><button class="nav-toggle" aria-label="Apri menu">☰</button><nav id="main-nav"><a class="active" href="index.html">Home</a><a class="" href="bio.html">La storia</a><a class="" href="modifiche.html">Modifiche</a><a class="" href="galleria.html">Gallery</a><a class="" href="collaborazioni.html">Collaborazioni</a><a class="" href="contatti.html">Contatti</a></nav></div></header>
-<main><section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">PANDA 4X4 · OLD STYLE</div><h1>La Panda di<br><span>Zio Nicola.</span></h1><p class="lead">Una Panda, una passione, mille avventure. Dalle strade di campagna alla neve: una piccola leggenda italiana, vissuta ogni giorno.</p><div class="actions"><a class="btn primary" href="galleria.html">Scopri le avventure ↗</a><a class="btn ghost" href="bio.html">La nostra storia</a></div></div><div class="hero-photo"><img src="TuleS-ottimizzata.jpg" alt="La Panda 4x4 di Zio Nicola"><span class="photo-stamp">OLD STYLE · RIGOROSAMENTE 4×4</span></div></div></section>
-<section class="band"><div class="wrap band-grid"><div class="stat"><strong>4×4</strong><span>Spirito fuoristrada</span></div><div class="stat"><strong>DIY</strong><span>Fatto con le nostre mani</span></div><div class="stat"><strong>2024</strong><span>L'inizio della storia</span></div><div class="stat"><strong>🐼</strong><span>Una community in viaggio</span></div></div></section>
-<section class="section"><div class="wrap"><div class="section-head"><div><div class="kicker">DIARIO DI BORDO</div><h2>Novità dalla Panda.</h2><p class="sub">Aggiornamenti, lavori, uscite e piccoli grandi traguardi del progetto.</p></div><a class="btn darkbtn" href="notizie.html">Tutte le notizie ↗</a></div><div class="grid" id="latest-news"><article class="card"><div class="card-body"><span class="tag">La storia continua</span><h3>Nuove avventure in arrivo</h3><p>Qui troverai le notizie e gli aggiornamenti pubblicati dalla nostra area staff.</p></div></article></div></div></section>
-<section class="section" style="padding-top:0"><div class="wrap"><div class="section-head"><div><div class="kicker">DALLA STRADA A TIKTOK</div><h2>La Panda, in movimento.</h2><p class="sub">I video selezionati dal profilo ufficiale, raccolti in un unico posto.</p></div><a class="btn lightbtn" href="https://www.tiktok.com/@lapandadizionicola" target="_blank" rel="noopener">Segui su TikTok ↗</a></div><div class="grid" id="tiktok-list"><article class="card"><div class="card-body"><span class="tag">TikTok</span><h3>Le nostre uscite</h3><p>Presto qui i video aggiunti dalla dashboard staff.</p></div></article></div></div></section>
-<section class="section" style="padding-top:0"><div class="wrap"><div class="section-head"><div><div class="kicker">CHI CI ACCOMPAGNA</div><h2>Insieme sulla strada.</h2><p class="sub">Partner e collaboratori che sostengono il progetto.</p></div><a class="btn lightbtn" href="collaborazioni.html">Scopri i partner ↗</a></div><div class="grid" id="partner-list"><article class="card"><div class="card-body"><h3>Evo Gear · PZRTech</h3><p>Cuglia Ferramenti · Wroooum</p></div></article></div></div></section></main><footer class="site-footer"><div class="wrap"><div class="footer-grid"><div><a class="brand" href="index.html">🐼 La Panda di <em>Zio Nicola</em></a><p>Una Panda, una passione, mille avventure. Rigorosamente 4x4.</p></div><div><h4>Esplora</h4><a href="bio.html">La storia</a><a href="modifiche.html">Modifiche</a><a href="galleria.html">Gallery</a><a href="collaborazioni.html">Collaborazioni</a></div><div><h4>Seguici</h4><a href="https://www.tiktok.com/@lapandadizionicola" target="_blank" rel="noopener">TikTok @lapandadizionicola ↗</a><a href="contatti.html">Contatti</a><a href="staff/">Area staff</a></div></div><div class="copyright"><span>© 2026 La Panda di Zio Nicola</span><span>Fatto con passione, rigorosamente 4x4.</span></div></div></footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/config.js"></script><script src="js/site.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La Panda di Zio Nicola — Fiat Panda 141 4x4</title>
+<meta name="description" content="Il sito ufficiale della Panda di Zio Nicola: video TikTok, modifiche, uscite offroad, collaborazioni e news sulla Fiat Panda 141 4x4.">
+<meta name="theme-color" content="#0d0f0c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="La Panda di Zio Nicola">
+<meta property="og:title" content="La Panda di Zio Nicola — Fiat Panda 141 4x4">
+<meta property="og:description" content="Video, modifiche, offroad e collaborazioni della Panda 4x4 più amata di TikTok.">
+<meta property="og:image" content="og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="La Panda di Zio Nicola">
+<meta name="twitter:image" content="og-image.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Panda Zio Nicola">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"La Panda di Zio Nicola","inLanguage":"it","description":"Creator page dedicata a una Fiat Panda 141 4x4."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0f0c;--bg2:#12150f;--panel:#171b14;--panel2:#1e2319;--line:#2b3326;--ink:#eef0e6;--muted:#9ba68f;--green:#4f6b3a;--green2:#789a52;--olive:#2f3d24;--or:#ff7a1a;--or2:#ffa14d;--red:#e5484d;--ok:#46b36b;--r:16px;--hf:"Barlow Condensed","Oswald","Arial Narrow","Impact",sans-serif;--bf:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--sh:0 10px 34px rgba(0,0,0,.45)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--bf);overflow-x:hidden}
+img,svg{max-width:100%}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,h4{font-family:var(--hf);text-transform:uppercase;letter-spacing:.02em;line-height:1.05;margin:0}
+.hidden{display:none!important}
+.sr{position:absolute;left:-9999px}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid transparent;border-radius:12px;padding:11px 20px;font:700 15px/1 var(--hf);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;background:var(--or);color:#160a00;transition:transform .15s,filter .15s,background .15s;min-height:44px}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.o{background:transparent;border-color:var(--line);color:var(--ink)}.btn.o:hover{border-color:var(--or);color:var(--or2)}
+.btn.g{background:var(--green);color:#fff}.btn.d{background:transparent;border-color:#5b2226;color:#ff8a8f}.btn.sm{padding:7px 12px;min-height:34px;font-size:13px}
+.btn:disabled{opacity:.5;pointer-events:none}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 14px;border-radius:99px;font:700 13px var(--hf);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.chip.on{background:var(--or);border-color:var(--or);color:#160a00}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;font:700 12px var(--hf);letter-spacing:.07em;text-transform:uppercase;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+.tag.ok{color:#8fe0a8;border-color:#285a3a;background:#12261a}.tag.warn{color:#ffc27a;border-color:#6a4515;background:#2a1d0c}.tag.bad{color:#ff9a9e;border-color:#6a2226;background:#2a1013}.tag.or{color:#160a00;background:var(--or);border-color:var(--or)}
+#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#fff;color:#111;padding:11px 18px;border-radius:12px;font-weight:600;z-index:200;box-shadow:var(--sh);max-width:90vw}
+#xOff{position:fixed;left:12px;right:12px;top:8px;z-index:300;background:#b91c1c;color:#fff;padding:9px 14px;border-radius:12px;font-weight:600;text-align:center}
+#xOff[hidden]{display:none}
+/* ===== BANNER E HEADER PUBBLICO ===== */
+.bnr{background:var(--or);color:#160a00;text-align:center;padding:9px 16px;font:700 15px var(--hf);letter-spacing:.06em;text-transform:uppercase}.bnr a{text-decoration:underline}
+.ph{position:sticky;top:0;z-index:50;background:linear-gradient(#0d0f0cf2,#0d0f0cd9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid #ffffff12}
+.ph-in{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:10px 20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 22px var(--hf);text-transform:uppercase;letter-spacing:.03em}
+.brand i{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:var(--or);color:#160a00;font:700 20px var(--hf);font-style:normal}
+.brand small{display:block;font:600 11px var(--bf);color:var(--muted);letter-spacing:.14em;margin-top:-2px}
+.pn{display:flex;gap:4px;margin-left:auto;align-items:center}
+.pn a{padding:8px 13px;border-radius:10px;text-decoration:none;font:700 15px var(--hf);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.pn a:hover,.pn a.on{color:var(--ink);background:#ffffff0f}.pn a.on{box-shadow:inset 0 -2px 0 var(--or)}
+.burger{display:none;margin-left:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;width:44px;height:44px;font-size:20px}
+/* ===== HERO ===== */
+.hero{position:relative;min-height:min(92vh,760px);display:grid;align-items:end;overflow:hidden;isolation:isolate;background:linear-gradient(#0a0c08,#1a2013 60%,#0d0f0c)}
+.hero .lay{position:absolute;inset:-5% 0 0;will-change:transform;pointer-events:none}
+.hero .topo{position:absolute;inset:0;opacity:.35;mix-blend-mode:screen}
+.hero .img{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.55}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 70% 60%,transparent,#0d0f0c 92%),linear-gradient(transparent 55%,#0d0f0c);z-index:1}
+.hero-in{position:relative;z-index:3;max-width:1200px;margin:0 auto;padding:130px 20px 70px;width:100%}
+.hero h1{font-size:clamp(46px,9vw,112px);max-width:11ch;text-shadow:0 6px 40px #000}
+.hero h1 em{font-style:normal;color:var(--or)}
+.hero p{max-width:540px;color:#d3d9c8;font-size:18px;margin:18px 0 26px}
+.hero .car{position:absolute;right:max(2vw,0px);bottom:10%;width:min(52vw,700px);z-index:2;filter:drop-shadow(0 30px 30px #000a)}
+.heroact{display:flex;flex-wrap:wrap;gap:12px}
+.mudline{position:absolute;left:0;right:0;bottom:-2px;height:90px;z-index:2;color:var(--bg)}
+/* ===== SEZIONI ===== */
+.w{max-width:1200px;margin:0 auto;padding:0 20px}
+.sec{padding:64px 0}.sec.alt{background:linear-gradient(var(--bg2),var(--bg))}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:26px;flex-wrap:wrap}
+.sh h2{font-size:clamp(32px,5vw,54px)}.sh h2 b{color:var(--or);font-weight:700}
+.kick{font:700 13px var(--hf);letter-spacing:.2em;text-transform:uppercase;color:var(--or);margin-bottom:6px}
+.pg{padding:56px 0 20px;background:radial-gradient(90% 120% at 80% 0,#2b3a1f55,transparent),var(--bg)}
+.pg h1{font-size:clamp(42px,8vw,86px)}.pg p{color:var(--muted);max-width:640px;font-size:18px}
+.gv{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.vc{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;text-align:left;padding:0;transition:transform .2s,border-color .2s;display:block;width:100%}
+.vc:hover{transform:translateY(-4px);border-color:var(--or)}
+.vc .th{aspect-ratio:9/12;background:#10130d center/cover;display:grid;place-items:center;position:relative}
+.vc .th svg{width:70%;opacity:.55}.vc .play{position:absolute;width:60px;height:60px;border-radius:50%;background:#000a;display:grid;place-items:center;border:2px solid #fff;font-size:22px}
+.vc .bd{padding:14px 16px 16px}.vc h3{font-size:22px;margin:6px 0}.vc small{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.nc{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;transition:transform .2s,border-color .2s}
+.nc:hover{transform:translateY(-4px);border-color:var(--or)}
+.nc .im{aspect-ratio:16/9;background:#10130d center/cover}.nc .bd{padding:16px 18px 20px}.nc h3{font-size:25px;margin:8px 0}.nc p{margin:0;color:var(--muted)}
+.cl{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+.cc{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:12px}
+.cc .lg{height:64px;display:flex;align-items:center}.cc .lg img{max-height:64px;max-width:200px;object-fit:contain;background:#fff;border-radius:10px;padding:6px}
+.cc .lg b{font:700 30px var(--hf);text-transform:uppercase}
+.cc h3{font-size:28px}.cc p{margin:0;color:#c8cfbc}
+.code{display:flex;align-items:center;justify-content:space-between;gap:10px;border:2px dashed var(--or);border-radius:12px;padding:10px 14px;background:#ff7a1a14}
+.code b{font:700 22px var(--hf);letter-spacing:.1em}.code small{display:block;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.stat{background:linear-gradient(var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:20px;text-align:center}
+.stat b{display:block;font:700 46px/1 var(--hf);color:var(--or)}.stat span{color:var(--muted);font:600 13px var(--hf);letter-spacing:.14em;text-transform:uppercase}
+.soc{display:flex;flex-wrap:wrap;gap:10px}
+.soc a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line);text-decoration:none;font:700 15px var(--hf);letter-spacing:.07em;text-transform:uppercase}
+.soc a:hover{border-color:var(--or);color:var(--or2)}
+.spec{width:100%;border-collapse:collapse}.spec td{padding:11px 4px;border-bottom:1px solid var(--line)}.spec td:first-child{color:var(--muted);width:42%;font:700 14px var(--hf);letter-spacing:.08em;text-transform:uppercase}
+.tl{position:relative;margin:0;padding:0 0 0 26px;list-style:none;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 22px 18px}.tl li:before{content:"";position:absolute;left:-35px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--or);box-shadow:0 0 0 5px #ff7a1a33}.tl b{font:700 24px var(--hf);color:var(--or2)}
+.ba{position:relative;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;background:#10130d;--p:50%;user-select:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ba .af{clip-path:inset(0 0 0 var(--p))}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba i{position:absolute;top:0;bottom:0;left:var(--p);width:3px;background:var(--or);pointer-events:none}.ba i:after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:var(--or);color:#160a00;display:grid;place-items:center;font-weight:900}
+.ba span{position:absolute;bottom:10px;padding:3px 9px;background:#000a;border-radius:8px;font:700 12px var(--hf);letter-spacing:.1em;text-transform:uppercase}
+.prose{max-width:760px;font-size:18px;white-space:pre-wrap}
+.empty{border:2px dashed var(--line);border-radius:var(--r);padding:34px;text-align:center;color:var(--muted)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form .f{display:flex;flex-direction:column;gap:6px}.form .full{grid-column:1/-1}
+label.l{font:700 13px var(--hf);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+input,select,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);font:400 16px var(--bf);min-height:46px}
+input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--or)}input[type=range]{padding:0;min-height:0}
+textarea{min-height:100px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--or);outline:none}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.ft{background:#080a07;border-top:1px solid var(--line);padding:46px 0 30px;margin-top:40px}.ft .w{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}.ft p,.ft a{color:var(--muted);text-decoration:none;font-size:15px}.ft a:hover{color:var(--or2)}.ft h4{font-size:18px;margin-bottom:10px}
+.mod{position:fixed;inset:0;z-index:150;background:#000c;display:grid;place-items:center;padding:14px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.mod .in{background:var(--panel);border:1px solid var(--line);border-radius:20px;width:min(100%,560px);max-height:92vh;overflow:auto;padding:18px}
+.mod .in.wide{width:min(100%,820px)}.mod iframe{width:100%;height:min(74vh,740px);border:0;border-radius:12px;background:#000}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.mh h3{font-size:26px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+/* ===== STAFF ===== */
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.sb{position:sticky;top:0;height:100vh;overflow:auto;background:#0a0c08;border-right:1px solid var(--line);padding:16px 12px}
+.sb .brand{margin:4px 6px 16px}.sb h5{margin:16px 8px 6px;font:700 12px var(--hf);letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.sb button.nb{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:0;background:transparent;padding:10px 12px;border-radius:11px;color:#c5cdb9;font:600 15px var(--bf)}
+.sb button.nb:hover{background:#ffffff0c}.sb button.nb.on{background:var(--olive);color:#fff;box-shadow:inset 3px 0 var(--or)}
+.sb svg,.tabbar svg,.xshg svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mn{padding:26px 28px 60px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.top h1{font-size:clamp(34px,5vw,52px)}.top p{margin:4px 0 0;color:var(--muted)}
+.usr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:18px}
+.card h2{font-size:26px;margin-bottom:12px}.card .ch{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.card .ch h2{margin:0}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}.g2>.card{margin:0}
+.met{background:linear-gradient(var(--panel2),var(--panel));border:1px solid var(--line);border-left:4px solid var(--or);border-radius:var(--r);padding:16px 18px}
+.met span{display:block;color:var(--muted);font:700 12px var(--hf);letter-spacing:.14em;text-transform:uppercase}.met b{display:block;font:700 36px/1.1 var(--hf);margin-top:2px}.met small{color:var(--muted)}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:12px}
+table.t{width:100%;border-collapse:collapse;min-width:560px}.t th{background:#0e110b;color:var(--muted);font:700 12px var(--hf);letter-spacing:.12em;text-transform:uppercase;text-align:left;padding:10px 12px}
+.t td{padding:11px 12px;border-top:1px solid var(--line);vertical-align:middle}.t tr:hover td{background:#ffffff06}.t td .btn{margin:2px 4px 2px 0}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;align-items:center}.tools input[type=search],.tools select{max-width:280px}
+.kan{display:grid;grid-template-columns:repeat(6,minmax(210px,1fr));gap:12px;overflow:auto;padding-bottom:8px}
+.kc{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px;min-height:120px}.kc h4{font-size:16px;color:var(--muted);margin:2px 4px 10px;display:flex;justify-content:space-between}
+.kk{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px}.kk b{display:block;font-size:15px}.kk .ac{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.todo{display:flex;gap:12px;align-items:center;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);margin-bottom:8px;width:100%;text-align:left}
+.todo i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--or)}.todo.bad i{background:var(--red)}.todo.ok i{background:var(--ok)}.todo small{display:block;color:var(--muted)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.cal .dn{font:700 12px var(--hf);color:var(--muted);text-align:center;letter-spacing:.1em}
+.cal .dd{min-height:92px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:6px;font-size:12px;overflow:hidden}.cal .dd.td{border-color:var(--or)}.cal .dd.o{opacity:.4}
+.cal .dd b{display:block;color:var(--muted);margin-bottom:3px}.cal .pp{display:block;width:100%;text-align:left;background:var(--olive);border:0;border-radius:6px;padding:2px 6px;margin-bottom:3px;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp.pub{background:#1f4a2e}.pp.idea{background:#4a3a14}
+.chart{width:100%;height:auto;display:block;color:var(--muted)}
+.bar{display:grid;grid-template-columns:minmax(80px,1fr) 2fr auto;gap:10px;align-items:center;padding:6px 0}.bar>div{height:10px;background:var(--bg2);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--or));border-radius:99px}
+.bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.mi{background:var(--bg2);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:12px}.mi .im{aspect-ratio:1;background:#0b0d09 center/cover;display:grid;place-items:center;color:var(--muted);font-size:30px}.mi div.b{padding:8px}.mi b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seg{display:inline-flex;gap:4px;padding:4px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;flex-wrap:wrap}.seg button{border:0;background:transparent;color:var(--muted);padding:7px 14px;border-radius:9px;font:700 14px var(--hf);letter-spacing:.06em;text-transform:uppercase}.seg button.on{background:var(--or);color:#160a00}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(70% 60% at 70% 20%,#2f3d2466,transparent),var(--bg)}
+.lb{width:min(100%,430px);background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px}.lb h1{font-size:36px;margin:12px 0 4px}.lb p{color:var(--muted)}
+.setup{max-width:720px;margin:0 auto;padding:40px 20px}.setup li{margin:8px 0}.setup code{background:var(--panel2);padding:2px 7px;border-radius:6px}
+.img-pv{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.img-pv img{height:70px;border-radius:8px;border:1px solid var(--line)}
+.tabbar,#xSheet{display:none}
+@media(max-width:900px){
+ .ft .w{grid-template-columns:1fr}.pn{display:none}.burger{display:block}
+ .pn.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:#0d0f0cf8;padding:12px 20px 20px;border-bottom:1px solid var(--line)}
+ .hero .car{position:relative;right:auto;bottom:auto;width:112%;margin:20px -6% -40px;display:block}.hero{align-items:start}.hero-in{padding:90px 20px 20px}
+ .app{display:block}.sb{display:none}.mn{padding:16px 14px calc(96px + env(safe-area-inset-bottom))}
+ .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:90;background:#0a0c08f2;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ .tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:transparent;color:var(--muted);font:700 11px var(--hf);letter-spacing:.06em;text-transform:uppercase;padding:6px 2px;border-radius:12px;min-height:52px}.tabbar button.on{color:var(--or);background:#ff7a1a14}
+ #xSheet{display:block;position:fixed;inset:0;z-index:120;background:#000b}.xsh{position:absolute;left:0;right:0;bottom:0;max-height:90vh;overflow:auto;background:var(--panel);border-radius:24px 24px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+ .xsh h5{margin:14px 0 8px;font:700 12px var(--hf);letter-spacing:.18em;color:var(--muted);text-transform:uppercase}.xshg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+ .xshg button{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-height:76px;padding:10px 4px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);font:700 12px/1.15 var(--bf)}.xshg button.on{border-color:var(--or);color:var(--or2)}
+ .g2{grid-template-columns:1fr}.form{grid-template-columns:1fr}.sec{padding:44px 0}.top h1{font-size:34px}
+ .kan{display:flex;scroll-snap-type:x mandatory}.kan>.kc{flex:0 0 80%;scroll-snap-align:center}
+ input,select,textarea{font-size:16px}.btn{min-height:44px}.cal .dd{min-height:64px;padding:4px}.cal .pp{font-size:10px}
+ table.t{min-width:0;display:block}.t thead{display:none}.t tbody{display:grid;gap:10px;padding:8px}.t tr{display:block;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:6px 12px}
+ .t td{display:flex;justify-content:space-between;gap:12px;text-align:right;border:0;border-bottom:1px dashed var(--line);padding:8px 0}.t td:last-child{border-bottom:0;justify-content:flex-start;flex-wrap:wrap}.t td[data-l]:before{content:attr(data-l);color:var(--muted);font:700 11px var(--hf);letter-spacing:.1em;text-transform:uppercase;text-align:left;flex:none}
+ .tw{border:0}.mod{align-items:end;padding:0}.mod .in{border-radius:22px 22px 0 0;max-height:94vh;width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+.hero .car.photo{width:min(41vw,540px);border-radius:18px;box-shadow:0 30px 60px #000c;border:1px solid #ffffff1a;object-fit:cover;aspect-ratio:16/9;bottom:20%}
+.ph1{width:100%;border-radius:16px;border:1px solid var(--line,#ffffff1a);box-shadow:0 20px 40px #0008}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.gal figure{margin:0;position:relative;border-radius:14px;overflow:hidden;background:#0008;aspect-ratio:4/3}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(transparent,#000c);font-weight:600;font-size:14px}
+.cc .lg img{background:#eef0ea}
+@media(max-width:760px){.hero .car.photo{width:112%;margin:20px -6% -40px;bottom:auto;right:auto;aspect-ratio:16/10}}
+
+/* ===== TEMA STAFF CHIARO (stile Officina) ===== */
+body.xin{--bg:#f2f5ef;--bg2:#f7f9f4;--panel:#fff;--panel2:#f4f7f0;--line:#e1e7da;--ink:#18211a;--muted:#667262;--olive:#e6efdc;--or2:#e8650a;--hf:"Inter",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+body.xin h1,body.xin h2,body.xin h3,body.xin h4{text-transform:none;letter-spacing:-.01em;font-weight:800;line-height:1.2}
+body.xin .top h1{font-size:clamp(26px,4vw,34px)}
+body.xin .card h2{font-size:19px}
+body.xin .sb{background:#fff;border-right:1px solid var(--line)}
+body.xin .sb .brand span,body.xin .brand{color:var(--ink)}
+body.xin .sb h5{font:700 11px var(--bf);letter-spacing:.12em}
+body.xin .sb button.nb{color:#3d4a39;font-weight:600}
+body.xin .sb button.nb:hover{background:#f0f4eb}
+body.xin .sb button.nb.on{background:#e6efdc;color:#2f4a1f;box-shadow:none}
+body.xin .sb button.nb.on svg{color:var(--green)}
+body.xin .card{box-shadow:0 1px 2px #1a2a1408,0 8px 24px #1a2a140a;border-radius:18px}
+body.xin .met{background:#fff;border:1px solid var(--line);border-left:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px #1a2a140a;position:relative;padding:18px 18px 16px 72px;min-height:92px}
+body.xin .met:before{content:"";position:absolute;left:16px;top:18px;width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--green),#6f9150)}
+body.xin .g4>.met:nth-child(2):before{background:linear-gradient(135deg,#ff9a3c,#ff6a00)}
+body.xin .g4>.met:nth-child(3):before{background:linear-gradient(135deg,#25b88a,#0e8a63)}
+body.xin .g4>.met:nth-child(4):before{background:linear-gradient(135deg,#6a7bff,#4b4de0)}
+body.xin .met span{font:600 13px var(--bf);letter-spacing:0;text-transform:none;color:var(--muted)}
+body.xin .met b{font:800 28px/1.15 var(--bf);color:var(--ink)}
+body.xin .t th{background:#f4f7f0;font:700 11px var(--bf);letter-spacing:.08em;color:var(--muted)}
+body.xin .t tr:hover td{background:#f8faf5}
+body.xin .btn{font:700 14px/1 var(--bf);letter-spacing:0;text-transform:none;border-radius:11px}
+body.xin .btn.o{background:#fff;color:var(--green);border-color:#cbd8bf}
+body.xin .btn.o:hover{border-color:var(--green);color:#2f4a1f}
+body.xin .btn.d{background:#fff;border-color:#f0c4c6;color:#c2363c}
+body.xin .tag{font:700 11px var(--bf);letter-spacing:.04em;background:#eef2e9;color:#4e5b49;border-color:#dbe4d2}
+body.xin .tag.ok{background:#e3f6ea;color:#17703c;border-color:#bfe8cd}
+body.xin .tag.warn{background:#fff1dc;color:#9a5a00;border-color:#f5d9a8}
+body.xin .tag.bad{background:#fde7e8;color:#b02a30;border-color:#f5c3c5}
+body.xin .tag.or{background:#ff7a1a;color:#fff;border-color:#ff7a1a}
+body.xin .seg{background:#e9efe3;border-color:#dbe4d2}
+body.xin .seg button{color:#4e5b49;font:700 13px var(--bf);text-transform:none;letter-spacing:0}
+body.xin .seg button.on{background:#fff;color:var(--green);box-shadow:0 1px 4px #0002}
+body.xin .empty{background:#f8faf5;border-color:#d5dfcb;color:var(--muted)}
+body.xin .box{background:#f8faf5;border-color:var(--line)}
+body.xin .todo{background:#fff;border-color:var(--line)}
+body.xin .mod{background:#101a0acc}
+body.xin .mod .in{background:#fff;color:var(--ink)}
+body.xin .tabbar,body.xin #xSheet .xsh{background:#fffffff5;border-color:var(--line)}
+body.xin .tabbar button{color:#6a7766;font:700 11px var(--bf);text-transform:none;letter-spacing:0}
+body.xin .tabbar button.on{color:var(--green);background:#e6efdc}
+body.xin #xSheet{background:#101a0a99}
+body.xin .xshg button{background:#f4f7f0;border-color:var(--line);color:var(--ink)}
+body.xin .xshg button.on{background:#e6efdc}
+body.xin .login{background:linear-gradient(135deg,#17301a,#2f4a1f 60%,#4f6b3a)}
+body.xin .login .lb{background:#fff;border-radius:22px;padding:30px;box-shadow:0 30px 80px #0006;color:var(--ink)}
+body.xin .login .lb h1{font-size:28px}
+body.xin .cal .dd{background:#fff}body.xin .cal .dd.o{background:#f4f7f0}
+body.xin .cal .dd.td{outline:2px solid var(--or)}
+body.xin .mi .im{background-color:#eef2e9}
+body.xin .kan,body.xin .kcol{background:#f4f7f0}
+body.xin #xOff{top:auto}
+.hello{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:24px 28px;border-radius:22px;margin-bottom:16px;color:#fff;background:linear-gradient(120deg,#2f4a1f,#4f6b3a 55%,#e8650a);box-shadow:0 16px 40px #2f4a1f40}
+.hello h2{font-size:26px;color:#fff}.hello p{margin:4px 0 0;color:#ffffffd0}
+.hello .tag{background:#ffffff26;color:#fff;border-color:#ffffff40}
+.qt{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:18px}
+.qt button{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 10px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px #1a2a140a;font:700 14px var(--bf);color:var(--ink);transition:.15s}
+.qt button:hover{transform:translateY(-2px);border-color:var(--green)}
+.qt svg{width:44px;height:44px;padding:11px;border-radius:13px;background:linear-gradient(135deg,var(--green),#6f9150);stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;box-sizing:border-box}
+.qt button:nth-child(2) svg{background:linear-gradient(135deg,#ff9a3c,#ff6a00)}.qt button:nth-child(3) svg{background:linear-gradient(135deg,#25b88a,#0e8a63)}.qt button:nth-child(4) svg{background:linear-gradient(135deg,#6a7bff,#4b4de0)}.qt button:nth-child(5) svg{background:linear-gradient(135deg,#f06292,#c2185b)}
+@media(max-width:760px){body.xin .met{padding-left:66px}.hello{padding:18px}.qt{grid-template-columns:repeat(3,1fr)}}
+
+</style>
+</head>
+<body>
+<noscript>Questo sito richiede JavaScript.</noscript>
+<div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+"use strict";
+/* ======================================================================
+   LA PANDA DI ZIO NICOLA — sito ufficiale + area staff
+   1) Crea un progetto Supabase NUOVO e separato (non quello dell'officina)
+   2) Incolla qui sotto i DUE valori (Supabase > Project Settings > API)
+   La chiave deve essere quella "publishable"/"anon". MAI la service_role.
+   ====================================================================== */
+const SUPABASE_URL = "https://unbinsqqukqwnuggylsa.supabase.co";      // es. https://abcdxyz.supabase.co
+const SUPABASE_KEY = "sb_publishable_Z14r8CyELejQpr0_OifgKw_Jq8_cCnH"; // es. sb_publishable_...
+(()=>{
+const root=document.getElementById("root"),$=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const eur=n=>new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR"}).format(Number(n)||0);
+const num=n=>new Intl.NumberFormat("it-IT").format(Number(n)||0);
+const fmtD=v=>v?new Date(v).toLocaleDateString("it-IT",{day:"2-digit",month:"short",year:"numeric"}):"—";
+const fmtDT=v=>v?new Date(v).toLocaleString("it-IT",{day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit"}):"—";
+const iso=d=>{const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,10)};
+const locDT=v=>{if(!v)return"";const d=new Date(v);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)};
+const N=v=>{const x=Number(v);return isFinite(x)?x:0};
+const nk=s=>String(s||"").trim().toLowerCase();
+const safeUrl=u=>{try{const x=new URL(String(u||""),location.href);return /^https?:$/.test(x.protocol)?x.href:""}catch(e){return""}};
+const uuid=()=>(crypto.randomUUID?crypto.randomUUID():"id"+Date.now().toString(36)+Math.random().toString(36).slice(2,8));
+const tiktokId=u=>{const m=String(u||"").match(/\/video\/(\d{8,25})/);return m?m[1]:""};
+let toastT;function toast(m){let t=$("#toast");if(!t){t=document.createElement("div");t.id="toast";document.body.appendChild(t)}t.textContent=m;t.classList.remove("hidden");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.add("hidden"),3400)}
+function fail(e){console.error(e);toast((e&&e.message)||"Operazione non riuscita. Riprova.")}
+function csvDL(n,rows){const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"',a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(q).join(";")).join("\r\n")],{type:"text/csv"}));a.download=n+".csv";a.click()}
+function jsonDL(n,o){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:"application/json"}));a.download=n+".json";a.click()}
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(x){}a.remove();return ok}}
+const ICON={home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',video:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',panda:'<path d="M3 16h2l1-5h9l3 3h3v2M7 11l2-4h6l2 4"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',off:'<path d="M3 20l6-11 4 6 3-4 5 9z"/>',collab:'<path d="M8 12l3 3 5-6M3 12a9 9 0 1018 0 9 9 0 00-18 0z"/>',news:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h10"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',dash:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',garage:'<path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.2-2.2z"/>',social:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',comm:'<path d="M4 5h16v11H8l-4 4z"/>',money:'<circle cx="12" cy="12" r="9"/><path d="M15 9a3 3 0 00-3-1.5c-1.7 0-3 1-3 2.3 0 3 6 1.8 6 4.7 0 1.3-1.3 2.2-3 2.2A3.2 3.2 0 019 15M12 6v12"/>',media:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>',staff:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M17 11a3 3 0 100-6M21.5 20c0-2.6-1.6-4.4-4-5"/>',cog:'<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1.2l2-1.5-2-3.5-2.4 1a7 7 0 00-2-1.2L14 3h-4l-.5 2.6a7 7 0 00-2 1.2l-2.4-1-2 3.5 2 1.5A7 7 0 005 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.5 2.4-1a7 7 0 002 1.2L10 21h4l.5-2.6a7 7 0 002-1.2l2.4 1 2-3.5-2-1.5c.1-.4.1-.8.1-1.2z"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',today:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',out:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',tt:'<path d="M14 3v11.5a3.5 3.5 0 11-3.5-3.5M14 3c.3 2.4 1.9 4 4.5 4.2"/>',ig:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8"/>',yt:'<rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/>',fb:'<path d="M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/>',dc:'<path d="M6 7c3-1.6 9-1.6 12 0l2 10c-2 1.6-4 2-5 2l-1-2c-1 .3-3 .3-4 0l-1 2c-1 0-3-.4-5-2z"/><circle cx="9.5" cy="12.5" r="1"/><circle cx="14.5" cy="12.5" r="1"/>',tw:'<path d="M4 4h16v10l-4 4h-3l-3 3H8v-3H4z"/><path d="M12 8v4M16 8v4"/>',link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>'};
+const svg=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n]||""}</svg>`;
+const SOCIALS=[["tiktok","TikTok","tt"],["instagram","Instagram","ig"],["youtube","YouTube","yt"],["facebook","Facebook","fb"],["discord","Discord","dc"],["twitch","Twitch","tw"]];
+const CATS=["Modifiche Panda","Offroad","Tutorial","Collaborazioni","Dietro le quinte"];
+const VST=["idea","copione","riprese","montaggio","pronto","pubblicato"];
+
+/* ---------- stato ---------- */
+let sb=null,profile=null,session=null,view="oggi",route="",P={loaded:false,missing:false,site:{},videos:[],news:[],collabs:[],codes:[],outings:[],garage:[]},D={};
+const SITE=()=>P.site||{};
+const configured=()=>/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(SUPABASE_URL.trim())&&SUPABASE_KEY&&!/INCOLLA/.test(SUPABASE_KEY);
+const pubUrl=p=>{if(!p)return"";if(/^img\//.test(p))return p;if(/^https?:/.test(p))return safeUrl(p);try{return sb.storage.from("panda-public").getPublicUrl(p).data.publicUrl}catch(e){return""}};
+const bg=p=>{const u=pubUrl(p);return u?`style="background-image:url('${esc(u)}')"`:""};
+
+/* ---------- animazioni ---------- */
+const reduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+let IO=null;
+function hydrate(){
+  const els=[...document.querySelectorAll(".rv:not(.in)")];
+  if(reduce()||!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));return}
+  if(!IO)IO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");IO.unobserve(e.target)}}),{threshold:.12});
+  els.forEach(e=>IO.observe(e));
+}
+function parallax(){
+  const h=$(".hero");if(!h||reduce())return;
+  const y=Math.min(window.scrollY,900);
+  h.querySelectorAll("[data-px]").forEach(l=>{l.style.transform=`translate3d(0,${(y*Number(l.dataset.px)).toFixed(1)}px,0)`});
+}
+window.addEventListener("scroll",()=>requestAnimationFrame(parallax),{passive:true});
+
+/* ---------- la Panda 141 4x4 (illustrazione originale) ---------- */
+const PANDA_SVG=`<svg viewBox="0 0 800 420" role="img" aria-label="Fiat Panda 141 4x4 offroad, illustrazione"><defs><linearGradient id="pb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b8a4a"/><stop offset=".55" stop-color="#4f6b3a"/><stop offset="1" stop-color="#2f4122"/></linearGradient><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fc4d4"/><stop offset="1" stop-color="#3c5361"/></linearGradient><radialGradient id="hl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6c8"/><stop offset=".4" stop-color="#ffd35c" stop-opacity=".7"/><stop offset="1" stop-color="#ffd35c" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="420" cy="372" rx="330" ry="20" fill="#000" opacity=".55"/>
+<path d="M150 118h330" stroke="#1c1c1c" stroke-width="5"/><path d="M178 118v-14M250 118v-14M330 118v-14M410 118v-14" stroke="#1c1c1c" stroke-width="4"/><path d="M168 104h260" stroke="#232323" stroke-width="6" stroke-linecap="round"/><rect x="430" y="94" width="86" height="16" rx="5" fill="#222"/><rect x="438" y="98" width="70" height="8" rx="3" fill="#ffe08a"/>
+<path d="M118 292V176q0-12 12-14l42-40q8-8 20-8h292q14 0 22 10l44 50 134 8q14 2 14 16v94z" fill="url(#pb)"/>
+<path d="M118 236h610v56H118z" fill="#1f2a17" opacity=".55"/><path d="M118 244h610" stroke="#ff7a1a" stroke-width="6"/>
+<path d="M186 140q4-14 16-14h120v54H168z" fill="url(#pg)"/><path d="M338 126h150q10 0 15 8l36 46H338z" fill="url(#pg)"/><path d="M330 124v60" stroke="#2f4122" stroke-width="8"/>
+<path d="M572 142l8-34 8 2-6 36z" fill="#222"/>
+<rect x="214" y="194" width="22" height="7" rx="3" fill="#222"/><rect x="408" y="194" width="22" height="7" rx="3" fill="#222"/>
+<path d="M334 190v48M488 190v48" stroke="#2a3a1f" stroke-width="3"/>
+<circle cx="715" cy="210" r="14" fill="url(#hl)"/><circle cx="715" cy="210" r="8" fill="#fff3b8"/><circle cx="715" cy="210" r="34" fill="url(#hl)" opacity=".5"/>
+<rect x="700" y="232" width="34" height="9" rx="3" fill="#161616"/><rect x="694" y="266" width="44" height="14" rx="4" fill="#1c1c1c"/>
+<circle cx="192" cy="310" r="64" fill="#0b0d09"/><circle cx="640" cy="310" r="64" fill="#0b0d09"/>
+<g fill="#111" stroke="#2b3326" stroke-width="3"><circle cx="192" cy="316" r="58"/><circle cx="640" cy="316" r="58"/></g>
+<g stroke="#222" stroke-width="5" stroke-dasharray="7 9"><circle cx="192" cy="316" r="52" fill="none"/><circle cx="640" cy="316" r="52" fill="none"/></g>
+<g fill="#6a7168"><circle cx="192" cy="316" r="30"/><circle cx="640" cy="316" r="30"/></g><g fill="#2b2f29"><circle cx="192" cy="316" r="9"/><circle cx="640" cy="316" r="9"/></g>
+<g fill="#cfd5c8"><circle cx="192" cy="292" r="3"/><circle cx="216" cy="316" r="3"/><circle cx="192" cy="340" r="3"/><circle cx="168" cy="316" r="3"/><circle cx="640" cy="292" r="3"/><circle cx="664" cy="316" r="3"/><circle cx="640" cy="340" r="3"/><circle cx="616" cy="316" r="3"/></g>
+<g fill="#5a432c" opacity=".88"><path d="M118 292q10-34 40-26 14-18 36-4 18-10 40 2 10-6 24 4l14 24z"/><path d="M582 292q12-30 40-22 16-14 34-2 22-8 40 8l36-4 4 20z"/><circle cx="320" cy="262" r="9"/><circle cx="348" cy="272" r="6"/><circle cx="470" cy="266" r="8"/><circle cx="504" cy="278" r="5"/><path d="M400 292l8-26 14 8 10-14 12 22z"/></g>
+<path d="M118 292h610" stroke="#0b0d09" stroke-width="3"/></svg>`;
+const TOPO=`<svg class="topo" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#9bb87a" stroke-width="1.2" opacity=".5">${[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>`<path d="M${-40-i*8} ${520-i*38}C${200+i*22} ${430-i*30} ${380+i*16} ${600-i*42} ${640+i*10} ${470-i*34}S${980-i*6} ${380-i*30} ${1260+i*8} ${430-i*28}"/>`).join("")}</g><g fill="none" stroke="#ff7a1a" stroke-width="1" opacity=".22">${[0,1,2,3,4].map(i=>`<ellipse cx="${900+i*4}" cy="${190+i*3}" rx="${60+i*34}" ry="${30+i*20}"/>`).join("")}</g></svg>`;
+const MUD=`<svg class="mudline" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 90V46c60 20 100-26 170-10s100 30 170 8 90-34 160-12 110 20 170-4 100-30 170-6 100 26 160 6 100-24 200 4v58z"/></svg>`;
+
+
+/* ======================= PARTE PUBBLICA ======================= */
+const pubOk=x=>x&&x.published&&(!x.publish_at||new Date(x.publish_at)<=new Date());
+const lines=t=>String(t||"").split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+const kv=l=>{const m=l.match(/^(.*?)\s*(?:\||:)\s*(.+)$/);return m?[m[1],m[2]]:[l,""]};
+async function loadPublic(){
+  const get=async(t,f)=>{const r=await f(sb.from(t));if(r.error)throw r.error;return r.data||[]};
+  try{
+    const [s,v,n,c,k,o,g]=await Promise.all([
+      get("site_settings",t=>t.select("data").limit(1)),
+      get("videos",t=>t.select("*").order("posted_on",{ascending:false})),
+      get("news",t=>t.select("*").order("created_at",{ascending:false})),
+      get("collabs",t=>t.select("*").order("sort")),
+      get("discount_codes",t=>t.select("*")),
+      get("outings",t=>t.select("*").order("outing_on",{ascending:false})),
+      get("garage_entries",t=>t.select("*").order("done_on",{ascending:false}))]);
+    P.site=(s[0]&&s[0].data)||{};
+    P.videos=v.filter(pubOk).sort((a,b)=>(new Date(b.posted_on||b.created_at))-(new Date(a.posted_on||a.created_at)));
+    P.news=n.filter(pubOk);P.collabs=c.filter(x=>x.published);
+    P.codes=k.filter(x=>x.public&&x.active&&(!x.expires_on||x.expires_on>=iso(new Date())));
+    P.outings=o.filter(pubOk);P.garage=g.filter(x=>x.public);P.missing=false;
+  }catch(e){console.error(e);P.missing=true}
+  P.loaded=true;applyTheme();
+}
+function applyTheme(){
+  const s=SITE();if(s.accent&&/^#[0-9a-f]{6}$/i.test(s.accent))document.documentElement.style.setProperty("--or",s.accent);
+  if(s.green&&/^#[0-9a-f]{6}$/i.test(s.green))document.documentElement.style.setProperty("--green",s.green);
+}
+function setMeta(title,desc){
+  const s=SITE(),t=title?title+" · "+(s.brand||"La Panda di Zio Nicola"):(s.seo_title||s.brand||"La Panda di Zio Nicola");document.title=t;
+  const d=desc||s.seo_desc||"Il sito ufficiale de La Panda di Zio Nicola: Fiat Panda 141 4x4, modifiche old style, offroad e collaborazioni.";
+  [["name","description"],["property","og:title"],["property","og:description"],["name","twitter:title"],["name","twitter:description"]].forEach(([a,k])=>{const m=document.querySelector(`meta[${a}="${k}"]`);if(m)m.setAttribute("content",/title/.test(k)?t:d)});
+}
+const proute=()=>{const h=location.hash||"";if(/^#staff/.test(h)||/access_token|type=recovery|error_description/.test(h))return{staff:true};const p=h.replace(/^#\/?/,"").split("/");return{staff:false,page:p[0]||"home",id:p[1]||""}};
+const NAVP=[["","Home"],["video","Video"],["panda","La Panda"],["offroad","Offroad"],["collab","Collab"],["news","News"],["contatti","Contatti"]];
+function pHead(cur){
+  const s=SITE(),b=s.banner||{};
+  const ban=b.on&&b.text?`<div class="bnr">${b.link&&safeUrl(b.link)?`<a href="${esc(safeUrl(b.link))}" target="_blank" rel="noopener">${esc(b.text)}</a>`:esc(b.text)}</div>`:"";
+  return ban+`<header class="ph"><div class="ph-in"><a class="brand" href="#/" aria-label="Home"><i>ZN</i><span>${esc(s.brand||"La Panda di Zio Nicola")}<small>FIAT PANDA 141 4X4</small></span></a><button class="burger" data-burger aria-label="Apri il menu">☰</button><nav class="pn" id="pn" aria-label="Menu principale">${NAVP.map(([h,n])=>`<a href="#/${h}" class="${cur===h?"on":""}">${n}</a>`).join("")}${safeUrl((s.socials||{}).tiktok)?`<a class="btn sm" style="margin-left:6px" href="${esc(safeUrl((s.socials||{}).tiktok))}" target="_blank" rel="noopener">TikTok</a>`:""}</nav></div></header>`;
+}
+function socialLinks(){const so=SITE().socials||{};const L=SOCIALS.filter(([k])=>safeUrl(so[k]));return L.length?`<div class="soc">${L.map(([k,n,ic])=>`<a href="${esc(safeUrl(so[k]))}" target="_blank" rel="noopener">${svg(ic).replace("<svg",'<svg width="18" height="18"')}${n}</a>`).join("")}</div>`:""}
+function pFoot(){const s=SITE();return `<footer class="ft"><div class="w"><div><div class="brand"><i>ZN</i><span>${esc(s.brand||"La Panda di Zio Nicola")}</span></div><p style="margin-top:12px;max-width:420px">${esc(s.footer||"Progetto personale di un creator: Fiat Panda 141 4x4, modifiche old style, avventure offroad e contenuti automotive.")}</p>${socialLinks()}</div><div><h4>Sezioni</h4><p>${NAVP.slice(1).map(([h,n])=>`<a href="#/${h}">${n}</a>`).join("<br>")}</p></div><div><h4>Contatti</h4><p>${s.contact_email&&/^[^@\s]+@[^@\s]+$/.test(s.contact_email)?`<a href="mailto:${esc(s.contact_email)}">${esc(s.contact_email)}</a><br>`:""}<a href="#/contatti">Proposte per aziende</a><br><a href="#staff">Area staff</a></p></div></div><div class="w" style="display:block;margin-top:26px"><p style="font-size:13px">© ${new Date().getFullYear()} ${esc(s.brand||"La Panda di Zio Nicola")} · Sito non affiliato a Fiat né a TikTok. I marchi citati appartengono ai rispettivi proprietari.</p></div></footer>`}
+const vCard=v=>`<button class="vc rv" data-vid="${esc(v.id)}"><div class="th" ${bg(v.thumb_path)}>${v.thumb_path?"":PANDA_SVG}<span class="play">▶</span></div><div class="bd"><span class="tag">${esc(v.category)}</span><h3>${esc(v.title)}</h3><small>${v.posted_on?fmtD(v.posted_on):""}${v.views?" · "+num(v.views)+" visualizzazioni":""}</small></div></button>`;
+const nCard=n=>`<a class="nc rv" href="#/news/${esc(n.id)}">${n.image_path?`<div class="im" ${bg(n.image_path)}></div>`:""}<div class="bd"><span class="tag">${esc(n.category)}</span><h3>${esc(n.title)}</h3><p>${esc(String(n.body||"").slice(0,120))}${(n.body||"").length>120?"…":""}</p><small style="color:var(--muted)">${fmtD(n.created_at)}</small></div></a>`;
+function cCard(c){
+  const codes=P.codes.filter(k=>k.partner_id&&k.partner_id===c.partner_id);
+  return `<article class="cc rv"><div class="lg">${c.logo_path?`<img src="${esc(pubUrl(c.logo_path))}" alt="Logo ${esc(c.name)}" loading="lazy">`:`<b>${esc(c.name)}</b>`}</div><h3>${esc(c.name)}</h3>${c.summary?`<p>${esc(c.summary)}</p>`:""}${c.products?`<p><b class="kick" style="display:block">Prodotti presentati</b>${esc(c.products)}</p>`:""}${c.review?`<p><b class="kick" style="display:block">La recensione di Zio Nicola</b>${esc(c.review)}</p>`:""}${codes.map(k=>`<div class="code"><div><b>${esc(k.code)}</b><small>${esc(k.description||"Codice sconto")}${k.expires_on?" · fino al "+fmtD(k.expires_on):""}</small></div><button class="btn sm" data-copy="${esc(k.code)}">Copia</button></div>`).join("")}${safeUrl(c.website)?`<a class="btn o sm" href="${esc(safeUrl(c.website))}" target="_blank" rel="noopener">Vai al sito del partner</a>`:""}</article>`;
+}
+const secHead=(k,t,more)=>`<div class="sh rv"><div><div class="kick">${k}</div><h2>${t}</h2></div>${more||""}</div>`;
+function pHome(){
+  const s=SITE(),so=s.socials||{},ct=s.counters||{},tt=safeUrl(so.tiktok);
+  const title=esc(s.hero_title||"La Panda di Zio Nicola").replace("Zio Nicola","<em>Zio Nicola</em>");
+  const vids=P.videos.slice(0,6),pop=P.videos.filter(v=>N(v.views)>0).sort((a,b)=>N(b.views)-N(a.views)).slice(0,4);
+  const cnt=[["followers","Follower"],["likes","Mi piace"],["views","Visualizzazioni"],["videos","Video"]].filter(([k])=>N(ct[k])>0);
+  return `<section class="hero"><div class="lay" data-px=".12">${s.hero_image?`<div class="img" ${bg(s.hero_image)}></div>`:""}${TOPO}</div><div class="lay" data-px=".25" style="inset:auto 0 0;height:50%;background:linear-gradient(transparent,#1b2514aa);clip-path:polygon(0 60%,12% 38%,24% 52%,38% 22%,52% 48%,66% 30%,80% 54%,100% 36%,100% 100%,0 100%)"></div><img class="car photo" data-px="-.04" src="img/panda-fronte.jpg" alt="La Fiat Panda 141 4x4 verde opaco" fetchpriority="high">${MUD}<div class="hero-in"><div class="kick">Creator automotive · TikTok</div><h1>${title}</h1><p>${esc(s.hero_sub||"Fiat Panda 141 4x4, modifiche old style, elaborazioni e avventure offroad. Una Panda, tanta strada, zero asfalto.")}</p><div class="heroact">${tt?`<a class="btn" href="${esc(tt)}" target="_blank" rel="noopener">Seguimi su TikTok</a>`:""}<a class="btn o" href="#/video">Guarda i video</a><a class="btn o" href="#/collab">Collaborazioni</a></div></div></section>
+  ${s.intro?`<section class="sec"><div class="w"><div class="prose rv">${esc(s.intro)}</div></div></section>`:""}
+  <section class="sec"><div class="w">${secHead("Ultimi video","Dal <b>garage</b> allo sterrato",`<a class="btn o sm" href="#/video">Tutti i video</a>`)}${vids.length?`<div class="gv">${vids.map(vCard).join("")}</div>`:`<div class="empty">I primi video arrivano presto.${tt?` Intanto trovi tutto su <a href="${esc(tt)}" target="_blank" rel="noopener" style="color:var(--or2)">TikTok</a>.`:""}</div>`}</div></section>
+  ${pop.length?`<section class="sec alt"><div class="w">${secHead("Più visti","I video <b>più popolari</b>")}<div class="gv">${pop.map(vCard).join("")}</div></div></section>`:""}
+  ${P.collabs.length?`<section class="sec"><div class="w">${secHead("Partner","Collaborazioni in <b>evidenza</b>",`<a class="btn o sm" href="#/collab">Tutte</a>`)}<div class="cl">${P.collabs.filter(c=>c.active).slice(0,3).map(cCard).join("")}</div></div></section>`:""}
+  ${P.news.length?`<section class="sec alt"><div class="w">${secHead("News","Ultime <b>novità</b>",`<a class="btn o sm" href="#/news">Tutte</a>`)}<div class="cards">${P.news.slice(0,3).map(nCard).join("")}</div></div></section>`:""}
+  ${cnt.length?`<section class="sec"><div class="w">${secHead("Numeri","La <b>community</b>")}<div class="stats">${cnt.map(([k,n])=>`<div class="stat rv"><b>${num(ct[k])}</b><span>${n}</span></div>`).join("")}</div><p style="color:var(--muted);font-size:13px;margin-top:10px">Dati inseriti dal creator${ct.updated?" · aggiornati il "+fmtD(ct.updated):""}.</p></div></section>`:""}
+  <section class="sec"><div class="w">${secHead("Social","Seguimi <b>ovunque</b>")}${socialLinks()||`<div class="empty">I collegamenti ai social saranno disponibili a breve.</div>`}</div></section>`;
+}
+let VF="";
+function pVideo(){
+  const L=P.videos.filter(v=>!VF||v.category===VF);
+  return `<section class="pg"><div class="w"><div class="kick">Videoteca</div><h1>Video</h1><p>Modifiche, offroad, tutorial e dietro le quinte della Panda. Clicca un video per guardarlo qui o aprirlo su TikTok.</p></div></section><section class="sec" style="padding-top:26px"><div class="w"><div class="tools" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px"><button class="chip ${VF?"":"on"}" data-vf="">Tutti</button>${CATS.map(c=>`<button class="chip ${VF===c?"on":""}" data-vf="${esc(c)}">${c}</button>`).join("")}</div>${L.length?`<div class="gv">${L.map(vCard).join("")}</div>`:`<div class="empty">Nessun video in questa categoria, per ora.</div>`}</div></section>`;
+}
+function pPanda(){
+  const s=SITE(),pa=s.panda||{},specs=lines(pa.specs).map(kv),evo=lines(pa.evolution).map(kv);
+  const hist=pa.history||"La Fiat Panda di prima generazione, disegnata da Giorgetto Giugiaro e prodotta dal 1980, è diventata un'icona delle strade di montagna grazie alla versione 4x4 introdotta nel 1983. Semplice, leggera e quasi indistruttibile: è la base perfetta per un progetto offroad old style.";
+  const G=k=>P.garage.filter(g=>g.kind===k);
+  const mods=[["estetica","Modifiche estetiche"],["meccanica","Modifiche meccaniche"],["accessorio","Accessori"]].map(([k,n])=>{const L=G(k);return L.length?`<div class="box rv"><h3 style="font-size:26px;margin-bottom:10px">${n}</h3>${L.map(g=>`<p style="margin:0 0 10px"><b>${esc(g.title)}</b>${g.component?` · <span style="color:var(--muted)">${esc(g.component)}</span>`:""}<br><small style="color:var(--muted)">${fmtD(g.done_on)}</small>${g.notes?`<br>${esc(g.notes)}`:""}</p>`).join("")}</div>`:""}).join("");
+  const ba=P.garage.filter(g=>g.before_path&&g.after_path);
+  return `<section class="pg"><div class="w"><div class="kick">Il progetto</div><h1>La Panda</h1><p>Fiat Panda 141 4x4: la protagonista assoluta.</p></div></section>
+  <section class="sec" style="padding-top:30px"><div class="w g2" style="display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"><div class="rv"><div class="kick">Storia</div><h2 style="font-size:44px;margin-bottom:14px">Una leggenda <b style="color:var(--or)">4x4</b></h2><div class="prose" style="font-size:17px">${esc(hist)}</div></div><div class="rv"><img class="ph1" src="img/panda-lato.jpg" alt="La Panda 4x4 Trekking vista di lato" loading="lazy"></div></div></section>
+  <section class="sec alt"><div class="w">${secHead("Galleria","La Panda <b>da vicino</b>")}<div class="gal rv">${[["panda-fronte.jpg","La Panda 141 4x4"],["verniciatura.jpg","La verniciatura"],["vernice-opaca.jpg","Finitura verde opaco"],["interni.jpg","Gli interni"],["pzr-strumento.jpg","Strumento PZR in plancia"]].map(([f,c])=>`<figure><img src="img/${f}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join("")}</div></div></section>
+  ${specs.length?`<section class="sec alt"><div class="w">${secHead("Dati","Scheda <b>tecnica</b>")}<div class="box rv"><table class="spec"><tbody>${specs.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</tbody></table></div></div></section>`:""}
+  ${mods?`<section class="sec"><div class="w">${secHead("Elaborazioni","Cosa ho <b>modificato</b>")}<div class="cl">${mods}</div></div></section>`:""}
+  ${evo.length?`<section class="sec alt"><div class="w">${secHead("Cronologia","<b>Evoluzione</b> nel tempo")}<ul class="tl rv">${evo.map(([a,b])=>`<li><b>${esc(a)}</b><div>${esc(b)}</div></li>`).join("")}</ul></div></section>`:""}
+  ${ba.length?`<section class="sec"><div class="w">${secHead("Prima e dopo","La <b>trasformazione</b>")}<div class="cl">${ba.map(g=>`<div class="rv"><div class="ba"><img src="${esc(pubUrl(g.before_path))}" alt="Prima: ${esc(g.title)}" loading="lazy"><img class="af" src="${esc(pubUrl(g.after_path))}" alt="Dopo: ${esc(g.title)}" loading="lazy"><i></i><span style="left:10px">Prima</span><span style="right:10px">Dopo</span><input type="range" min="0" max="100" value="50" aria-label="Confronta prima e dopo" data-ba></div><h3 style="font-size:22px;margin-top:8px">${esc(g.title)}</h3></div>`).join("")}</div></div></section>`:""}
+  ${!mods&&!evo.length&&!specs.length?`<section class="sec"><div class="w"><div class="empty">Scheda tecnica, modifiche ed evoluzione saranno pubblicate dal creator.</div></div></section>`:""}`;
+}
+function pOffroad(){
+  const places=[...new Set(P.outings.map(o=>String(o.place||"").trim()).filter(Boolean))];
+  return `<section class="pg"><div class="w"><div class="kick">Diario di bordo</div><h1>Offroad</h1><p>Uscite, raduni e luoghi attraversati con la Panda.</p></div></section><section class="sec" style="padding-top:30px"><div class="w">${places.length?`<div class="soc" style="margin-bottom:26px">${places.map(p=>`<span class="tag or">${esc(p)}</span>`).join("")}</div>`:""}${P.outings.length?P.outings.map(o=>`<article class="box rv" style="margin-bottom:20px"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="tag">${fmtD(o.outing_on)}</span>${o.place?`<span class="tag ok">${esc(o.place)}</span>`:""}${o.rally?`<span class="tag or">Raduno</span>`:""}</div><h2 style="font-size:36px;margin:10px 0">${esc(o.title)}</h2><div class="prose" style="font-size:17px">${esc(o.body||"")}</div>${(o.photos||[]).length?`<div class="gv" style="margin-top:16px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">${o.photos.map(p=>`<div class="ba" style="aspect-ratio:1"><img src="${esc(pubUrl(p))}" alt="Foto di ${esc(o.title)}" loading="lazy"></div>`).join("")}</div>`:""}</article>`).join(""):`<div class="empty">Il diario delle avventure si riempirà con le prossime uscite.</div>`}</div></section>`;
+}
+function pCollab(){
+  const a=P.collabs.filter(c=>c.active),p=P.collabs.filter(c=>!c.active);
+  return `<section class="pg"><div class="w"><div class="kick">Partner</div><h1>Collaborazioni</h1><p>Le aziende che sostengono il progetto: prodotti presentati, recensioni e codici sconto per la community.</p></div></section><section class="sec" style="padding-top:30px"><div class="w">${a.length?`<div class="cl">${a.map(cCard).join("")}</div>`:`<div class="empty">Nessuna collaborazione attiva al momento.</div>`}${p.length?`<div style="margin-top:46px">${secHead("Archivio","Collaborazioni <b>passate</b>")}<div class="cl">${p.map(cCard).join("")}</div></div>`:""}<div class="box rv" style="margin-top:40px;text-align:center"><h3 style="font-size:32px">Sei un'azienda?</h3><p style="color:var(--muted)">Proponi una collaborazione: prodotti per la Panda, accessori, officine, abbigliamento outdoor.</p><a class="btn" href="#/contatti">Scrivimi</a></div></div></section>`;
+}
+function pNews(){return `<section class="pg"><div class="w"><div class="kick">Aggiornamenti</div><h1>News</h1><p>Novità sul progetto, nuovi video, modifiche alla Panda e annunci.</p></div></section><section class="sec" style="padding-top:30px"><div class="w">${P.news.length?`<div class="cards">${P.news.map(nCard).join("")}</div>`:`<div class="empty">Ancora nessuna notizia pubblicata.</div>`}</div></section>`}
+function pNotizia(id){
+  const n=P.news.find(x=>x.id===id);if(!n)return `<section class="pg"><div class="w"><h1>Notizia non trovata</h1><p><a href="#/news" style="color:var(--or2)">← Tutte le news</a></p></div></section>`;
+  return `<section class="pg"><div class="w"><a href="#/news" style="color:var(--or2)">← Tutte le news</a><div style="margin-top:16px"><span class="tag">${esc(n.category)}</span> <small style="color:var(--muted)">${fmtD(n.created_at)}</small></div><h1 style="margin-top:8px">${esc(n.title)}</h1></div></section><section class="sec" style="padding-top:20px"><div class="w">${n.image_path?`<div class="ba" style="aspect-ratio:16/9;margin-bottom:24px"><img src="${esc(pubUrl(n.image_path))}" alt="${esc(n.title)}"></div>`:""}<div class="prose">${esc(n.body||"")}</div></div></section>`;
+}
+const CF={f:{},busy:false,done:false,err:""};
+function pContatti(){
+  const i=(k,l,o={})=>`<div class="f ${o.full?"full":""}"><label class="l">${l}</label>${o.ta?`<textarea data-cf="${k}" rows="5" maxlength="2000">${esc(CF.f[k]||"")}</textarea>`:`<input data-cf="${k}" ${o.t?`type="${o.t}"`:""} maxlength="${o.ml||120}" value="${esc(CF.f[k]||"")}" ${o.ac?`autocomplete="${o.ac}"`:""}>`}</div>`;
+  return `<section class="pg"><div class="w"><div class="kick">Business</div><h1>Contatti</h1><p>Modulo per aziende, proposte di collaborazione e richieste commerciali.</p></div></section><section class="sec" style="padding-top:30px"><div class="w" style="display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"><div class="box">${CF.done?`<h3 style="font-size:30px">Messaggio inviato ✔</h3><p>Grazie! Ti risponderò appena possibile.</p><button class="btn o" data-cfnew>Invia un altro messaggio</button>`:`<h3 style="font-size:30px;margin-bottom:14px">Scrivimi</h3><div class="form">${i("company","Azienda")}${i("name","Nome e cognome *",{ac:"name"})}${i("email","Email *",{t:"email",ac:"email"})}${i("phone","Telefono",{ac:"tel"})}${i("subject","Oggetto",{full:1})}${i("message","Messaggio *",{full:1,ta:1})}<div style="position:absolute;left:-9999px" aria-hidden="true"><input data-cf="hp" tabindex="-1" autocomplete="off"></div></div>${CF.err?`<p style="color:#ff9a9e">${esc(CF.err)}</p>`:""}<p><button class="btn" data-cfsend ${CF.busy?"disabled":""}>${CF.busy?"Invio…":"Invia messaggio"}</button></p>`}</div><div class="box"><h3 style="font-size:30px;margin-bottom:12px">Altri canali</h3>${socialLinks()||`<p style="color:var(--muted)">Link social in arrivo.</p>`}${SITE().contact_email?`<p style="margin-top:14px">Email: <a href="mailto:${esc(SITE().contact_email)}" style="color:var(--or2)">${esc(SITE().contact_email)}</a></p>`:""}</div></div></section>`;
+}
+async function sendContact(){
+  const f=CF.f;CF.err="";if(f.hp)return;
+  if(!f.name||f.name.trim().length<2||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email||"")||!f.message||f.message.trim().length<5){CF.err="Compila nome, email valida e messaggio.";render();return}
+  CF.busy=true;render();
+  const {error}=await sb.from("contact_messages").insert({company:(f.company||"").trim(),name:f.name.trim(),email:f.email.trim(),phone:(f.phone||"").trim(),subject:(f.subject||"").trim(),message:f.message.trim()});
+  CF.busy=false;if(error){CF.err="Invio non riuscito, riprova tra poco.";render();return}
+  CF.done=true;CF.f={};render();
+}
+function renderPublic(){
+  const r=proute(),pg=r.page,cur=({home:"",news:"news",notizia:"news"})[pg]??pg;
+  if(!P.loaded){root.innerHTML=pHead("")+`<div class="w" style="padding:120px 20px;text-align:center;color:var(--muted)">Caricamento…</div>`;return}
+  let body,meta=["",""];
+  if(P.missing)body=`<section class="pg"><div class="w"><h1>Sito in allestimento</h1><p>Il database non è ancora pronto. Se sei lo staff: esegui <b>supabase-panda.sql</b> in Supabase.</p></div></section>`;
+  else if(pg==="video"){body=pVideo();meta=["Video"]}else if(pg==="panda"){body=pPanda();meta=["La Panda 141 4x4"]}else if(pg==="offroad"){body=pOffroad();meta=["Offroad"]}else if(pg==="collab"){body=pCollab();meta=["Collaborazioni"]}else if(pg==="news"&&!r.id){body=pNews();meta=["News"]}else if(pg==="notizia"||(pg==="news"&&r.id)){body=pNotizia(r.id);const n=P.news.find(x=>x.id===r.id);meta=[n?n.title:"News",n?String(n.body||"").slice(0,150):""]}else if(pg==="contatti"){body=pContatti();meta=["Contatti"]}else{body=pHome()}
+  root.innerHTML=`<div class="pub">${pHead(cur)}<main id="main">${body}</main>${pFoot()}</div>`;
+  setMeta(meta[0],meta[1]);hydrate();parallax();
+}
+function modal(html,wide){closeModal();const m=document.createElement("div");m.className="mod";m.id="mod";m.innerHTML=`<div class="in ${wide?"wide":""}" role="dialog" aria-modal="true">${html}</div>`;m.addEventListener("mousedown",e=>{if(e.target===m)closeModal()});document.body.appendChild(m);return m}
+function closeModal(){const m=$("#mod");if(m)m.remove()}
+function openVideo(id){
+  const v=P.videos.find(x=>x.id===id);if(!v)return;
+  const tid=v.tiktok_id||tiktokId(v.tiktok_url),u=safeUrl(v.tiktok_url);
+  modal(`<div class="mh"><h3>${esc(v.title)}</h3><button class="btn o sm" data-close aria-label="Chiudi">✕</button></div>${tid?`<iframe src="https://www.tiktok.com/embed/v2/${esc(tid)}" allow="encrypted-media;fullscreen" loading="lazy" title="${esc(v.title)}"></iframe>`:`<div class="empty">Anteprima non disponibile per questo link.</div>`}${v.description?`<p style="color:#c8cfbc">${esc(v.description)}</p>`:""}${v.hashtags?`<p style="color:var(--or2)">${esc(v.hashtags)}</p>`:""}<div style="display:flex;gap:10px;flex-wrap:wrap">${u?`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Apri su TikTok</a>`:""}<button class="btn o" data-close>Chiudi</button></div>`,true);
+}
+
+
+/* ======================= STAFF: base, moduli, form ======================= */
+const ADMIN="__admin__";
+const SECS=[["oggi","Oggi","today",null],["stats","Dashboard creator","dash","stats"],["video","Video e TikTok","video","video"],["news","News","news","news"],["offroad","Diario offroad","off","offroad"],["media","Media Center","media","media"],["collab","Collaborazioni","collab","collab"],["economia","Economia","money","economia"],["community","Community","comm","community"],["garage","Garage Panda","garage","garage"],["social","Social","social","social"],["staff","Staff","staff",ADMIN],["settings","Impostazioni","cog",ADMIN]];
+const GROUPS=[["Panoramica",["oggi","stats"]],["Contenuti",["video","news","offroad","media"]],["Business",["collab","economia","community"]],["Panda e social",["garage","social"]],["Amministrazione",["staff","settings"]]];
+const isAdmin=()=>profile&&profile.role==="admin";
+const can=id=>{const s=SECS.find(x=>x[0]===id);if(!s)return false;if(!s[3])return true;if(isAdmin())return true;if(s[3]===ADMIN)return false;return(profile.sections||[]).includes(s[3])};
+const hasSec=k=>isAdmin()||(profile&&(profile.sections||[]).includes(k));
+const ROLES={admin:"Admin",editor:"Editor",collaboratore:"Collaboratore"};
+D={err:{}};
+const LOADS=[["videos","created_at",0,"video"],["news","created_at",0,"news"],["outings","outing_on",0,"offroad"],["garage_entries","done_on",0,"garage"],["garage_deadlines","due_on",1,"garage"],["partners","name",1,"collab"],["partner_contacts","at",0,"collab"],["partner_products","received_on",0,"collab"],["discount_codes","created_at",0,"collab"],["collabs","sort",1,"collab"],["social_posts","planned_on",1,"social"],["caption_library","created_at",0,"social"],["community_items","created_at",0,"community"],["contact_messages","created_at",0,["community","collab"]],["finance_entries","entry_on",0,"economia"],["stats_snapshots","taken_on",1,"stats"],["media","created_at",0,["media","video","news","garage","offroad","collab"]]];
+async function reloadTable(t,o,asc){
+  const L=LOADS.find(x=>x[0]===t);const r=await sb.from(t).select("*").order(o||(L&&L[1])||"created_at",{ascending:asc!=null?!!asc:!!(L&&L[2])}).limit(3000);
+  D.err[t]=!!r.error;D[t]=r.error?[]:(r.data||[]);return D[t];
+}
+async function loadStaff(){
+  const jobs=LOADS.filter(([,, ,s])=>[].concat(s).some(hasSec)).map(([t])=>reloadTable(t));
+  if(isAdmin()){jobs.push((async()=>{const r=await sb.from("profiles").select("*").order("created_at",{ascending:false});D.profiles=r.data||[];const a=await sb.from("audit_log").select("*").order("at",{ascending:false}).limit(150);D.audit_log=a.data||[]})())}
+  jobs.push((async()=>{const r=await sb.from("private_settings").select("*");const m={};(r.data||[]).forEach(x=>m[x.key]=x.value);D.webhook=(m.discord_webhook&&m.discord_webhook.url)||"";D.goals=m.goals||{}})());
+  await Promise.all(jobs);
+}
+async function notifyDiscord(text){
+  const u=D.webhook;if(!u||!/^https:\/\/(discord|discordapp)\.com\/api\/webhooks\//.test(u))return;
+  try{await fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({content:String(text).slice(0,1900),username:"La Panda di Zio Nicola"})})}catch(e){}
+}
+/* ---------- upload immagini ---------- */
+async function compress(file){
+  if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size<350000&&file.type!=="image/jpeg")return file;
+  try{
+    const bmp=await createImageBitmap(file),max=1800,k=Math.min(1,max/Math.max(bmp.width,bmp.height));
+    if(k===1&&file.size<900000)return file;
+    const c=document.createElement("canvas");c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+    const png=file.type==="image/png"&&file.size<2500000;
+    const b=await new Promise(r=>c.toBlob(r,png?"image/png":"image/jpeg",.85));return b&&b.size<file.size?b:file;
+  }catch(e){return file}
+}
+async function uploadFile(file,{bucket="panda-public",folder="Generale"}={}){
+  const f=await compress(file),ext=(f.type.split("/")[1]||"bin").replace("jpeg","jpg").replace("svg+xml","svg"),base=file.name.replace(/\.[^.]+$/,"").normalize("NFD").replace(/[^\w-]+/g,"-").slice(0,40)||"file";
+  const path=folder.replace(/[^\w-]+/g,"-")+"/"+Date.now().toString(36)+"-"+base+"."+ext;
+  const {error}=await sb.storage.from(bucket).upload(path,f,{contentType:f.type||file.type,upsert:false});if(error)throw error;
+  try{await sb.from("media").insert({bucket,path,name:file.name,folder,mime:f.type||file.type,size:f.size||file.size,created_by:profile.id})}catch(e){}
+  return path;
+}
+/* ---------- motore dei moduli ---------- */
+const opt=(o,v)=>(typeof o==="function"?o():o).map(x=>{const a=Array.isArray(x)?x:[x,x];return `<option value="${esc(a[0])}" ${String(v)===String(a[0])?"selected":""}>${esc(a[1])}</option>`}).join("");
+function fieldHTML(f,row){
+  const v=row?row[f.k]:(f.def!==undefined?f.def:""),cls="f "+(f.full?"full":""),L=`<label class="l" for="f_${f.k}">${f.l}${f.req?" *":""}</label>`,nm=`name="${f.k}" id="f_${f.k}"`;
+  if(f.t==="chk")return `<div class="f ${f.full?"full":""}" style="flex-direction:row;align-items:center;gap:10px"><input type="checkbox" ${nm} ${(row?row[f.k]:f.def)?"checked":""}><label class="l" for="f_${f.k}" style="margin:0">${f.l}</label></div>`;
+  if(f.t==="ta")return `<div class="${cls}">${L}<textarea ${nm} rows="${f.rows||4}" placeholder="${esc(f.ph||"")}">${esc(v)}</textarea></div>`;
+  if(f.t==="sel")return `<div class="${cls}">${L}<select ${nm}>${f.blank?`<option value="">${f.blank}</option>`:""}${opt(f.opts,v)}</select></div>`;
+  if(f.t==="img")return `<div class="${cls}">${L}<div class="img-pv">${v?`<img src="${esc(pubUrl(v))}" alt="" onerror="this.style.display='none'">`:""}<input type="file" accept="image/*" name="${f.k}__file"><input type="hidden" name="${f.k}__cur" value="${esc(v||"")}">${v?`<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" name="${f.k}__rm"> Rimuovi</label>`:""}</div></div>`;
+  if(f.t==="imgs")return `<div class="${cls}">${L}<div class="img-pv">${(v||[]).map(p=>`<img src="${esc(pubUrl(p))}" alt="">`).join("")}</div><input type="file" accept="image/*" multiple name="${f.k}__file"><input type="hidden" name="${f.k}__cur" value="${esc(JSON.stringify(v||[]))}">${(v||[]).length?`<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" name="${f.k}__rm"> Rimuovi le foto attuali</label>`:""}</div>`;
+  const type=({n:"number",d:"date",dt:"datetime-local",url:"url",email:"email",color:"color"})[f.t]||"text";
+  const val=f.t==="dt"?locDT(v):(f.t==="d"&&v?String(v).slice(0,10):v);
+  return `<div class="${cls}">${L}<input ${nm} type="${type}" ${f.t==="n"?'step="any" inputmode="decimal"':""} value="${esc(val??"")}" placeholder="${esc(f.ph||"")}" ${f.req?"required":""} maxlength="${f.t==="n"?20:400}"></div>`;
+}
+async function collectForm(form,fields,old){
+  const o={};
+  for(const f of fields){
+    const el=form.elements[f.k];
+    if(f.t==="chk"){o[f.k]=!!el.checked;continue}
+    if(f.t==="img"){const cur=form.elements[f.k+"__cur"].value,rm=form.elements[f.k+"__rm"]?.checked,fl=form.elements[f.k+"__file"].files[0];o[f.k]=fl?await uploadFile(fl,{folder:f.folder||"Generale"}):(rm?null:(cur||null));continue}
+    if(f.t==="imgs"){let cur=[];try{cur=JSON.parse(form.elements[f.k+"__cur"].value||"[]")}catch(e){}if(form.elements[f.k+"__rm"]?.checked)cur=[];for(const fl of form.elements[f.k+"__file"].files)cur.push(await uploadFile(fl,{folder:f.folder||"Offroad"}));o[f.k]=cur;continue}
+    let v=el.value.trim();
+    if(f.req&&!v)throw new Error("Compila: "+f.l);
+    if(f.t==="n"){o[f.k]=v===""?(f.nullable?null:0):Number(v.replace(",","."));if(!isFinite(o[f.k]))throw new Error("Numero non valido: "+f.l)}
+    else if(f.t==="dt")o[f.k]=v?new Date(v).toISOString():null;
+    else if(f.t==="d")o[f.k]=v||null;
+    else if(f.t==="sel")o[f.k]=v||null;
+    else o[f.k]=v===""?(f.empty??null):v;
+  }
+  return o;
+}
+const FD={cat:CATS,vst:VST};
+const ENT={
+ videos:{tb:"videos",sec:"video",lab:"Video",fields:[
+  {k:"title",l:"Titolo",req:1,full:1},{k:"category",l:"Categoria",t:"sel",opts:CATS},{k:"status",l:"Stato",t:"sel",opts:VST},
+  {k:"tiktok_url",l:"Link TikTok",t:"url",full:1,ph:"https://www.tiktok.com/@…/video/123…"},{k:"description",l:"Descrizione / caption",t:"ta",full:1},{k:"hashtags",l:"Hashtag",full:1,ph:"#panda141 #4x4 #offroad"},
+  {k:"views",l:"Visualizzazioni",t:"n",nullable:1},{k:"likes",l:"Like",t:"n",nullable:1},{k:"comments",l:"Commenti",t:"n",nullable:1},{k:"posted_on",l:"Data pubblicazione",t:"d"},{k:"shoot_on",l:"Data riprese",t:"d"},
+  {k:"thumb_path",l:"Copertina / miniatura",t:"img",full:1,folder:"Copertine"},{k:"script",l:"Scaletta / copione",t:"ta",full:1,rows:6},
+  {k:"chk_cover",l:"Copertina pronta",t:"chk",virt:1},{k:"chk_caption",l:"Caption pronta",t:"chk",virt:1},{k:"chk_hashtags",l:"Hashtag pronti",t:"chk",virt:1},
+  {k:"published",l:"Visibile sul sito",t:"chk"},{k:"featured",l:"In evidenza",t:"chk"},{k:"publish_at",l:"Programma uscita sul sito",t:"dt"}],
+  pre:(o,row)=>{o.tiktok_id=tiktokId(o.tiktok_url)||null;o.checklist={cover:o.chk_cover,caption:o.chk_caption,hashtags:o.chk_hashtags};delete o.chk_cover;delete o.chk_caption;delete o.chk_hashtags;o.updated_at=new Date().toISOString();if(o.published&&!o.posted_on)o.posted_on=iso(new Date())},
+  fill:r=>({...r,chk_cover:(r.checklist||{}).cover,chk_caption:(r.checklist||{}).caption,chk_hashtags:(r.checklist||{}).hashtags}),
+  after:(o,row)=>{if(o.published&&!(row&&row.published))notifyDiscord("🎬 Nuovo video sul sito: "+o.title)}},
+ news:{tb:"news",sec:"news",lab:"Notizia",fields:[{k:"title",l:"Titolo",req:1,full:1},{k:"category",l:"Categoria",t:"sel",opts:["Aggiornamenti","Nuovi video","Modifiche alla Panda","Nuove collaborazioni","Annunci"]},{k:"published",l:"Pubblica sul sito",t:"chk"},{k:"body",l:"Testo",t:"ta",full:1,rows:8},{k:"image_path",l:"Immagine",t:"img",full:1,folder:"News"},{k:"publish_at",l:"Programma uscita",t:"dt"}],
+  pre:o=>{o.updated_at=new Date().toISOString()},after:(o,row)=>{if(o.published&&!(row&&row.published))notifyDiscord("📰 Nuova notizia: "+o.title)}},
+ outings:{tb:"outings",sec:"offroad",lab:"Uscita",fields:[{k:"title",l:"Titolo",req:1,full:1},{k:"outing_on",l:"Data",t:"d",def:iso(new Date())},{k:"place",l:"Luogo"},{k:"rally",l:"È un raduno",t:"chk"},{k:"published",l:"Visibile sul sito",t:"chk"},{k:"body",l:"Racconto",t:"ta",full:1,rows:7},{k:"photos",l:"Foto",t:"imgs",full:1,folder:"Offroad"},{k:"publish_at",l:"Programma uscita",t:"dt"}],pre:o=>{o.updated_at=new Date().toISOString()}},
+ garage_entries:{tb:"garage_entries",sec:"garage",lab:"Intervento",fields:[{k:"title",l:"Cosa è stato fatto",req:1,full:1},{k:"done_on",l:"Data",t:"d",def:iso(new Date())},{k:"km",l:"Km",t:"n",nullable:1},{k:"kind",l:"Tipo",t:"sel",opts:[["estetica","Modifica estetica"],["meccanica","Modifica meccanica"],["accessorio","Accessorio"],["manutenzione","Manutenzione"],["ricambio","Ricambio"]]},{k:"component",l:"Componente"},{k:"cost",l:"Costo (€)",t:"n"},{k:"notes",l:"Note",t:"ta",full:1},{k:"before_path",l:"Foto prima",t:"img",folder:"Garage"},{k:"after_path",l:"Foto dopo",t:"img",folder:"Garage"},{k:"public",l:"Mostra sul sito",t:"chk"}]},
+ garage_deadlines:{tb:"garage_deadlines",sec:"garage",lab:"Scadenza",fields:[{k:"title",l:"Descrizione",req:1,full:1},{k:"kind",l:"Tipo",t:"sel",opts:["bollo","assicurazione","revisione","tagliando","altro"]},{k:"due_on",l:"Scade il",t:"d"},{k:"due_km",l:"Oppure a km",t:"n",nullable:1},{k:"done",l:"Già fatto",t:"chk"}]},
+ social_posts:{tb:"social_posts",sec:"social",lab:"Post",fields:[{k:"title",l:"Titolo / idea",req:1,full:1},{k:"planned_on",l:"Data",t:"d",def:iso(new Date())},{k:"platform",l:"Piattaforma",t:"sel",opts:["TikTok","Instagram","YouTube","Facebook","Altro"]},{k:"status",l:"Stato",t:"sel",opts:["idea","pianificato","pubblicato"]},{k:"caption",l:"Caption",t:"ta",full:1},{k:"hashtags",l:"Hashtag",full:1},{k:"link",l:"Link al post",t:"url",full:1}]},
+ caption_library:{tb:"caption_library",sec:"social",lab:"Elemento",fields:[{k:"title",l:"Titolo",req:1,full:1},{k:"kind",l:"Tipo",t:"sel",opts:[["caption","Caption"],["hashtags","Set di hashtag"]]},{k:"body",l:"Testo",t:"ta",req:1,full:1,rows:5}]},
+ community_items:{tb:"community_items",sec:"community",lab:"Voce",fields:[{k:"body",l:"Testo",t:"ta",req:1,full:1},{k:"kind",l:"Tipo",t:"sel",opts:["suggerimento","domanda","iniziativa"]},{k:"author",l:"Da chi (nome social)"},{k:"status",l:"Stato",t:"sel",opts:["nuovo","valutato","fatto","scartato"]}]},
+ finance_entries:{tb:"finance_entries",sec:"economia",lab:"Movimento",fields:[{k:"description",l:"Descrizione",full:1},{k:"entry_on",l:"Data",t:"d",def:iso(new Date())},{k:"kind",l:"Tipo",t:"sel",opts:[["spesa","Spesa"],["entrata","Entrata"]]},{k:"category",l:"Categoria",t:"sel",opts:[["panda","Spese Panda"],["ricambi","Ricambi"],["carburante","Carburante"],["attrezzatura","Attrezzatura"],["collab","Collaborazioni"],["altro","Altro"]]},{k:"amount",l:"Importo (€)",t:"n",req:1},{k:"partner_id",l:"Collaborazione (facoltativo)",t:"sel",blank:"— nessuna —",opts:()=>(D.partners||[]).map(p=>[p.id,p.name])}],pre:o=>{if(!(o.amount>0))throw new Error("L'importo deve essere maggiore di zero.")}},
+ stats_snapshots:{tb:"stats_snapshots",sec:"stats",lab:"Snapshot",fields:[{k:"taken_on",l:"Data rilevazione",t:"d",def:iso(new Date()),req:1},{k:"followers",l:"Follower",t:"n",nullable:1},{k:"views",l:"Visualizzazioni totali",t:"n",nullable:1},{k:"likes",l:"Mi piace totali",t:"n",nullable:1},{k:"comments",l:"Commenti totali",t:"n",nullable:1},{k:"shares",l:"Condivisioni totali",t:"n",nullable:1},{k:"note",l:"Nota",full:1}]},
+ partners:{tb:"partners",sec:"collab",lab:"Azienda",fields:[{k:"name",l:"Azienda",req:1,full:1},{k:"status",l:"Stato trattativa",t:"sel",opts:[["contatto","Primo contatto"],["trattativa","In trattativa"],["attiva","Collaborazione attiva"],["conclusa","Conclusa"],["rifiutata","Rifiutata"]]},{k:"contact_name",l:"Referente"},{k:"email",l:"Email",t:"email"},{k:"phone",l:"Telefono"},{k:"website",l:"Sito web",t:"url"},{k:"deal_value",l:"Compenso concordato (€)",t:"n",nullable:1},{k:"payment_status",l:"Pagamento",t:"sel",opts:[["nessuno","Nessuno"],["da_fatturare","Da fatturare"],["fatturata","Fatturata"],["incassata","Incassata"]]},{k:"deliver_due",l:"Scadenza consegna video",t:"d"},{k:"invoice_due",l:"Scadenza fattura / pagamento",t:"d"},{k:"started_on",l:"Inizio",t:"d"},{k:"ended_on",l:"Fine",t:"d"},{k:"private_notes",l:"Note private",t:"ta",full:1,rows:5}],pre:o=>{o.updated_at=new Date().toISOString()}},
+ partner_contacts:{tb:"partner_contacts",sec:"collab",lab:"Contatto",fields:[{k:"kind",l:"Tipo",t:"sel",opts:["email","telefono","messaggio","incontro"]},{k:"at",l:"Quando",t:"dt",def:new Date().toISOString()},{k:"note",l:"Cosa vi siete detti",t:"ta",req:1,full:1}]},
+ partner_products:{tb:"partner_products",sec:"collab",lab:"Prodotto",fields:[{k:"name",l:"Prodotto ricevuto",req:1,full:1},{k:"received_on",l:"Ricevuto il",t:"d",def:iso(new Date())},{k:"review_due",l:"Recensione entro",t:"d"},{k:"reviewed",l:"Recensione fatta",t:"chk"},{k:"notes",l:"Note",t:"ta",full:1}]},
+ discount_codes:{tb:"discount_codes",sec:"collab",lab:"Codice sconto",fields:[{k:"code",l:"Codice",req:1},{k:"description",l:"Cosa offre",ph:"-10% su tutto il catalogo"},{k:"expires_on",l:"Scade il",t:"d"},{k:"public",l:"Mostra sul sito",t:"chk",def:true},{k:"active",l:"Attivo",t:"chk",def:true}]},
+ collabs:{tb:"collabs",sec:"collab",lab:"Scheda sul sito",fields:[{k:"name",l:"Nome mostrato",req:1},{k:"website",l:"Sito del partner",t:"url"},{k:"logo_path",l:"Logo",t:"img",full:1,folder:"Loghi"},{k:"summary",l:"Presentazione",t:"ta",full:1},{k:"products",l:"Prodotti presentati",t:"ta",full:1},{k:"review",l:"Recensione",t:"ta",full:1},{k:"active",l:"Collaborazione attiva",t:"chk",def:true},{k:"published",l:"Mostra sul sito",t:"chk"},{k:"sort",l:"Ordine",t:"n"}],pre:o=>{o.updated_at=new Date().toISOString()}}
+};
+let EDIT=null;
+function openForm(key,id,defaults){
+  const E=ENT[key],row=id?(D[E.tb]||[]).find(r=>r.id===id):null,src=row?(E.fill?E.fill(row):row):null;
+  EDIT={key,id,row,defaults:defaults||{}};
+  const flds=E.fields.map(f=>{const g={...f};if(!row&&defaults&&defaults[f.k]!==undefined)g.def=defaults[f.k];return fieldHTML(g,src)}).join("");
+  modal(`<div class="mh"><h3>${row?"Modifica":"Nuovo"} · ${esc(E.lab)}</h3><button class="btn o sm" data-close aria-label="Chiudi">✕</button></div><form id="entForm" class="form">${flds}<div class="full" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px"><button class="btn" type="submit">Salva</button><button class="btn o" type="button" data-close>Annulla</button></div></form>`,true);
+}
+async function saveForm(form){
+  const {key,id,row,defaults}=EDIT,E=ENT[key],btn=form.querySelector("button[type=submit]");btn.disabled=true;
+  try{
+    const o=await collectForm(form,E.fields,row);if(E.pre)E.pre(o,row);
+    E.fields.filter(f=>f.virt).forEach(f=>delete o[f.k]);
+    const q=id?await sb.from(E.tb).update(o).eq("id",id):await sb.from(E.tb).insert({...defaults,...o,...(E.tb==="videos"||E.tb==="news"?{created_by:profile.id}:{})});
+    if(q.error)throw q.error;
+    if(E.after)E.after(o,row);
+    closeModal();toast("Salvato.");await reloadTable(E.tb);if(key==="partners")await reloadTable("collabs");render();
+  }catch(e){btn.disabled=false;fail(e)}
+}
+async function delRow(key,id){
+  const E=ENT[key];if(!confirm("Eliminare definitivamente questa voce?"))return;
+  const {error}=await sb.from(E.tb).delete().eq("id",id);if(error)throw error;
+  toast("Eliminato.");await reloadTable(E.tb);if(key==="partners"){for(const t of["partner_contacts","partner_products","discount_codes","collabs"])await reloadTable(t);if(P.sel===id)P.sel=null}render();
+}
+/* ---------- componenti UI ---------- */
+const tbl=h=>r=>`<div class="tw"><table class="t"><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${r||""}</tbody></table></div>`;
+const row=(cells,heads,s)=>`<tr data-s="${esc(String(s||"").toLowerCase())}">${cells.map((c,i)=>`<td ${heads[i]?`data-l="${esc(heads[i])}"`:""}>${c}</td>`).join("")}</tr>`;
+const acts=(key,id,extra)=>`${extra||""}<button class="btn o sm" data-edit="${key}|${id}">Modifica</button><button class="btn d sm" data-del="${key}|${id}" aria-label="Elimina">✕</button>`;
+const met=(l,v,s)=>`<div class="met"><span>${l}</span><b>${v}</b>${s?`<small>${s}</small>`:""}</div>`;
+const emptyS=m=>`<div class="empty">${m}</div>`;
+const tools=(extra,ph)=>`<div class="tools"><input type="search" data-flt placeholder="${ph||"Cerca…"}" aria-label="Cerca">${extra||""}</div>`;
+const missing=t=>D.err[t]?`<div class="empty" style="border-color:#6a2226">Impossibile leggere i dati: esegui <b>supabase-panda.sql</b> in Supabase (tabella ${t}).</div>`:"";
+const T={};
+const tabs=(id,list,def)=>{const cur=T[id]||def||list[0][0];return `<div class="seg" style="margin-bottom:16px">${list.map(([k,n])=>`<button class="${cur===k?"on":""}" data-tab="${id}|${k}">${n}</button>`).join("")}</div>`};
+const tabOf=(id,def)=>T[id]||def;
+const stTag=s=>`<span class="tag ${({pubblicato:"ok",pronto:"ok",attiva:"ok",incassata:"ok",fatta:"ok",fatto:"ok",nuova:"warn",trattativa:"warn",nuovo:"warn",fatturata:"warn",rifiutata:"bad",scartato:"bad",da_fatturare:"warn"})[s]||""}">${esc(String(s||"").replace("_"," "))}</span>`;
+function lineChart(pts,color){
+  if(pts.length<2)return emptyS("Servono almeno 2 rilevazioni per disegnare il grafico.");
+  const W=640,H=220,pad=44,xs=pts.map(p=>+new Date(p.x)),ys=pts.map(p=>p.y),x0=Math.min(...xs),x1=Math.max(...xs)||1,y0=Math.min(...ys),y1=Math.max(...ys);
+  const sx=x=>pad+(x1===x0?0:(x-x0)/(x1-x0))*(W-pad-14),sy=y=>H-28-(y1===y0?.5:(y-y0)/(y1-y0))*(H-58);
+  const d=pts.map((p,i)=>(i?"L":"M")+sx(+new Date(p.x)).toFixed(1)+" "+sy(p.y).toFixed(1)).join(" ");
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafico"><path d="M${pad} ${H-28}H${W-6}" stroke="currentColor" opacity=".25"/><path d="${d}" fill="none" stroke="${color}" stroke-width="3" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${sx(+new Date(p.x)).toFixed(1)}" cy="${sy(p.y).toFixed(1)}" r="4" fill="${color}"><title>${fmtD(p.x)} · ${num(p.y)}</title></circle>`).join("")}<text x="4" y="${sy(y1)+4}" font-size="11" fill="currentColor">${num(y1)}</text><text x="4" y="${sy(y0)+4}" font-size="11" fill="currentColor">${num(y0)}</text><text x="${pad}" y="${H-8}" font-size="11" fill="currentColor">${fmtD(pts[0].x)}</text><text x="${W-6}" y="${H-8}" font-size="11" text-anchor="end" fill="currentColor">${fmtD(pts[pts.length-1].x)}</text></svg>`;
+}
+const barList=L=>{const t=Math.max(1,...L.map(x=>x[1]));return L.length?L.map(([n,v,f])=>`<div class="bar"><span>${esc(n)}</span><div><i style="width:${Math.max(3,v/t*100)}%"></i></div><b>${f?f(v):num(v)}</b></div>`).join(""):emptyS("Nessun dato.")};
+/* ---------- OGGI ---------- */
+const ICONOF={video:"video",news:"news",collab:"collab",media:"media",garage:"garage",social:"social"};
+function viewOggi(){
+  const now=new Date(),t0=new Date(now);t0.setHours(0,0,0,0);const dd=v=>v?Math.round((new Date(v+"T00:00:00")-t0)/864e5):null,L=[];
+  const add=(sev,txt,sub,go)=>L.push({sev,txt,sub,go});
+  (D.videos||[]).filter(v=>v.shoot_on&&!["pubblicato"].includes(v.status)).forEach(v=>{const d=dd(v.shoot_on);if(d!==null&&d<=7)add(d<0?"bad":"",`Riprese: ${v.title}`,d<0?`In ritardo di ${-d} giorni`:d===0?"Oggi":`Tra ${d} giorni`,"video")});
+  (D.videos||[]).filter(v=>v.status==="pronto"&&!v.published).forEach(v=>add("ok",`Video pronto da pubblicare: ${v.title}`,"Imposta «Visibile sul sito» e pubblica su TikTok","video"));
+  (D.social_posts||[]).filter(p=>p.status!=="pubblicato").forEach(p=>{const d=dd(p.planned_on);if(d!==null&&d<=7)add(d<0?"bad":"",`Post ${p.platform}: ${p.title}`,d<0?`Era previsto ${fmtD(p.planned_on)}`:d===0?"Da pubblicare oggi":`Previsto tra ${d} giorni`,"social")});
+  (D.partners||[]).forEach(p=>{[["deliver_due","Consegna video per "],["invoice_due","Fattura/pagamento "]].forEach(([k,l])=>{if(p[k]&&p.status!=="conclusa"&&!(k==="invoice_due"&&p.payment_status==="incassata")){const d=dd(p[k]);if(d!==null&&d<=14)add(d<0?"bad":"",l+p.name,d<0?`Scaduta il ${fmtD(p[k])}`:`Entro ${fmtD(p[k])}`,"collab")}})});
+  (D.partner_products||[]).filter(x=>!x.reviewed&&x.review_due).forEach(x=>{const d=dd(x.review_due);if(d!==null&&d<=14){const p=(D.partners||[]).find(a=>a.id===x.partner_id);add(d<0?"bad":"",`Recensire: ${x.name}${p?" ("+p.name+")":""}`,d<0?`Scaduta il ${fmtD(x.review_due)}`:`Entro ${fmtD(x.review_due)}`,"collab")}});
+  (D.discount_codes||[]).filter(c=>c.active&&c.expires_on).forEach(c=>{const d=dd(c.expires_on);if(d!==null&&d<=14)add(d<0?"bad":"",`Codice sconto ${c.code}`,d<0?"Scaduto":`Scade tra ${d} giorni`,"collab")});
+  (D.garage_deadlines||[]).filter(x=>!x.done&&x.due_on).forEach(x=>{const d=dd(x.due_on);if(d!==null&&d<=30)add(d<0?"bad":"",`Panda: ${x.title}`,d<0?`Scaduto il ${fmtD(x.due_on)}`:`Entro ${fmtD(x.due_on)}`,"garage")});
+  const nm=(D.contact_messages||[]).filter(m=>m.status==="nuova").length;if(nm)add("",`${nm} ${nm===1?"messaggio":"messaggi"} dal modulo contatti`,"Da leggere e gestire","community");
+  if(hasSec("stats")){const last=(D.stats_snapshots||[]).slice(-1)[0];if(!last)add("","Inserisci la prima rilevazione delle statistiche","Apri TikTok Studio e copia i numeri","stats");else{const d=-dd(last.taken_on);if(d>=7)add("",`Ultima rilevazione statistiche: ${d} giorni fa`,"Aggiorna i numeri","stats")}}
+  const order={bad:0,"":1,ok:2};L.sort((a,b)=>order[a.sev]-order[b.sev]);
+  const nv=(D.videos||[]),inP=nv.filter(v=>v.status!=="pubblicato"&&!v.published).length,att=(D.partners||[]).filter(p=>p.status==="attiva").length;
+  const cm=new Date();const mi=cm.getFullYear()+"-"+String(cm.getMonth()+1).padStart(2,"0");const fin=(D.finance_entries||[]).filter(f=>String(f.entry_on).startsWith(mi));
+  const hr=now.getHours(),greet=hr<13?"Buongiorno":hr<18?"Buon pomeriggio":"Buonasera",qt=[["video","video","Nuovo video"],["news","news","Scrivi news"],["collab","collab","Aziende"],["media","media","Media"],["garage","garage","Garage"],["social","social","Social"]].filter(x=>can(x[0]));
+  const hello=`<div class="hello"><div><h2>${greet}, ${esc((profile.full_name||"").split(" ")[0]||"Nicola")} 👋</h2><p>${now.toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"})} · ${L.length?L.length+" cose da fare":"tutto in ordine"}</p></div><span class="tag">${esc(ROLES[profile.role]||profile.role)}</span></div><div class="qt">${qt.map(([v,ic,n])=>`<button data-nav="${v}">${svg(ICONOF[ic]||"today")}<b>${n}</b></button>`).join("")}</div>`;
+  return `${hello}<div class="g4">${met("Da fare",L.length,"scadenze e promemoria")}${met("Video in lavorazione",inP,"dall'idea al montaggio")}${hasSec("collab")?met("Collab attive",att,"aziende partner"):""}${hasSec("economia")?met("Netto del mese",eur(fin.filter(f=>f.kind==="entrata").reduce((s,f)=>s+N(f.amount),0)-fin.filter(f=>f.kind==="spesa").reduce((s,f)=>s+N(f.amount),0)),"entrate − spese"):""}</div><div class="card"><div class="ch"><h2>Cosa fare adesso</h2></div>${L.length?L.map(x=>`<button class="todo ${x.sev}" data-nav="${x.go}"><i></i><span><b>${esc(x.txt)}</b><small>${esc(x.sub)}</small></span></button>`).join(""):emptyS("Tutto in ordine: nessuna scadenza nei prossimi giorni. 🎉")}</div>`;
+}
+/* ---------- VIDEO ---------- */
+function viewVideo(){
+  const tab=tabOf("video","pipe"),V=D.videos||[];
+  const head=`<div class="g4">${met("Video totali",V.length)}${met("Sul sito",V.filter(v=>pubOk(v)).length)}${met("In lavorazione",V.filter(v=>v.status!=="pubblicato").length)}${met("Visualizzazioni (inserite)",num(V.reduce((s,v)=>s+N(v.views),0)),"somma dei video")}</div>${missing("videos")}`;
+  const bar=tabs("video",[["pipe","Produzione"],["arch","Archivio TikTok"]],"pipe")+`<button class="btn" data-add="videos" style="margin:0 0 16px 10px">+ Nuovo video</button>`;
+  if(tab==="arch"){
+    const H=["Video","Categoria","Stato","Dati","Pubblicazione",""],rows=V.map(v=>row([`<b>${esc(v.title)}</b>${v.tiktok_url?`<br><a href="${esc(safeUrl(v.tiktok_url))}" target="_blank" rel="noopener" style="color:var(--or2)">Apri su TikTok</a>`:""}${v.hashtags?`<br><small style="color:var(--muted)">${esc(v.hashtags)}</small>`:""}`,esc(v.category),stTag(v.status),`${v.views!=null?num(v.views)+" vis.":"—"}${v.likes!=null?` · ${num(v.likes)} ♥`:""}${v.comments!=null?` · ${num(v.comments)} 💬`:""}`,`${v.published?(pubOk(v)?'<span class="tag ok">Sul sito</span>':'<span class="tag warn">Programmato</span>'):'<span class="tag">Nascosto</span>'}<br><small>${fmtD(v.posted_on)}</small>`,acts("videos",v.id)],H,v.title+" "+v.category+" "+(v.hashtags||""))).join("");
+    return head+bar+`<div class="card">${tools(`<select data-flt2 aria-label="Categoria"><option value="">Tutte le categorie</option>${CATS.map(c=>`<option>${c}</option>`).join("")}</select>`,"Cerca video, hashtag…")}${V.length?tbl(H)(rows):emptyS("Nessun video: aggiungi il primo con «Nuovo video».")}</div>`;
+  }
+  const col=s=>{const L=V.filter(v=>v.status===s);const i=VST.indexOf(s);return `<div class="kc"><h4>${s}<span>${L.length}</span></h4>${L.map(v=>{const c=v.checklist||{};return `<div class="kk"><b>${esc(v.title)}</b><small style="color:var(--muted)">${esc(v.category)}${v.shoot_on?" · riprese "+fmtD(v.shoot_on):""}</small><div style="margin-top:6px">${["cover","caption","hashtags"].map(k=>`<span class="tag ${c[k]?"ok":""}" style="margin-right:4px">${({cover:"cover",caption:"caption",hashtags:"#"})[k]}</span>`).join("")}</div><div class="ac">${i>0?`<button class="btn o sm" data-move="${v.id}|${VST[i-1]}" aria-label="Indietro">◀</button>`:""}${i<5?`<button class="btn sm" data-move="${v.id}|${VST[i+1]}" aria-label="Avanti">▶</button>`:""}<button class="btn o sm" data-edit="videos|${v.id}">Apri</button></div></div>`}).join("")||'<small style="color:var(--muted);padding:6px">Vuoto</small>'}</div>`};
+  return head+bar+`<div class="kan">${VST.map(col).join("")}</div>`;
+}
+/* ---------- COLLABORAZIONI (CRM) ---------- */
+function viewCollab(){
+  const Pn=D.partners||[],cur=Pn.find(p=>p.id===P.sel);
+  if(cur)return partnerDetail(cur);
+  const H=["Azienda","Referente","Stato","Pagamento","Scadenze",""];
+  const rows=Pn.map(p=>row([`<b>${esc(p.name)}</b>`,`${esc(p.contact_name||"—")}${p.email?`<br><small>${esc(p.email)}</small>`:""}`,stTag(p.status),`${stTag(p.payment_status)}${p.deal_value?`<br><small>${eur(p.deal_value)}</small>`:""}`,`${p.deliver_due?"Consegna "+fmtD(p.deliver_due)+"<br>":""}${p.invoice_due?"Fattura "+fmtD(p.invoice_due):""}`||"—",`<button class="btn sm" data-open="${p.id}">Apri scheda</button>`],H,p.name+" "+(p.contact_name||""))).join("");
+  const att=Pn.filter(p=>p.status==="attiva").length,tot=Pn.reduce((s,p)=>s+N(p.deal_value),0),inc=(D.finance_entries||[]).filter(f=>f.kind==="entrata"&&f.partner_id).reduce((s,f)=>s+N(f.amount),0);
+  return `<div class="g4">${met("Aziende",Pn.length,"in archivio")}${met("Collab attive",att)}${met("Compensi concordati",eur(tot),"somma")}${met("Incassato",eur(inc),"entrate collegate")}</div>${missing("partners")}<div class="card"><div class="ch"><h2>Aziende e sponsor</h2><button class="btn" data-add="partners">+ Nuova azienda</button></div>${tools("","Cerca azienda…")}${Pn.length?tbl(H)(rows):emptyS("Nessuna azienda: aggiungi la prima collaborazione.")}</div>`;
+}
+function partnerDetail(p){
+  const id=p.id,C=(D.partner_contacts||[]).filter(x=>x.partner_id===id),PR=(D.partner_products||[]).filter(x=>x.partner_id===id),K=(D.discount_codes||[]).filter(x=>x.partner_id===id),S=(D.collabs||[]).find(x=>x.partner_id===id),F=(D.finance_entries||[]).filter(x=>x.partner_id===id);
+  const inc=F.filter(f=>f.kind==="entrata").reduce((s,f)=>s+N(f.amount),0);
+  return `<div style="margin-bottom:14px"><button class="btn o sm" data-open="">← Tutte le aziende</button></div>
+  <div class="card"><div class="ch"><h2>${esc(p.name)} ${stTag(p.status)}</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn o sm" data-edit="partners|${id}">Modifica dati</button><button class="btn d sm" data-del="partners|${id}">Elimina azienda</button></div></div>
+  <div class="g4">${met("Compenso",p.deal_value!=null?eur(p.deal_value):"—",p.payment_status.replace("_"," "))}${met("Incassato",eur(inc),"entrate collegate")}${met("Consegna",p.deliver_due?fmtD(p.deliver_due):"—")}${met("Fattura/pagamento",p.invoice_due?fmtD(p.invoice_due):"—")}</div>
+  <p style="margin:0">${p.contact_name?`<b>${esc(p.contact_name)}</b> · `:""}${p.email?`<a href="mailto:${esc(p.email)}" style="color:var(--or2)">${esc(p.email)}</a> · `:""}${esc(p.phone||"")}${safeUrl(p.website)?` · <a href="${esc(safeUrl(p.website))}" target="_blank" rel="noopener" style="color:var(--or2)">sito</a>`:""}</p>${p.private_notes?`<p style="margin:12px 0 0;white-space:pre-wrap;color:#c8cfbc"><b>Note private:</b> ${esc(p.private_notes)}</p>`:""}</div>
+  <div class="g2"><div class="card"><div class="ch"><h2>Storico contatti</h2><button class="btn sm" data-add="partner_contacts|${id}">+ Aggiungi</button></div>${C.length?C.map(c=>`<div class="todo" style="cursor:default"><i></i><span><b>${esc(c.kind)} · ${fmtDT(c.at)}</b><small style="white-space:pre-wrap;color:#c8cfbc">${esc(c.note)}</small></span><button class="btn d sm" style="margin-left:auto" data-del="partner_contacts|${c.id}">✕</button></div>`).join(""):emptyS("Nessun contatto registrato.")}</div>
+  <div class="card"><div class="ch"><h2>Prodotti ricevuti</h2><button class="btn sm" data-add="partner_products|${id}">+ Aggiungi</button></div>${PR.length?PR.map(x=>`<div class="todo" style="cursor:default"><i style="${x.reviewed?"background:var(--ok)":""}"></i><span><b>${esc(x.name)}</b><small>Ricevuto ${fmtD(x.received_on)}${x.review_due?" · recensione entro "+fmtD(x.review_due):""} · ${x.reviewed?"recensito ✔":"da recensire"}</small></span><span style="margin-left:auto;display:flex;gap:6px"><button class="btn o sm" data-edit="partner_products|${x.id}">Modifica</button><button class="btn d sm" data-del="partner_products|${x.id}">✕</button></span></div>`).join(""):emptyS("Nessun prodotto ricevuto.")}</div></div>
+  <div class="g2" style="margin-top:18px"><div class="card"><div class="ch"><h2>Codici sconto</h2><button class="btn sm" data-add="discount_codes|${id}">+ Aggiungi</button></div>${K.length?K.map(k=>`<div class="todo" style="cursor:default"><i></i><span><b>${esc(k.code)}</b><small>${esc(k.description||"")}${k.expires_on?" · scade "+fmtD(k.expires_on):""} · ${k.public?"pubblico":"privato"}${k.active?"":" · disattivato"}</small></span><span style="margin-left:auto;display:flex;gap:6px"><button class="btn o sm" data-edit="discount_codes|${k.id}">Modifica</button><button class="btn d sm" data-del="discount_codes|${k.id}">✕</button></span></div>`).join(""):emptyS("Nessun codice.")}</div>
+  <div class="card"><div class="ch"><h2>Scheda sul sito</h2>${S?`<button class="btn o sm" data-edit="collabs|${S.id}">Modifica</button>`:`<button class="btn sm" data-add="collabs|${id}">Crea scheda</button>`}</div>${S?`<p><span class="tag ${S.published?"ok":""}">${S.published?"Visibile sul sito":"Nascosta"}</span> <span class="tag">${S.active?"Attiva":"Passata"}</span></p><p style="color:#c8cfbc">${esc(S.summary||"Nessuna presentazione.")}</p>`:emptyS("Questa azienda non è ancora sul sito pubblico.")}</div></div>`;
+}
+
+
+/* ======================= STAFF: altri moduli ======================= */
+function simpleList(key,H,cells,extraTop,emptyMsg){
+  const E=ENT[key],L=D[E.tb]||[];
+  return `${missing(E.tb)}<div class="card"><div class="ch"><h2>${E.lab}</h2><button class="btn" data-add="${key}">+ Nuovo</button></div>${tools("")}${L.length?tbl(H)(L.map(r=>row([...cells(r),acts(key,r.id)],H,JSON.stringify(r).slice(0,300))).join("")):emptyS(emptyMsg)}</div>`;
+}
+function viewNews(){return simpleList("news",["Titolo","Categoria","Stato","Data",""],n=>[`<b>${esc(n.title)}</b>`,esc(n.category),pubOk(n)?'<span class="tag ok">Pubblicata</span>':n.published?'<span class="tag warn">Programmata</span>':'<span class="tag">Bozza</span>',fmtD(n.created_at)],0,"Nessuna notizia: scrivi la prima.")}
+function viewOffroad(){return simpleList("outings",["Uscita","Luogo","Stato","Data",""],o=>[`<b>${esc(o.title)}</b>${o.rally?' <span class="tag or">raduno</span>':""}`,esc(o.place||"—"),pubOk(o)?'<span class="tag ok">Sul sito</span>':'<span class="tag">Bozza</span>',fmtD(o.outing_on)],0,"Nessuna uscita registrata.")}
+function viewGarage(){
+  const tab=tabOf("garage","int"),G=D.garage_entries||[],tot=G.reduce((s,g)=>s+N(g.cost),0),kms=G.map(g=>N(g.km)).filter(Boolean),span=kms.length>1?Math.max(...kms)-Math.min(...kms):0;
+  const head=`<div class="g4">${met("Interventi",G.length)}${met("Spesa totale",eur(tot),"somma dei costi")}${met("Km registrati",kms.length?num(Math.max(...kms)):"—","ultimo valore")}${met("Costo per km",span>0?eur(tot/span):"—",span>0?"su "+num(span)+" km":"servono 2 registrazioni con km")}</div>`;
+  let body;
+  if(tab==="sca"){
+    const L=D.garage_deadlines||[];body=missing("garage_deadlines")+`<div class="card"><div class="ch"><h2>Scadenze</h2><button class="btn" data-add="garage_deadlines">+ Nuova scadenza</button></div>${L.length?tbl(["Scadenza","Tipo","Quando","Stato",""])(L.map(x=>{const d=x.due_on?Math.round((new Date(x.due_on)-new Date())/864e5):null;return row([`<b>${esc(x.title)}</b>`,esc(x.kind),x.due_on?fmtD(x.due_on):(x.due_km?num(x.due_km)+" km":"—"),x.done?'<span class="tag ok">Fatto</span>':d!==null&&d<0?'<span class="tag bad">Scaduto</span>':d!==null&&d<=30?'<span class="tag warn">In scadenza</span>':'<span class="tag">Ok</span>',acts("garage_deadlines",x.id)],["Scadenza","Tipo","Quando","Stato",""],x.title)}).join("")):emptyS("Nessuna scadenza: aggiungi bollo, assicurazione, revisione, tagliando.")}</div>`;
+  }else body=simpleList("garage_entries",["Intervento","Tipo","Componente","Costo","Data",""],g=>[`<b>${esc(g.title)}</b>${g.public?' <span class="tag ok">sul sito</span>':""}${g.before_path&&g.after_path?" 📷":""}`,esc(g.kind),esc(g.component||"—"),eur(g.cost),fmtD(g.done_on)],0,"Nessun intervento registrato.");
+  return head+tabs("garage",[["int","Interventi e modifiche"],["sca","Scadenze"]],"int")+body;
+}
+function viewSocial(){
+  const tab=tabOf("social","cal");let body;
+  if(tab==="lib"){const L=D.caption_library||[];body=`${missing("caption_library")}<div class="card"><div class="ch"><h2>Caption e hashtag</h2><button class="btn" data-add="caption_library">+ Nuovo</button></div>${L.length?L.map(c=>`<div class="todo" style="cursor:default"><i></i><span style="flex:1"><b>${esc(c.title)} <span class="tag">${c.kind==="hashtags"?"hashtag":"caption"}</span></b><small style="white-space:pre-wrap;color:#c8cfbc">${esc(c.body)}</small></span><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" data-copy="${esc(c.body)}">Copia</button><button class="btn o sm" data-edit="caption_library|${c.id}">Modifica</button><button class="btn d sm" data-del="caption_library|${c.id}">✕</button></span></div>`).join(""):emptyS("Salva qui le caption e i set di hashtag che usi più spesso.")}</div>`}
+  else if(tab==="idee"){const I=(D.videos||[]).filter(v=>v.status==="idea");body=`<div class="card"><div class="ch"><h2>Idee per TikTok</h2></div><form id="ideaForm" class="tools"><input name="t" placeholder="Nuova idea di video…" required maxlength="140"><button class="btn">Aggiungi idea</button></form>${I.length?I.map(v=>`<div class="todo" style="cursor:default"><i></i><span style="flex:1"><b>${esc(v.title)}</b><small>${esc(v.category)}</small></span><span style="display:flex;gap:6px"><button class="btn sm" data-move="${v.id}|copione">Inizia</button><button class="btn o sm" data-edit="videos|${v.id}">Apri</button></span></div>`).join(""):emptyS("Nessuna idea in archivio.")}</div>`}
+  else{
+    const m=P.month||new Date(new Date().getFullYear(),new Date().getMonth(),1),y=m.getFullYear(),mo=m.getMonth(),first=(new Date(y,mo,1).getDay()+6)%7,days=new Date(y,mo+1,0).getDate(),td=iso(new Date());
+    const cells=[];for(let i=0;i<first;i++)cells.push(`<div class="dd o"></div>`);
+    for(let d=1;d<=days;d++){const k=`${y}-${String(mo+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`,L=(D.social_posts||[]).filter(p=>p.planned_on===k);cells.push(`<div class="dd ${k===td?"td":""}"><b>${d} <button class="btn sm" style="min-height:0;padding:0 6px;float:right" data-addday="${k}" aria-label="Aggiungi">+</button></b>${L.map(p=>`<button class="pp ${p.status==="pubblicato"?"pub":p.status==="idea"?"idea":""}" data-edit="social_posts|${p.id}">${esc(p.title)}</button>`).join("")}</div>`)}
+    body=`${missing("social_posts")}<div class="card"><div class="ch"><h2>${m.toLocaleDateString("it-IT",{month:"long",year:"numeric"})}</h2><div class="seg"><button data-month="-1">◀</button><button data-month="0">Oggi</button><button data-month="1">▶</button></div></div><div class="cal">${["L","M","M","G","V","S","D"].map(x=>`<div class="dn">${x}</div>`).join("")}${cells.join("")}</div></div>`;
+  }
+  return tabs("social",[["cal","Calendario editoriale"],["idee","Idee TikTok"],["lib","Caption e hashtag"]],"cal")+body;
+}
+function viewCommunity(){
+  const tab=tabOf("community","msg"),M=D.contact_messages||[];let body;
+  if(tab==="msg"){body=`${missing("contact_messages")}<div class="card"><div class="ch"><h2>Messaggi dal modulo contatti</h2></div>${M.length?M.map(m=>`<div class="box" style="margin-bottom:12px;padding:16px"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between"><b>${esc(m.name)}${m.company?" · "+esc(m.company):""}</b><span>${stTag(m.status)} <small style="color:var(--muted)">${fmtDT(m.created_at)}</small></span></div><p style="margin:6px 0"><a href="mailto:${esc(m.email)}?subject=${encodeURIComponent("Re: "+(m.subject||"La tua proposta"))}" style="color:var(--or2)">${esc(m.email)}</a>${m.phone?" · "+esc(m.phone):""}</p>${m.subject?`<p style="margin:0"><b>${esc(m.subject)}</b></p>`:""}<p style="white-space:pre-wrap;margin:6px 0 12px;color:#c8cfbc">${esc(m.message)}</p><div style="display:flex;gap:8px;flex-wrap:wrap">${["nuova","in_corso","chiusa"].filter(s=>s!==m.status).map(s=>`<button class="btn o sm" data-msg="${m.id}|${s}">Segna ${s.replace("_"," ")}</button>`).join("")}${hasSec("collab")?`<button class="btn sm" data-msg2="${m.id}">Crea azienda in CRM</button>`:""}<button class="btn d sm" data-msgdel="${m.id}">Elimina</button></div></div>`).join(""):emptyS("Nessun messaggio ricevuto dal sito.")}</div>`}
+  else body=simpleList("community_items",["Contenuto","Tipo","Da","Stato",""],c=>[esc(c.body),esc(c.kind),esc(c.author||"—"),stTag(c.status)],0,"Registra qui suggerimenti e domande dei follower.");
+  return tabs("community",[["msg","Messaggi dal sito"],["fol","Suggerimenti e domande"]],"msg")+body;
+}
+function monthKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
+function viewEconomia(){
+  const F=D.finance_entries||[],mk=P.fm||monthKey(new Date()),sel=F.filter(f=>String(f.entry_on).startsWith(mk)),ent=sel.filter(f=>f.kind==="entrata").reduce((s,f)=>s+N(f.amount),0),sp=sel.filter(f=>f.kind==="spesa").reduce((s,f)=>s+N(f.amount),0);
+  const cats={};sel.filter(f=>f.kind==="spesa").forEach(f=>cats[f.category]=(cats[f.category]||0)+N(f.amount));
+  const ms=[];for(let i=0;i<12;i++){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);ms.push(monthKey(d))}
+  const rep=ms.map(m=>{const L=F.filter(f=>String(f.entry_on).startsWith(m)),a=L.filter(f=>f.kind==="entrata").reduce((s,f)=>s+N(f.amount),0),b=L.filter(f=>f.kind==="spesa").reduce((s,f)=>s+N(f.amount),0);return [m,a,b]}).filter(r=>r[1]||r[2]);
+  const H=["Data","Descrizione","Categoria","Importo",""],pn=id=>(D.partners||[]).find(p=>p.id===id);
+  return `<div class="card"><div class="ch"><h2>Mese</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><select data-fm aria-label="Mese">${ms.map(m=>`<option value="${m}" ${m===mk?"selected":""}>${m}</option>`).join("")}</select><button class="btn o sm" data-fcsv>Esporta CSV</button><button class="btn" data-add="finance_entries">+ Nuovo movimento</button></div></div><div class="g4" style="margin-bottom:0">${met("Entrate",eur(ent))}${met("Spese",eur(sp))}${met("Netto",eur(ent-sp),ent-sp>=0?"in positivo":"in negativo")}${met("Movimenti",sel.length)}</div></div>${missing("finance_entries")}
+  <div class="g2"><div class="card"><h2>Spese per categoria</h2>${barList(Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,v,eur]))}</div><div class="card"><h2>Report ultimi mesi</h2>${rep.length?tbl(["Mese","Entrate","Spese","Netto"])(rep.map(r=>row([r[0],eur(r[1]),eur(r[2]),`<b>${eur(r[1]-r[2])}</b>`],["Mese","Entrate","Spese","Netto"],r[0])).join("")):emptyS("Nessun movimento registrato.")}</div></div>
+  <div class="card" style="margin-top:18px"><h2>Movimenti di ${mk}</h2>${sel.length?tbl(H)(sel.map(f=>row([fmtD(f.entry_on),esc(f.description||"—")+(pn(f.partner_id)?` <span class="tag">${esc(pn(f.partner_id).name)}</span>`:""),esc(f.category),`<b style="color:${f.kind==="entrata"?"#8fe0a8":"#ff9a9e"}">${f.kind==="entrata"?"+":"−"}${eur(f.amount)}</b>`,acts("finance_entries",f.id)],H,(f.description||"")+f.category)).join("")):emptyS("Nessun movimento in questo mese.")}</div>`;
+}
+function viewStats(){
+  const S=D.stats_snapshots||[],last=S[S.length-1],prev=S[S.length-2],d=(a,b)=>a!=null&&b!=null?(a-b>=0?"+":"")+num(a-b):"";
+  const m30=(()=>{if(!last)return null;const t=new Date(last.taken_on);t.setDate(t.getDate()-30);const o=S.filter(s=>new Date(s.taken_on)<=t).pop();return o&&last.followers!=null&&o.followers!=null?last.followers-o.followers:null})();
+  const goal=N((D.goals||{}).followers),V=(D.videos||[]).filter(v=>N(v.views)>0).sort((a,b)=>N(b.views)-N(a.views)).slice(0,6),eng=last&&N(last.views)>0?((N(last.likes)+N(last.comments))/N(last.views)*100):null;
+  const pts=k=>S.filter(s=>s[k]!=null).map(s=>({x:s.taken_on,y:N(s[k])}));
+  const Pn=D.partners||[],byst=Pn.reduce((a,p)=>(a[p.status]=(a[p.status]||0)+1,a),{});
+  const inc=Pn.map(p=>[p.name,(D.finance_entries||[]).filter(f=>f.partner_id===p.id&&f.kind==="entrata").reduce((s,f)=>s+N(f.amount),0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+  const SH=["Data","Follower","Visualizzazioni","Mi piace","Commenti",""];
+  return `${missing("stats_snapshots")}<div class="card"><div class="ch"><h2>Rilevazioni</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn o sm" data-csvimp>Importa CSV</button><button class="btn" data-add="stats_snapshots">+ Nuova rilevazione</button></div></div><p style="margin:0;color:var(--muted)">I numeri arrivano solo da te (TikTok Studio → Analisi): niente dati inventati e nessuna integrazione automatica non autorizzata.</p></div>
+  ${last?`<div class="g4">${met("Follower",last.followers!=null?num(last.followers):"—",prev&&last.followers!=null&&prev.followers!=null?d(last.followers,prev.followers)+" dalla rilevazione precedente":"")}${met("Crescita 30 giorni",m30!=null?(m30>=0?"+":"")+num(m30):"—","follower")}${met("Visualizzazioni",last.views!=null?num(last.views):"—",prev?d(last.views,prev.views):"")}${met("Interazioni",eng!=null?eng.toFixed(1).replace(".",",")+"%":"—","(like+commenti)/visualizzazioni")}</div>
+  ${goal?`<div class="card"><h2>Obiettivo follower</h2>${barList([[`${num(last.followers||0)} / ${num(goal)}`,Math.min(goal,N(last.followers)),()=>Math.min(100,Math.round(N(last.followers)/goal*100))+"%"]])}</div>`:""}
+  <div class="g2"><div class="card"><h2>Follower nel tempo</h2>${lineChart(pts("followers"),"#ff7a1a")}</div><div class="card"><h2>Visualizzazioni nel tempo</h2>${lineChart(pts("views"),"#789a52")}</div></div>`:`<div class="card">${emptyS("Nessuna rilevazione: apri TikTok Studio e inserisci i numeri di oggi con «Nuova rilevazione». Dopo 2 rilevazioni compaiono grafici e crescita.")}</div>`}
+  <div class="g2" style="margin-top:18px"><div class="card"><h2>Video migliori</h2>${barList(V.map(v=>[v.title,N(v.views)]))}</div><div class="card"><h2>Collaborazioni</h2><p style="margin-top:0">${Object.entries(byst).map(([k,v])=>`${stTag(k)} ${v}`).join(" &nbsp; ")||"Nessuna azienda."}</p><h3 style="font-size:20px;margin:10px 0 4px">Incassi per azienda</h3>${barList(inc.map(x=>[x[0],x[1],eur]))}</div></div>
+  ${S.length?`<div class="card" style="margin-top:18px"><h2>Storico rilevazioni</h2>${tbl(SH)(S.slice().reverse().map(s=>row([fmtD(s.taken_on),s.followers!=null?num(s.followers):"—",s.views!=null?num(s.views):"—",s.likes!=null?num(s.likes):"—",s.comments!=null?num(s.comments):"—",acts("stats_snapshots",s.id)],SH,s.taken_on)).join(""))}</div>`:""}`;
+}
+/* ---------- MEDIA CENTER ---------- */
+function viewMedia(){
+  const M=D.media||[],folders=[...new Set(M.map(m=>m.folder||"Generale"))].sort(),f=P.mf||"";
+  const L=M.filter(m=>!f||m.folder===f);
+  return `${missing("media")}<div class="card"><div class="ch"><h2>Carica file</h2></div><form id="upForm" class="form"><div class="f full"><label class="l">File (anche più di uno) · immagini, PDF, video MP4 (privati)</label><input type="file" name="files" multiple accept="image/*,application/pdf,video/mp4" required></div><div class="f"><label class="l">Cartella</label><input name="folder" list="fl" value="${esc(f||"Generale")}" maxlength="40"><datalist id="fl">${folders.map(x=>`<option>${esc(x)}</option>`).join("")}</datalist></div><div class="f"><label class="l">Visibilità</label><select name="vis"><option value="public">Immagine per il sito (pubblica)</option><option value="private">Privato (documenti, video, materiali sponsor)</option></select></div><div class="full"><button class="btn">Carica</button></div></form></div>
+  <div class="card"><div class="ch"><h2>Archivio (${L.length})</h2></div><div class="tools"><input type="search" data-flt placeholder="Cerca per nome…" aria-label="Cerca"><select data-mf aria-label="Cartella"><option value="">Tutte le cartelle</option>${folders.map(x=>`<option ${x===f?"selected":""}>${esc(x)}</option>`).join("")}</select></div>${L.length?`<div class="mg">${L.map(m=>`<div class="mi" data-s="${esc((m.name||"")+" "+m.folder).toLowerCase()}"><div class="im" ${m.bucket==="panda-public"&&/^image/.test(m.mime||"")?bg(m.path):""}>${m.bucket==="panda-public"&&/^image/.test(m.mime||"")?"":(/pdf/.test(m.mime||"")?"📄":/video/.test(m.mime||"")?"🎞":"🔒")}</div><div class="b"><b title="${esc(m.name)}">${esc(m.name||m.path)}</b><small style="color:var(--muted)">${esc(m.folder)} · ${Math.round(N(m.size)/1024)} KB</small><div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px">${m.bucket==="panda-public"?`<button class="btn sm" data-copy="${esc(pubUrl(m.path))}">Link</button>`:`<button class="btn sm" data-sign="${m.id}">Apri</button>`}<button class="btn d sm" data-mdel="${m.id}" aria-label="Elimina">✕</button></div></div></div>`).join("")}</div>`:emptyS("Nessun file caricato.")}</div>`;
+}
+/* ---------- STAFF E IMPOSTAZIONI ---------- */
+const SECLIST=[["stats","Dashboard"],["video","Video"],["news","News"],["offroad","Offroad"],["media","Media"],["collab","Collab/CRM"],["economia","Economia"],["community","Community"],["garage","Garage"],["social","Social"]];
+function viewStaff(){
+  const Pr=D.profiles||[],H=["Persona","Ruolo","Stato","Sezioni",""];
+  const rows=Pr.map(p=>row([`<b>${esc(p.full_name||"—")}</b><br><small>${esc(p.email)}</small>`,esc(ROLES[p.role]||p.role),stTag(p.status==="active"?"attiva":p.status==="pending"?"nuovo":"rifiutata").replace(/attiva|nuovo|rifiutata/,p.status==="active"?"Attivo":p.status==="pending"?"In attesa":"Rifiutato"),p.role==="admin"?"Tutte":(p.sections||[]).join(", ")||"—",p.id===profile.id?'<small style="color:var(--muted)">Sei tu</small>':`<button class="btn sm" data-acc="${p.id}">${p.status==="pending"?"Approva":"Permessi"}</button>${p.status!=="rejected"?`<button class="btn o sm" data-rej="${p.id}">Blocca</button>`:""}<button class="btn d sm" data-delp="${p.id}">✕</button>`],H,p.email+(p.full_name||""))).join("");
+  const A=D.audit_log||[],AH=["Quando","Chi","Azione","Dove","Cosa"];
+  return `<div class="card"><div class="ch"><h2>Account e permessi</h2></div><p style="margin-top:0;color:var(--muted)">Chi si registra resta «in attesa» finché non lo approvi. Scegli ruolo e sezioni che può usare.</p>${Pr.length?tbl(H)(rows):emptyS("Nessun account.")}</div><div class="card"><div class="ch"><h2>Registro modifiche</h2></div>${A.length?tbl(AH)(A.map(a=>row([fmtDT(a.at),esc(a.user_name||"—"),esc(a.action),esc(a.entity),esc(a.label||"—")],AH,a.user_name+a.entity+(a.label||""))).join("")):emptyS("Ancora nessuna operazione registrata.")}</div>`;
+}
+function openAccess(id){
+  const p=(D.profiles||[]).find(x=>x.id===id);if(!p)return;
+  modal(`<div class="mh"><h3>${esc(p.full_name||p.email)}</h3><button class="btn o sm" data-close>✕</button></div><form id="accForm" data-id="${id}" class="form"><div class="f full"><label class="l">Ruolo</label><select name="role"><option value="collaboratore" ${p.role==="collaboratore"?"selected":""}>Collaboratore</option><option value="editor" ${p.role==="editor"?"selected":""}>Editor</option><option value="admin" ${p.role==="admin"?"selected":""}>Admin (tutto)</option></select></div><div class="f full"><label class="l">Sezioni consentite (ignorate per gli admin)</label><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px">${SECLIST.map(([k,n])=>`<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="s_${k}" ${(p.sections||[]).includes(k)||(p.status==="pending"&&["video","news","offroad","media","social"].includes(k))?"checked":""}> ${n}</label>`).join("")}</div></div><div class="full"><button class="btn">Salva e attiva</button></div></form>`);
+}
+function viewSettings(){
+  const s=SITE(),so=s.socials||{},ct=s.counters||{},pa=s.panda||{},b=s.banner||{},g=D.goals||{};
+  const I=(k,l,v,o={})=>`<div class="f ${o.full?"full":""}"><label class="l">${l}</label>${o.ta?`<textarea data-set="${k}" rows="${o.rows||4}" placeholder="${esc(o.ph||"")}">${esc(v||"")}</textarea>`:`<input data-set="${k}" type="${o.t||"text"}" value="${esc(v||"")}" placeholder="${esc(o.ph||"")}" ${o.t==="color"?'style="height:46px;padding:4px"':""}>`}</div>`;
+  return `<form id="setForm"><div class="card"><div class="ch"><h2>Home</h2></div><div class="form">${I("hero_title","Titolo principale",s.hero_title,{ph:"La Panda di Zio Nicola"})}${I("brand","Nome del sito",s.brand,{ph:"La Panda di Zio Nicola"})}${I("hero_sub","Sottotitolo",s.hero_sub,{full:1})}${I("intro","Presentazione (sotto l'hero)",s.intro,{full:1,ta:1})}<div class="f full"><label class="l">Foto hero (facoltativa, sostituisce lo sfondo)</label><div class="img-pv">${s.hero_image?`<img src="${esc(pubUrl(s.hero_image))}" alt="">`:""}<input type="file" accept="image/*" id="heroFile"><input type="hidden" data-set="hero_image" value="${esc(s.hero_image||"")}"></div></div>${I("footer","Testo del footer",s.footer,{full:1,ta:1,rows:2})}</div></div>
+  <div class="card"><div class="ch"><h2>Banner comunicazioni</h2></div><div class="form"><div class="f" style="flex-direction:row;align-items:center;gap:10px"><input type="checkbox" data-set="banner.on" ${b.on?"checked":""}><label class="l" style="margin:0">Mostra il banner</label></div>${I("banner.text","Testo",b.text,{full:1})}${I("banner.link","Link (facoltativo)",b.link,{t:"url",full:1})}</div></div>
+  <div class="card"><div class="ch"><h2>Social</h2></div><div class="form">${SOCIALS.map(([k,n])=>I("socials."+k,n,so[k],{t:"url",ph:"https://…"})).join("")}${I("contact_email","Email pubblica di contatto",s.contact_email,{t:"email"})}</div></div>
+  <div class="card"><div class="ch"><h2>Contatori social (inseriti a mano)</h2></div><p style="margin-top:0;color:var(--muted)">Compaiono nella home solo se maggiori di zero. Inserisci numeri veri letti da TikTok Studio.</p><div class="form">${I("counters.followers","Follower",ct.followers,{t:"number"})}${I("counters.likes","Mi piace",ct.likes,{t:"number"})}${I("counters.views","Visualizzazioni",ct.views,{t:"number"})}${I("counters.videos","Video pubblicati",ct.videos,{t:"number"})}${I("counters.updated","Aggiornato il",ct.updated,{t:"date"})}</div></div>
+  <div class="card"><div class="ch"><h2>Pagina «La Panda»</h2></div><div class="form">${I("panda.history","Storia e presentazione",pa.history,{full:1,ta:1,rows:6})}${I("panda.specs","Scheda tecnica (una riga per dato: «Motore: 965 cc»)",pa.specs,{full:1,ta:1,rows:6,ph:"Motore: …\nTrazione: 4x4\nAnno: …"})}${I("panda.evolution","Evoluzione (una riga per tappa: «2021 | L'acquisto»)",pa.evolution,{full:1,ta:1,rows:5,ph:"2021 | Acquisto della Panda\n2022 | Prima lift kit"})}</div><p style="color:var(--muted)">Le modifiche, gli accessori e le foto prima/dopo si gestiscono da <b>Garage Panda</b> (voce «Mostra sul sito»).</p></div>
+  <div class="card"><div class="ch"><h2>Aspetto e SEO</h2></div><div class="form">${I("accent","Colore accento",s.accent||"#ff7a1a",{t:"color"})}${I("green","Colore verde",s.green||"#4f6b3a",{t:"color"})}${I("seo_title","Titolo per Google",s.seo_title,{full:1})}${I("seo_desc","Descrizione per Google",s.seo_desc,{full:1,ta:1,rows:2})}</div><p style="color:var(--muted)">Le anteprime di WhatsApp e Discord usano il titolo e l'immagine fissi nel file <code>index.html</code>.</p></div>
+  <div class="card"><div class="ch"><h2>Notifiche e obiettivi</h2></div><div class="form"><div class="f full"><label class="l">Link webhook Discord (avvisi per nuovi video e news pubblicati)</label><input id="whInput" type="url" value="${esc(D.webhook||"")}" placeholder="https://discord.com/api/webhooks/…"></div>${I("goal.followers","Obiettivo follower",g.followers,{t:"number"})}${I("goal.videos","Video al mese (obiettivo)",g.videos,{t:"number"})}</div></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px"><button class="btn" type="submit">Salva tutte le impostazioni</button><button class="btn o" type="button" data-whtest>Messaggio di prova Discord</button><button class="btn o" type="button" data-backup>Scarica backup completo (JSON)</button></div></form>`;
+}
+async function saveSettings(form){
+  const s=JSON.parse(JSON.stringify(SITE()));
+  const set=(o,path,v)=>{const p=path.split(".");let c=o;p.slice(0,-1).forEach(k=>c=c[k]=c[k]||{});c[p[p.length-1]]=v};
+  const hero=$("#heroFile");let heroPath=null;
+  if(hero&&hero.files[0])heroPath=await uploadFile(hero.files[0],{folder:"Sito"});
+  form.querySelectorAll("[data-set]").forEach(el=>{
+    const k=el.dataset.set;if(k.startsWith("goal."))return;
+    let v=el.type==="checkbox"?el.checked:el.value.trim();if(el.type==="number")v=v===""?"":Number(v);set(s,k,v);
+  });
+  if(heroPath)s.hero_image=heroPath;
+  const r=await sb.from("site_settings").update({data:s,updated_at:new Date().toISOString()}).eq("id",1);if(r.error)throw r.error;
+  const wh=$("#whInput").value.trim();if(wh&&!/^https:\/\/(discord|discordapp)\.com\/api\/webhooks\//.test(wh))throw new Error("Il link non sembra un webhook Discord.");
+  const goals={followers:N(form.querySelector('[data-set="goal.followers"]').value),videos:N(form.querySelector('[data-set="goal.videos"]').value)};
+  const a=await sb.from("private_settings").upsert({key:"discord_webhook",value:{url:wh},updated_at:new Date().toISOString()},{onConflict:"key"});if(a.error)throw a.error;
+  const b=await sb.from("private_settings").upsert({key:"goals",value:goals,updated_at:new Date().toISOString()},{onConflict:"key"});if(b.error)throw b.error;
+  P.site=s;D.webhook=wh;D.goals=goals;applyTheme();toast("Impostazioni salvate.");render();
+}
+/* ---------- AUTENTICAZIONE E LAYOUT ---------- */
+let AUTH="login";
+function renderLogin(){
+  root.innerHTML=`<section class="login"><div class="lb"><div class="brand"><i>ZN</i><span>${esc(SITE().brand||"La Panda di Zio Nicola")}<small>AREA STAFF</small></span></div><h1>${AUTH==="login"?"Accesso staff":"Richiedi accesso"}</h1><p>${AUTH==="login"?"Solo per il team autorizzato.":"Dopo la registrazione l'admin dovrà approvare il tuo account."}</p><form id="authForm" class="form" style="grid-template-columns:1fr;margin-top:14px">${AUTH==="signup"?`<div class="f"><label class="l">Nome</label><input name="full_name" required maxlength="80" autocomplete="name"></div>`:""}<div class="f"><label class="l">Email</label><input name="email" type="email" required autocomplete="email"></div><div class="f"><label class="l">Password</label><input name="password" type="password" required minlength="8" autocomplete="${AUTH==="login"?"current-password":"new-password"}"></div><button class="btn" type="submit">${AUTH==="login"?"Entra":"Invia richiesta"}</button></form><p style="margin-top:14px"><button class="btn o sm" data-auth="${AUTH==="login"?"signup":"login"}">${AUTH==="login"?"Non hai un account? Registrati":"Hai già un account? Accedi"}</button> <a class="btn o sm" href="#/">← Sito pubblico</a></p></div></section>`;
+}
+function renderPending(){
+  root.innerHTML=`<section class="login"><div class="lb"><div class="brand"><i>ZN</i><span>La Panda di Zio Nicola</span></div><h1>${profile&&profile.status==="rejected"?"Accesso non autorizzato":"Richiesta in attesa"}</h1><p>${profile&&profile.status==="rejected"?"L'admin non ha autorizzato questo account.":"Il tuo account è stato creato: l'admin deve approvarlo prima che tu possa entrare."}</p><p style="display:flex;gap:8px;flex-wrap:wrap">${profile&&profile.status==="pending"?`<button class="btn" data-recheck>Controlla di nuovo</button>`:""}<button class="btn o" data-logout>Esci</button></p></div></section>`;
+}
+const VIEWS={oggi:["Oggi","Scadenze, promemoria e cose da fare.",viewOggi],stats:["Dashboard creator","Follower, visualizzazioni, interazioni e crescita (dati inseriti da te).",viewStats],video:["Video e TikTok","Dall'idea al video pubblicato.",viewVideo],news:["News","Annunci e aggiornamenti per il sito.",viewNews],offroad:["Diario offroad","Uscite, raduni e luoghi.",viewOffroad],media:["Media Center","Foto, video e materiali.",viewMedia],collab:["Collaborazioni","CRM aziende e sponsor.",viewCollab],economia:["Economia","Entrate, spese e report mensili.",viewEconomia],community:["Community","Messaggi dal sito e suggerimenti.",viewCommunity],garage:["Garage Panda","Modifiche, ricambi, costi e scadenze.",viewGarage],social:["Social","Calendario editoriale, idee e caption.",viewSocial],staff:["Staff","Account, permessi e registro modifiche.",viewStaff],settings:["Impostazioni","Home, banner, social, SEO e backup.",viewSettings]};
+function renderStaff(){
+  if(!can(view))view="oggi";
+  const [t,sub,fn]=VIEWS[view];
+  const nav=GROUPS.map(([g,ids])=>{const L=ids.filter(can);return L.length?`<h5>${g}</h5>${L.map(id=>{const s=SECS.find(x=>x[0]===id);return `<button class="nb ${view===id?"on":""}" data-nav="${id}">${svg(s[2])}${s[1]}</button>`}).join("")}`:""}).join("");
+  const tabIds=["oggi","video","collab","garage"].filter(can);while(tabIds.length<4){const x=SECS.find(s=>can(s[0])&&!tabIds.includes(s[0]));if(!x)break;tabIds.push(x[0])}
+  const short={oggi:"Oggi",video:"Video",collab:"Collab",garage:"Garage",stats:"Stats",news:"News",offroad:"Offroad",media:"Media",economia:"Soldi",community:"Utenti",social:"Social",staff:"Staff",settings:"Impost."};
+  root.innerHTML=`<div class="app"><aside class="sb"><div class="brand"><i>ZN</i><span>Panda Staff<small>AREA RISERVATA</small></span></div>${nav}</aside><main class="mn"><div class="top"><div><h1>${t}</h1><p>${sub}</p></div><div class="usr"><span class="tag or">${esc(ROLES[profile.role]||profile.role)}</span><small style="color:var(--muted)">${esc(profile.full_name||profile.email)}</small><a class="btn o sm" href="#/">Vedi il sito</a><button class="btn o sm" data-refresh>↻</button><button class="btn o sm" data-logout>Esci</button></div></div>${fn()}</main></div><nav class="tabbar">${tabIds.map(id=>`<button data-nav="${id}" class="${view===id?"on":""}">${svg(SECS.find(s=>s[0]===id)[2])}${short[id]}</button>`).join("")}<button data-sheet class="${tabIds.includes(view)?"":"on"}">${svg("menu")}Menu</button></nav>`;
+  document.body.classList.add("xin");
+}
+function openSheet(){
+  let s=$("#xSheet");if(s){s.remove();return}
+  s=document.createElement("div");s.id="xSheet";
+  s.innerHTML=`<div class="xsh"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="font-size:28px">Menu</h3><button class="btn o sm" data-sheetx>✕</button></div>${GROUPS.map(([g,ids])=>{const L=ids.filter(can);return L.length?`<h5>${g}</h5><div class="xshg">${L.map(id=>{const x=SECS.find(z=>z[0]===id);return `<button data-nav="${id}" class="${view===id?"on":""}">${svg(x[2])}${x[1]}</button>`}).join("")}</div>`:""}).join("")}<h5>Altro</h5><div class="xshg"><button data-gopub>${svg("home")}Sito pubblico</button><button data-refresh>${svg("today")}Aggiorna dati</button><button data-logout>${svg("out")}Esci</button></div></div>`;
+  document.body.appendChild(s);
+}
+
+
+/* ======================= RENDER PRINCIPALE ======================= */
+function setupPage(){
+  root.innerHTML=`<section class="login"><div class="lb" style="max-width:640px"><div class="brand"><i>ZN</i><span>La Panda di Zio Nicola<small>CONFIGURAZIONE</small></span></div><h1>Manca un ultimo passo</h1><p>Il sito è pronto, ma non è ancora collegato al tuo database Supabase.</p><ol style="line-height:1.8"><li>Crea un progetto Supabase <b>nuovo</b> (separato dall'officina).</li><li>In Supabase apri <b>Project Settings → API</b> e copia <b>Project URL</b> e la chiave <b>publishable</b> (mai la service_role).</li><li>Apri <code>index.html</code>, cerca <code>INCOLLA_QUI</code> in cima allo script e incolla i due valori.</li><li>In Supabase apri <b>SQL Editor</b>, incolla <code>supabase-panda.sql</code> e premi Run.</li><li>Ricarica il file su GitHub: Vercel lo pubblica da solo.</li></ol></div></section>`;
+}
+function render(){
+  if(!configured()){setupPage();return}
+  const r=proute();
+  if(!r.staff){document.body.classList.remove("xin");renderPublic();return}
+  document.body.classList.add("xin");
+  if(!session){renderLogin();return}
+  if(!profile||profile.status!=="active"){renderPending();return}
+  renderStaff();
+}
+/* ======================= AZIONI ======================= */
+async function setMsg(id,st){const r=await sb.from("contact_messages").update({status:st}).eq("id",id);if(r.error)throw r.error;await reloadTable("contact_messages");render()}
+async function importCSV(file){
+  const txt=await file.text(),L=txt.split(/\r?\n/).filter(Boolean);if(L.length<2)throw new Error("File vuoto.");
+  const sep=L[0].includes(";")?";":",",H=L[0].split(sep).map(x=>nk(x).replace(/"/g,""));
+  const ix=n=>H.findIndex(h=>n.some(k=>h.includes(k)));
+  const c={d:ix(["data","date"]),f:ix(["follower"]),v:ix(["visual","views"]),l:ix(["like","piace"]),c:ix(["comment","commenti"])};
+  if(c.d<0)throw new Error("Serve una colonna «data».");
+  const rows=[];for(const ln of L.slice(1)){const p=ln.split(sep).map(x=>x.replace(/"/g,"").trim()),d=p[c.d];if(!/^\d{4}-\d{2}-\d{2}$/.test(d))continue;const g=i=>i>=0&&p[i]!==""&&isFinite(Number(p[i]))?Number(p[i]):null;rows.push({taken_on:d,followers:g(c.f),views:g(c.v),likes:g(c.l),comments:g(c.c)})}
+  if(!rows.length)throw new Error("Nessuna riga valida. Usa date nel formato AAAA-MM-GG.");
+  const r=await sb.from("stats_snapshots").insert(rows);if(r.error)throw r.error;
+  await reloadTable("stats_snapshots");toast(rows.length+" rilevazioni importate.");render();
+}
+async function doUpload(form){
+  const fl=[...form.files.files],folder=(form.folder.value||"Generale").trim().slice(0,40),vis=form.vis.value;let n=0;
+  for(const f of fl){
+    if(f.size>50*1024*1024){toast(f.name+": oltre 50 MB, saltato.");continue}
+    const priv=vis==="private"||!/^image\//.test(f.type);
+    await uploadFile(f,{bucket:priv?"panda-private":"panda-public",folder});n++;
+  }
+  await reloadTable("media");toast(n+" file caricati.");render();
+}
+async function backup(){
+  const o={esportato:new Date().toISOString(),sito:SITE()};
+  for(const [t] of LOADS)if(D[t])o[t]=D[t];
+  jsonDL("backup-panda-"+iso(new Date())+".json",o);
+}
+async function signOut(){await sb.auth.signOut();session=null;profile=null;D={err:{}};location.hash="#staff";render()}
+async function loadProfile(){
+  if(!session){profile=null;return}
+  const r=await sb.from("profiles").select("*").eq("id",session.user.id).maybeSingle();profile=r.data||null;
+  if(profile&&profile.status==="active")await loadStaff();
+}
+
+/* ======================= EVENTI ======================= */
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("[data-nav],[data-add],[data-edit],[data-del],[data-tab],[data-move],[data-open],[data-close],[data-copy],[data-vf],[data-vid],[data-burger],[data-cfsend],[data-cfnew],[data-auth],[data-logout],[data-recheck],[data-refresh],[data-sheet],[data-sheetx],[data-gopub],[data-month],[data-addday],[data-msg],[data-msg2],[data-msgdel],[data-mdel],[data-sign],[data-acc],[data-rej],[data-delp],[data-fcsv],[data-csvimp],[data-backup],[data-whtest]");
+  if(!t)return;const d=t.dataset;
+  try{
+    if(d.nav!==undefined){const s=$("#xSheet");if(s)s.remove();view=d.nav;P.sel=null;render();scrollTo(0,0);return}
+    if(d.add!==undefined){const [k,pid]=d.add.split("|");if(ENT[k]){openForm(k,null,pid?{partner_id:pid}:undefined)}return}
+    if(d.edit!==undefined){const [k,id]=d.edit.split("|");openForm(k,id);return}
+    if(d.del!==undefined){const [k,id]=d.del.split("|");await delRow(k,id);return}
+    if(d.tab!==undefined){const [v,k]=d.tab.split("|");T[v]=k;render();return}
+    if(d.move!==undefined){const [id,st]=d.move.split("|");const r=await sb.from("videos").update({status:st}).eq("id",id);if(r.error)throw r.error;await reloadTable("videos");if(st==="pubblicato"){const v=D.videos.find(x=>x.id===id);if(v&&v.published)notifyDiscord("🎬 Nuovo video: "+v.title)}render();return}
+    if(d.open!==undefined){P.sel=d.open||null;render();scrollTo(0,0);return}
+    if(d.close!==undefined){closeModal();return}
+    if(d.copy!==undefined){toast(await copyText(d.copy)?"Copiato.":"Copia non riuscita.");return}
+    if(d.vf!==undefined){VF=d.vf;render();return}
+    if(d.vid!==undefined){openVideo(d.vid);return}
+    if(d.burger!==undefined){const h=$(".ph");if(h)h.classList.toggle("open");return}
+    if(d.cfsend!==undefined){await sendContact();return}
+    if(d.cfnew!==undefined){CF.done=false;render();return}
+    if(d.auth!==undefined){AUTH=d.auth;render();return}
+    if(d.logout!==undefined){await signOut();return}
+    if(d.recheck!==undefined){await loadProfile();render();return}
+    if(d.refresh!==undefined){const s=$("#xSheet");if(s)s.remove();await loadStaff();toast("Dati aggiornati.");render();return}
+    if(d.sheet!==undefined){openSheet();return}
+    if(d.sheetx!==undefined){const s=$("#xSheet");if(s)s.remove();return}
+    if(d.gopub!==undefined){const s=$("#xSheet");if(s)s.remove();location.hash="#/";return}
+    if(d.month!==undefined){const m=P.month||new Date(new Date().getFullYear(),new Date().getMonth(),1),k=Number(d.month);P.month=k===0?new Date(new Date().getFullYear(),new Date().getMonth(),1):new Date(m.getFullYear(),m.getMonth()+k,1);render();return}
+    if(d.addday!==undefined){openForm("social_posts",null,{planned_on:d.addday});return}
+    if(d.msg!==undefined){const [id,st]=d.msg.split("|");await setMsg(id,st);return}
+    if(d.msgdel!==undefined){if(!confirm("Eliminare il messaggio?"))return;const r=await sb.from("contact_messages").delete().eq("id",d.msgdel);if(r.error)throw r.error;await reloadTable("contact_messages");render();return}
+    if(d.msg2!==undefined){const m=D.contact_messages.find(x=>x.id===d.msg2);if(!m)return;const r=await sb.from("partners").insert({name:m.company||m.name,contact_name:m.name,email:m.email,phone:m.phone||null,status:"contatto",notes:(m.subject?m.subject+"\n":"")+m.message});if(r.error)throw r.error;await sb.from("contact_messages").update({status:"in_corso"}).eq("id",m.id);await reloadTable("partners");await reloadTable("contact_messages");toast("Azienda creata nel CRM.");render();return}
+    if(d.mdel!==undefined){const m=D.media.find(x=>x.id===d.mdel);if(!m||!confirm("Eliminare il file?"))return;await sb.storage.from(m.bucket).remove([m.path]);const r=await sb.from("media").delete().eq("id",m.id);if(r.error)throw r.error;await reloadTable("media");render();return}
+    if(d.sign!==undefined){const m=D.media.find(x=>x.id===d.sign);if(!m)return;const w=window.open("","_blank");const r=await sb.storage.from(m.bucket).createSignedUrl(m.path,300);if(r.error){if(w)w.close();throw r.error}if(w)w.location=r.data.signedUrl;else location.href=r.data.signedUrl;return}
+    if(d.acc!==undefined){openAccess(d.acc);return}
+    if(d.rej!==undefined){if(!confirm("Bloccare questo account?"))return;const r=await sb.from("profiles").update({status:"rejected"}).eq("id",d.rej);if(r.error)throw r.error;await loadStaff();render();return}
+    if(d.delp!==undefined){if(!confirm("Eliminare il profilo? L'utente non potrà più entrare."))return;const r=await sb.from("profiles").delete().eq("id",d.delp);if(r.error)throw r.error;await loadStaff();render();return}
+    if(d.fcsv!==undefined){const mk=P.fm||monthKey(new Date());csvDL("economia-"+mk+".csv",[["Data","Tipo","Categoria","Descrizione","Importo"],...(D.finance_entries||[]).filter(f=>String(f.entry_on).startsWith(mk)).map(f=>[f.entry_on,f.kind,f.category,f.description,f.amount])]);return}
+    if(d.csvimp!==undefined){const i=document.createElement("input");i.type="file";i.accept=".csv,text/csv";i.onchange=()=>i.files[0]&&importCSV(i.files[0]).catch(fail);i.click();return}
+    if(d.backup!==undefined){await backup();return}
+    if(d.whtest!==undefined){const u=$("#whInput").value.trim();if(!/^https:\/\/(discord|discordapp)\.com\/api\/webhooks\//.test(u)){toast("Inserisci prima un link webhook valido.");return}D.webhook=u;await notifyDiscord("✅ Test dal pannello staff della Panda: tutto collegato.");toast("Messaggio inviato (controlla Discord).");return}
+  }catch(err){fail(err)}
+});
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.matches("[data-cf]")){CF.f[t.dataset.cf]=t.value;return}
+  if(t.matches("[data-ba]")){const p=t.closest(".ba");if(p)p.style.setProperty("--p",t.value+"%");return}
+  if(t.matches("[data-flt]")){const q=nk(t.value);const sc=t.closest(".card")||document;sc.querySelectorAll("tr[data-s],.mi[data-s]").forEach(r=>r.style.display=!q||r.dataset.s.includes(q)?"":"none");return}
+});
+document.addEventListener("change",e=>{
+  const t=e.target;
+  if(t.matches("[data-flt2]")){const q=nk(t.value),sc=t.closest(".card");sc.querySelectorAll("tr[data-s]").forEach(r=>r.style.display=!q||r.dataset.s.includes(q)?"":"none");return}
+  if(t.matches("[data-fm]")){P.fm=t.value;render();return}
+  if(t.matches("[data-mf]")){P.mf=t.value;render();return}
+});
+document.addEventListener("submit",async e=>{
+  const f=e.target;e.preventDefault();
+  try{
+    if(f.id==="entForm"){await saveForm(f);return}
+    if(f.id==="authForm"){
+      const b=f.querySelector("button");b.disabled=true;const em=f.email.value.trim(),pw=f.password.value;
+      try{
+        if(AUTH==="login"){const r=await sb.auth.signInWithPassword({email:em,password:pw});if(r.error)throw new Error("Email o password non corrette.")}
+        else{const r=await sb.auth.signUp({email:em,password:pw,options:{data:{full_name:f.full_name.value.trim()}}});if(r.error)throw r.error;if(!r.data.session){toast("Controlla la tua email per confermare, poi accedi.");AUTH="login";render();return}}
+      }catch(er){b.disabled=false;throw er}
+      return;
+    }
+    if(f.id==="ideaForm"){const r=await sb.from("videos").insert({title:f.t.value.trim(),status:"idea",category:CATS[0],created_by:profile.id});if(r.error)throw r.error;await reloadTable("videos");render();return}
+    if(f.id==="upForm"){const b=f.querySelector("button");b.disabled=true;try{await doUpload(f)}finally{b.disabled=false}return}
+    if(f.id==="accForm"){
+      const role=f.role.value,secs=SECLIST.map(x=>x[0]).filter(k=>f["s_"+k]&&f["s_"+k].checked);
+      const r=await sb.from("profiles").update({role,sections:secs,status:"active"}).eq("id",f.dataset.id);if(r.error)throw r.error;
+      closeModal();await loadStaff();toast("Account aggiornato.");render();return;
+    }
+    if(f.id==="setForm"){await saveSettings(f);return}
+  }catch(err){fail(err)}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();const s=$("#xSheet");if(s)s.remove()}});
+
+/* ======================= AVVIO ======================= */
+function offline(){let o=$("#xOff");if(!navigator.onLine){if(!o){o=document.createElement("div");o.id="xOff";o.textContent="Sei offline: alcune funzioni non sono disponibili.";document.body.appendChild(o)}}else if(o)o.remove()}
+addEventListener("online",offline);addEventListener("offline",offline);
+addEventListener("hashchange",()=>{
+  const r=proute();if(r.staff&&sb&&!session){render();return}
+  render();if(!r.staff)scrollTo(0,0);
+});
+(async function start(){
+  D={err:{}};
+  if(!configured()){render();return}
+  sb=window.supabase.createClient(SUPABASE_URL.trim(),SUPABASE_KEY.trim(),{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+  render();
+  const s=await sb.auth.getSession();session=s.data.session||null;
+  await Promise.all([loadPublic(),loadProfile()]);
+  render();
+  sb.auth.onAuthStateChange(async (ev,ses)=>{
+    if(ev==="INITIAL_SESSION")return;
+    const had=!!session;session=ses||null;
+    if(session&&(!had||ev==="SIGNED_IN")){await loadProfile();if(proute().staff)location.hash="#staff";render()}
+    else if(!session){profile=null;render()}
+  });
+  offline();
+  if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+})();
+})();
+
+
+</script>
+</body>
+</html>
