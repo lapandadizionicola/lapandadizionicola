@@ -4,6 +4,44 @@
 -- =====================================================================
 create extension if not exists pgcrypto;
 
+-- PROTEZIONE: se nel progetto esistono già tabelle con questi nomi ma di un altro sito
+-- (colonne diverse), vengono rinominate in <nome>_vecchia. Nessun dato viene cancellato.
+do $$
+declare r record; n text;
+begin
+  for r in select * from (values
+    ('profiles', array['id','email','full_name','role','status','sections','created_at']),
+    ('site_settings', array['id','data','updated_at']),
+    ('private_settings', array['key','value','updated_at']),
+    ('videos', array['id','title','description','hashtags','tiktok_url','tiktok_id','category','thumb_path','status','published','publish_at','featured','views','likes','comments','posted_on','script','shoot_on','checklist','created_by','created_at','updated_at']),
+    ('news', array['id','title','body','category','image_path','published','publish_at','created_by','created_at','updated_at']),
+    ('partners', array['id','name','website','contact_name','email','phone','status','deal_value','payment_status','invoice_due','deliver_due','started_on','ended_on','private_notes','created_at','updated_at']),
+    ('collabs', array['id','partner_id','name','logo_path','website','summary','products','review','active','published','sort','created_at','updated_at']),
+    ('partner_contacts', array['id','partner_id','at','kind','note','created_at']),
+    ('partner_products', array['id','partner_id','name','received_on','review_due','reviewed','notes','created_at']),
+    ('discount_codes', array['id','partner_id','code','description','expires_on','active','public','created_at']),
+    ('garage_entries', array['id','done_on','km','kind','title','component','cost','notes','before_path','after_path','public','created_at']),
+    ('garage_deadlines', array['id','kind','title','due_on','due_km','done','created_at']),
+    ('outings', array['id','title','outing_on','place','body','rally','photos','published','publish_at','created_at','updated_at']),
+    ('media', array['id','bucket','path','name','folder','mime','size','created_by','created_at']),
+    ('contact_messages', array['id','created_at','company','name','email','phone','subject','message','status','note']),
+    ('community_items', array['id','kind','author','body','status','created_at']),
+    ('social_posts', array['id','planned_on','platform','title','caption','hashtags','status','video_id','link','created_at']),
+    ('caption_library', array['id','kind','title','body','created_at']),
+    ('stats_snapshots', array['id','taken_on','followers','views','likes','comments','shares','note','created_at']),
+    ('finance_entries', array['id','entry_on','kind','category','amount','description','partner_id','created_at']),
+    ('audit_log', array['id','at','user_id','user_name','action','entity','entity_id','label'])
+  ) as t(tab, cols) loop
+    if to_regclass('public.'||r.tab) is not null and exists (
+      select 1 from unnest(r.cols) c where not exists (
+        select 1 from information_schema.columns where table_schema='public' and table_name=r.tab and column_name=c)) then
+      n := r.tab||'_vecchia';
+      if to_regclass('public.'||n) is not null then n := n||'_'||to_char(now(),'HH24MISS'); end if;
+      execute format('alter table public.%I rename to %I', r.tab, n);
+    end if;
+  end loop;
+end $$;
+
 -- ---------- PROFILI E PERMESSI ----------
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
@@ -56,8 +94,9 @@ create table if not exists public.partners (
   id uuid primary key default gen_random_uuid(),
   name text not null, website text, contact_name text, email text, phone text,
   status text not null default 'contatto', deal_value numeric(12,2), payment_status text not null default 'nessuno',
-  invoice_due date, deliver_due date, started_on date, ended_on date, private_notes text,
+  invoice_due date, deliver_due date, started_on date, ended_on date, private_notes text, deal_type text not null default 'omaggio',
   created_at timestamptz not null default now(), updated_at timestamptz not null default now());
+alter table public.partners add column if not exists deal_type text not null default 'omaggio';
 create table if not exists public.collabs (
   id uuid primary key default gen_random_uuid(),
   partner_id uuid references public.partners(id) on delete cascade,
@@ -69,7 +108,8 @@ create table if not exists public.partner_contacts (
   at timestamptz not null default now(), kind text not null default 'messaggio', note text not null, created_at timestamptz not null default now());
 create table if not exists public.partner_products (
   id uuid primary key default gen_random_uuid(), partner_id uuid not null references public.partners(id) on delete cascade,
-  name text not null, received_on date, review_due date, reviewed boolean not null default false, notes text, created_at timestamptz not null default now());
+  name text not null, received_on date, review_due date, reviewed boolean not null default false, notes text, status text not null default 'ricevuto', created_at timestamptz not null default now());
+alter table public.partner_products add column if not exists status text not null default 'ricevuto';
 create table if not exists public.discount_codes (
   id uuid primary key default gen_random_uuid(), partner_id uuid references public.partners(id) on delete cascade,
   code text not null, description text, expires_on date, active boolean not null default true, public boolean not null default true,

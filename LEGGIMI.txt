@@ -1,0 +1,7 @@
+PANDA - AGGIORNAMENTO (tema chiaro/scuro, animazioni, dashboard nuova)
+
+1) SUPABASE: apri SQL Editor > New query, incolla TUTTO supabase-panda.sql e premi Run.
+   Si puo' rieseguire senza paura: non cancella nulla.
+2) GITHUB: carica TUTTI i file di questa cartella (anche la cartella img) sostituendo i vecchi.
+3) Aspetta 1 minuto che Vercel pubblichi, poi apri il sito e premi Ctrl+F5.
+4) Login: vai su  tuosito/#staff  (se sei gia' admin, entri come prima).
