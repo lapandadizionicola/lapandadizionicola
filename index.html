@@ -371,6 +371,49 @@ body.xin #toast{animation:toast .35s cubic-bezier(.2,.9,.3,1.3)}
 html[data-theme=dark] .qt button{background:#1a1f17;color:#eef0e6}
 @media(max-width:760px){.hero .car.photo{position:relative;width:112%;margin:20px -6% -40px;bottom:auto;right:auto;aspect-ratio:16/10;animation:up 1s .25s both}}
 
+/* ===== 4X4 EXTRA ===== */
+@keyframes bump{0%,100%{transform:translateY(0) rotate(0)}12%{transform:translateY(-7px) rotate(-3.2deg)}24%{transform:translateY(0) rotate(1.2deg)}46%{transform:translateY(-3px) rotate(2.4deg)}58%{transform:translateY(0) rotate(-.6deg)}78%{transform:translateY(-9px) rotate(-3.6deg)}90%{transform:translateY(1px) rotate(1.4deg)}}
+.scene .bob{animation:bump 3.4s ease-in-out infinite;transform-origin:50% 90%}
+.trl .bob{animation:bump 4.2s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes clod{0%{opacity:0;transform:translate(0,0) scale(.6)}12%{opacity:1}100%{opacity:0;transform:translate(-60px,-34px) scale(.3) rotate(240deg)}}
+.clods{position:absolute;left:8px;bottom:6px;width:10px;height:10px;pointer-events:none}
+.clods i{position:absolute;left:0;bottom:0;width:7px;height:6px;border-radius:50% 40% 50% 45%;background:#5a4630;opacity:0;animation:clod .9s cubic-bezier(.2,.7,.4,1) infinite}
+.clods i:nth-child(2){animation-delay:.18s;width:5px;height:5px}.clods i:nth-child(3){animation-delay:.36s}.clods i:nth-child(4){animation-delay:.54s;width:5px;height:4px}.clods i:nth-child(5){animation-delay:.72s}
+.scene{height:130px}
+.scn{position:absolute;left:0;bottom:6px;width:200%;height:70px;background-repeat:repeat-x;opacity:.9;will-change:transform}
+.scn.pines{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='70'%3E%3Cg fill='%232f4a26'%3E%3Cpath d='M20 70l14-40 14 40zM26 52l8-24 8 24z' opacity='.9'/%3E%3Cpath d='M150 70l10-30 10 30z'/%3E%3Cpath d='M300 70l16-46 16 46z'/%3E%3Cpath d='M360 70l9-26 9 26z'/%3E%3C/g%3E%3C/svg%3E");background-size:420px 70px;animation:scnl 26s linear infinite;opacity:.55}
+.scn.rocks{height:26px;bottom:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='26'%3E%3Cg fill='%238a8576'%3E%3Cpath d='M40 26l8-12 10 2 8 10z'/%3E%3Cpath d='M170 26l6-8 9 1 6 7z'/%3E%3Cpath d='M250 26l10-14 12 4 6 10z'/%3E%3C/g%3E%3C/svg%3E");background-size:300px 26px;animation:scnl 9s linear infinite}
+@keyframes scnl{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.scene .road{position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--mtn3,#3a3224);opacity:.9}
+.scene .road:before{content:"";position:absolute;left:-50%;right:-50%;top:2px;height:2px;background:repeating-linear-gradient(90deg,#c9b98f 0 22px,transparent 22px 44px);opacity:.55;animation:rdash 1.1s linear infinite}
+@keyframes rdash{to{transform:translateX(-44px)}}
+.scene .drive{bottom:5px}
+/* progress panda */
+.sprog{position:fixed;left:0;right:0;bottom:0;height:34px;z-index:40;pointer-events:none}
+.sprog .sp-t{position:absolute;left:0;right:0;bottom:3px;height:3px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--or) 70%,transparent) 0 12px,transparent 12px 22px);opacity:.55}
+.sprog .sp-c{position:absolute;bottom:3px;left:0;width:64px;transform:translateX(calc((100vw - 64px)*var(--p,0)))}
+.sprog .sp-c svg{display:block;width:100%;height:auto;overflow:visible}
+.sprog .dust{left:-4px;bottom:4px;transform:scale(.55);transform-origin:right bottom}
+.sprog .bob{animation:bump 1.6s ease-in-out infinite;transform-origin:50% 90%}
+/* wipe transizione */
+#wipe{position:fixed;inset:0;z-index:300;pointer-events:none;visibility:hidden;overflow:hidden}
+#wipe.go{visibility:visible;animation:wvis .75s steps(1,end) forwards}
+@keyframes wvis{to{visibility:hidden}}
+#wipe:before{content:"";position:absolute;top:0;bottom:0;left:-8%;width:112%;background:linear-gradient(90deg,#241a10,#3a2a18 70%,#4a3720);transform:translateX(-102%);clip-path:polygon(0 0,100% 0,96% 12%,100% 25%,95% 40%,100% 55%,96% 70%,100% 85%,96% 100%,0 100%)}
+#wipe.go:before{animation:wcov .72s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes wcov{0%{transform:translateX(-102%)}40%{transform:translateX(0)}60%{transform:translateX(0)}100%{transform:translateX(104%)}}
+.wp-d{position:absolute;left:0;top:50%;width:200px;margin-top:-50px}
+.wp-d svg{display:block;width:100%;height:auto}
+#wipe.go .wp-d{animation:wcar .72s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes wcar{from{transform:translateX(-220px)}to{transform:translateX(calc(100vw + 40px))}}
+/* hover fuoristrada sui bottoni: battistrada */
+.btn:not(.o):hover{box-shadow:0 8px 22px color-mix(in srgb,var(--or) 45%,transparent)}
+.btn:active{transform:translateY(1px) scale(.98)}
+.fx:hover .go{letter-spacing:.14em}
+.hero .car.photo{transition:transform .4s}
+@media(max-width:760px){.scene{height:100px}.scn.pines{height:52px;background-size:320px 52px}.sprog .sp-c{width:50px;transform:translateX(calc((100vw - 50px)*var(--p,0)))}.wp-d{width:140px}}
+@media(prefers-reduced-motion:reduce){.scn,.road:before,.clods i,.sprog .bob,.scene .bob{animation:none!important}#wipe{display:none}}
+
 </style>
 </head>
 <body>
@@ -547,13 +590,14 @@ function pHome(){
   const featHTML=`<section class="sec"><div class="w">${secHead("Il mondo della Panda","Tutto quello che <b>trovi qui</b>")}<div class="fxg">${[["#/video","video","Video","Le avventure, le modifiche e i tutorial su TikTok."],["#/panda","panda","La Panda","Scheda, galleria, evoluzione e prima/dopo."],["#/offroad","off","Offroad","Uscite, raduni e luoghi attraversati."],["#/collab","collab","Collaborazioni","Aziende partner, prodotti provati e codici sconto."],["#/contatti","comm","Community","Scrivimi, proponi un'idea o una collaborazione."]].map(([h,ic,t,d],i)=>`<a class="fx rv" style="--d:${i*.07}s" href="${h}"><i>${svg(ic)}</i><h3>${t}</h3><p>${d}</p><span class="go">Scopri →</span><u class="tread"></u></a>`).join("")}</div></div></section>`;
   const trail=`<div class="trl rv" aria-hidden="true"><div class="drive sm"><div class="dust">${"<i></i>".repeat(5)}</div>${PANDA_DRIVE}</div><div class="gnd"></div></div>`;
   const mos=`<section class="sec"><div class="w">${secHead("Il progetto","La Panda <b>da vicino</b>",`<a class="btn o sm" href="#/panda">Vai alla galleria</a>`)}<div class="mos rv"><a href="#/panda" class="m1"><img src="img/panda-lato.jpg" alt="La Panda 4x4 Trekking" loading="lazy"><span>4x4 Trekking</span></a><a href="#/panda"><img src="img/verniciatura.jpg" alt="La verniciatura della Panda" loading="lazy"><span>La verniciatura</span></a><a href="#/panda"><img src="img/vernice-opaca.jpg" alt="Finitura verde opaco" loading="lazy"><span>Verde opaco</span></a></div></div></section>`;
+  const clods=`<div class="clods">${"<i></i>".repeat(5)}</div>`;
   const dust=`<div class="dust">${"<i></i>".repeat(6)}</div>`;
   return `<section class="hero"><div class="sky" aria-hidden="true"><span class="orb"></span><span class="stars"></span><i class="cld c1"></i><i class="cld c2"></i><i class="cld c3"></i></div><div class="lay topol" data-px=".1" aria-hidden="true">${s.hero_image?`<div class="img" ${bg(s.hero_image)}></div>`:""}${TOPO}</div>
   <svg class="mt m1" data-px=".05" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 300V200L120 120 200 170 330 70 450 160 560 110 700 180 820 90 950 170 1080 120 1200 190V300z"/><path class="snow" d="M330 70l-34 36 20-9 14 14 14-12 20 10zM820 90l-30 32 18-8 12 12 14-10 18 8z"/></svg>
   <svg class="mt m2" data-px=".11" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 300V230L150 160 260 215 400 140 540 220 690 150 820 225 980 160 1100 215 1200 170V300z"/></svg>
   <svg class="mt m3" data-px=".18" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 300V250L100 215 220 250 360 205 500 255 650 210 800 258 950 215 1080 255 1200 225V300z"/></svg>
   <img class="car photo" data-px="-.03" src="img/panda-fronte.jpg" alt="La Fiat Panda 141 4x4 verde opaco" fetchpriority="high">
-  <div class="scene" aria-hidden="true"><div class="drive">${dust}${PANDA_DRIVE}</div></div>${MUD}
+  <div class="scene" aria-hidden="true"><div class="scn pines"></div><div class="scn rocks"></div><div class="road"></div><div class="drive">${dust}${clods}${PANDA_DRIVE}</div></div>${MUD}
   <div class="hero-in"><div class="kick">Creator automotive · TikTok</div><h1>${title}</h1><p>${esc(s.hero_sub||"Fiat Panda 141 4x4, modifiche old style, elaborazioni e avventure offroad. Una Panda, tanta strada, zero asfalto.")}</p><div class="heroact">${tt?`<a class="btn" href="${esc(tt)}" target="_blank" rel="noopener">Seguimi su TikTok</a>`:""}<a class="btn o" href="#/video">Guarda i video</a><a class="btn o" href="#/collab">Collaborazioni</a></div></div></section>
   ${s.intro?`<section class="sec"><div class="w"><div class="prose rv">${esc(s.intro)}</div></div></section>`:""}
   ${featHTML}
@@ -612,7 +656,10 @@ async function sendContact(){
   CF.busy=false;if(error){CF.err="Invio non riuscito, riprova tra poco.";render();return}
   CF.done=true;CF.f={};render();
 }
-let LASTPUB="";
+let LASTPUB="",hadPub=false;
+function wipe(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;let w=document.getElementById("wipe");if(!w){w=document.createElement("div");w.id="wipe";w.setAttribute("aria-hidden","true");w.innerHTML=`<div class="wp-d"><div class="dust">${"<i></i>".repeat(5)}</div>${PANDA_DRIVE}</div>`;document.body.appendChild(w)}w.classList.remove("go");void w.offsetWidth;w.classList.add("go")}
+function onScrollP(){const e=document.getElementById("sprog");if(!e)return;const h=document.documentElement,m=h.scrollHeight-h.clientHeight,p=m>0?Math.min(1,Math.max(0,scrollY/m)):0;e.style.setProperty("--p",p.toFixed(4))}
+addEventListener("scroll",()=>{if(!onScrollP.t)onScrollP.t=requestAnimationFrame(()=>{onScrollP.t=0;onScrollP()})},{passive:true});
 function renderPublic(){
   const r=proute(),pg=r.page,cur=({home:"",news:"news",notizia:"news"})[pg]??pg;
   if(!P.loaded){root.innerHTML=pHead("")+`<div class="w" style="padding:120px 20px;text-align:center;color:var(--muted)">Caricamento…</div>`;return}
@@ -620,8 +667,8 @@ function renderPublic(){
   if(P.missing)body=`<section class="pg"><div class="w"><h1>Sito in allestimento</h1><p>Il database non è ancora pronto. Se sei lo staff: esegui <b>supabase-panda.sql</b> in Supabase.</p></div></section>`;
   else if(pg==="video"){body=pVideo();meta=["Video"]}else if(pg==="panda"){body=pPanda();meta=["La Panda 141 4x4"]}else if(pg==="offroad"){body=pOffroad();meta=["Offroad"]}else if(pg==="collab"){body=pCollab();meta=["Collaborazioni"]}else if(pg==="news"&&!r.id){body=pNews();meta=["News"]}else if(pg==="notizia"||(pg==="news"&&r.id)){body=pNotizia(r.id);const n=P.news.find(x=>x.id===r.id);meta=[n?n.title:"News",n?String(n.body||"").slice(0,150):""]}else if(pg==="contatti"){body=pContatti();meta=["Contatti"]}else{body=pHome()}
   const key=location.hash||"#/",anim=key!==LASTPUB;LASTPUB=key;
-  root.innerHTML=`<div class="pub">${pHead(cur)}<main id="main" class="${anim?"pgin":""}">${body}</main>${pFoot()}</div>`;
-  setMeta(meta[0],meta[1]);hydrate();parallax();if(anim)countUp();
+  root.innerHTML=`<div class="pub"><div class="sprog" id="sprog" aria-hidden="true"><div class="sp-t"></div><div class="sp-c"><div class="dust">${"<i></i>".repeat(4)}</div>${PANDA_DRIVE}</div></div>${pHead(cur)}<main id="main" class="${anim?"pgin":""}">${body}</main>${pFoot()}</div>`;
+  setMeta(meta[0],meta[1]);hydrate();parallax();if(anim)countUp();if(anim&&hadPub)wipe();hadPub=true;onScrollP();
 }
 function modal(html,wide){closeModal();const m=document.createElement("div");m.className="mod";m.id="mod";m.innerHTML=`<div class="in ${wide?"wide":""}" role="dialog" aria-modal="true">${html}</div>`;m.addEventListener("mousedown",e=>{if(e.target===m)closeModal()});document.body.appendChild(m);return m}
 function closeModal(){const m=$("#mod");if(m)m.remove()}
