@@ -438,6 +438,28 @@ html[data-theme=dark] .qt button{background:#1a1f17;color:#eef0e6}
 .zbar a{flex:1;text-align:center;text-decoration:none;color:var(--ink);font:700 12px var(--hf);text-transform:uppercase}.zbar i{display:block;font:normal 21px sans-serif}
 body:not(.xin){padding-bottom:70px}.xin .zbar{display:none}}
 @media(prefers-reduced-motion:reduce){.zdot,.ztape span{animation:none}.ztape span{padding:0;white-space:normal}}
+
+/* animazioni */
+.btn,.card,.nb,.zbar a{transition:transform .18s,box-shadow .18s,background-color .18s}
+.btn:active,.nb:active,.zbar a:active{transform:scale(.94)}
+.zbar a:active i{animation:zj .35s}@keyframes zj{50%{transform:translateY(-8px) rotate(-12deg)}}
+.zlive .btn:first-child{animation:zb 2.4s ease-in-out infinite}@keyframes zb{8%{transform:rotate(-3deg)}16%{transform:rotate(3deg)}24%{transform:none}}
+@media(hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px #0004}}
+@supports(animation-timeline:view()){.sec h2,.zlive{animation:zin both;animation-timeline:view();animation-range:entry 0% entry 70%}
+body:not(.xin)::after{content:"";position:fixed;left:0;top:0;height:4px;width:100%;background:var(--or);transform-origin:left;z-index:70;animation:zpr linear;animation-timeline:scroll()}}
+@keyframes zin{from{opacity:0;transform:translateX(-30px)}}@keyframes zpr{from{transform:scaleX(0)}}
+/* telefono */
+@media(max-width:760px){
+input,select,textarea{font-size:16px!important;max-width:100%}
+.btn,.nb{min-height:44px}
+.hero-in{padding:80px 16px 40px}.hero h1{font-size:clamp(40px,13vw,64px)}.hero p{font-size:16px}
+.hero-in .btn{flex:1 1 140px;justify-content:center}
+.sec{padding:40px 0}
+.zlive{margin:18px 0;padding:18px}.zlive .btn{width:100%;justify-content:center;margin-top:8px}.zlive>div:last-child{width:100%}
+.ph-in{gap:8px;padding:8px 12px}.ph .brand small{display:none}.zstaff{font-size:12px;padding:6px 8px}
+.mn{padding-left:12px;padding-right:12px}.card{padding:14px}.mn table{display:block;overflow-x:auto}
+}
+@media(prefers-reduced-motion:reduce){.btn,.card,.zlive .btn,.sec h2,.zlive,.zbar i,body::after{animation:none!important;transition:none!important}}
 </style>
 <nav class="zbar" aria-label="Menu rapido"><a href="#/"><i>🏠</i>Home</a><a href="#/video"><i>🎬</i>Video</a><a href="#/offroad"><i>🚙</i>Offroad</a><a href="#/collab"><i>🤝</i>Collab</a><a href="#/news"><i>📰</i>News</a></nav>
 <button class="btn zfab" id="zfab">📍 Dov’è la Panda</button>
@@ -713,7 +735,9 @@ const ADMIN="__admin__";
 const SECS=[["oggi","Oggi","today",null],["stats","Dashboard creator","dash","stats"],["video","Video e TikTok","video","video"],["news","News","news","news"],["offroad","Diario offroad","off","offroad"],["media","Media Center","media","media"],["collab","Collaborazioni","collab","collab"],["community","Community","comm","community"],["garage","Garage Panda","garage","garage"],["social","Social","social","social"],["staff","Staff","staff",ADMIN],["settings","Impostazioni","cog",ADMIN]];
 const GROUPS=[["Panoramica",["oggi","stats"]],["Contenuti",["video","news","offroad","media"]],["Business",["collab","community"]],["Panda e social",["garage","social"]],["Amministrazione",["staff","settings"]]];
 const isAdmin=()=>profile&&profile.role==="admin";
-const can=id=>{const s=SECS.find(x=>x[0]===id);if(!s)return false;if(!s[3])return true;if(isAdmin())return true;if(s[3]===ADMIN)return false;return(profile.sections||[]).includes(s[3])};
+/* Sezioni nascoste dal pannello: svuota la lista per rivederle */
+const NASCOSTE=["stats","community","social","garage","economia"];
+const can=id=>{const s=SECS.find(x=>x[0]===id);if(!s)return false;if(NASCOSTE.includes(id))return false;if(!s[3])return true;if(isAdmin())return true;if(s[3]===ADMIN)return false;return(profile.sections||[]).includes(s[3])};
 const hasSec=k=>isAdmin()||(profile&&(profile.sections||[]).includes(k));
 const ROLES={admin:"Admin",editor:"Editor",collaboratore:"Collaboratore"};
 D={err:{}};
