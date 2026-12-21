@@ -419,6 +419,35 @@ html[data-theme=dark] .qt button{background:#1a1f17;color:#eef0e6}
 <body>
 <noscript>Questo sito richiede JavaScript.</noscript>
 <div id="root"></div>
+<style>
+.zstaff{margin-left:auto;white-space:nowrap;border:2px solid var(--or);border-radius:10px;padding:6px 10px;font:700 14px var(--hf);text-transform:uppercase;text-decoration:none;color:var(--ink)}
+.zstaff~.tgl{margin-left:0!important}
+.zlive{max-width:1160px;margin:28px auto;padding:22px;border:2px solid var(--or);border-radius:22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:repeating-linear-gradient(-45deg,transparent 0 22px,#ff7a1a12 22px 44px);color:var(--ink)}
+.zlive h2{font:700 clamp(28px,6vw,46px)/1.05 var(--hf);text-transform:uppercase;margin:4px 0}
+.zdot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--or);margin-right:8px;animation:zp 1.4s infinite}
+@keyframes zp{50%{box-shadow:0 0 0 9px #ff7a1a22}}
+.ztape{overflow:hidden;white-space:nowrap;background:var(--or);color:#1a0f00;font:700 18px var(--hf);text-transform:uppercase;padding:9px 0}
+.ztape span{display:inline-block;padding-left:100%;animation:zt 24s linear infinite}@keyframes zt{to{transform:translateX(-100%)}}
+.zbar,.zfab{display:none}
+.zfab{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60}
+.zfab.on{display:inline-flex}
+#zdlg{width:min(480px,92vw);background:var(--bg);color:var(--ink);border:2px solid var(--or);border-radius:18px;padding:20px;margin:auto}
+#zdlg::backdrop{background:#000a}
+#zdlg input:not([type=checkbox]){width:100%;box-sizing:border-box;margin:5px 0 10px;padding:11px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit}
+@media(max-width:760px){.zbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--hd0);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.zbar a{flex:1;text-align:center;text-decoration:none;color:var(--ink);font:700 12px var(--hf);text-transform:uppercase}.zbar i{display:block;font:normal 21px sans-serif}
+body:not(.xin){padding-bottom:70px}.xin .zbar{display:none}}
+@media(prefers-reduced-motion:reduce){.zdot,.ztape span{animation:none}.ztape span{padding:0;white-space:normal}}
+</style>
+<nav class="zbar" aria-label="Menu rapido"><a href="#/"><i>🏠</i>Home</a><a href="#/video"><i>🎬</i>Video</a><a href="#/offroad"><i>🚙</i>Offroad</a><a href="#/collab"><i>🤝</i>Collab</a><a href="#/news"><i>📰</i>News</a></nav>
+<button class="btn zfab" id="zfab">📍 Dov’è la Panda</button>
+<dialog id="zdlg"><form id="zform"><h3>Dov’è la Panda</h3>
+<label><input type="checkbox" name="on"> Mostra il riquadro in home</label><br><br>
+<label>Luogo<input name="place" placeholder="Es. Caserta, Piazza Dante"></label>
+<label>Evento<input name="event" placeholder="Es. Raduno 4x4"></label>
+<label>Quando<input name="when" type="datetime-local"></label>
+<label>Link per info<input name="link" type="url" placeholder="https://…"></label>
+<p id="zmsg" role="status"></p><button class="btn">Pubblica</button> <button type="button" class="btn o" onclick="zdlg.close()">Chiudi</button></form></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 "use strict";
@@ -980,6 +1009,7 @@ async function saveSettings(form){
     let v=el.type==="checkbox"?el.checked:el.value.trim();if(el.type==="number")v=v===""?"":Number(v);set(s,k,v);
   });
   if(heroPath)s.hero_image=heroPath;
+  const cur=await sb.from("site_settings").select("data").eq("id",1).single();if(cur.error)throw cur.error;if(cur.data.data.live)s.live=cur.data.data.live;else delete s.live;
   const r=await sb.from("site_settings").update({data:s,updated_at:new Date().toISOString()}).eq("id",1);if(r.error)throw r.error;
   const wh=$("#whInput").value.trim();if(wh&&!/^https:\/\/(discord|discordapp)\.com\/api\/webhooks\//.test(wh))throw new Error("Il link non sembra un webhook Discord.");
   const goals={followers:N(form.querySelector('[data-set="goal.followers"]').value),videos:N(form.querySelector('[data-set="goal.videos"]').value)};
@@ -1146,6 +1176,41 @@ addEventListener("hashchange",()=>{
   const r=proute();if(r.staff&&sb&&!session){render();return}
   render();if(!r.staff)scrollTo(0,0);
 });
+/* === MIGLIORIE === */
+{
+const head=pHead,home=pHome,all=render,staff=renderStaff;
+const fab=()=>$("#zfab").classList.toggle("on",!!(proute().staff&&session&&profile&&profile.status==="active"&&isAdmin()));
+pHead=c=>head(c).replace("</nav>",'</nav><a class="zstaff" href="#staff">Login staff</a>');
+pHome=()=>{
+  const l=SITE().live||{};let box="";
+  if(l.on&&(l.place||l.event)){
+    const q=l.when?new Date(l.when).toLocaleString("it-IT",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}):"";
+    box=`<div style="padding:0 16px"><div class="zlive"><div><span class="zdot"></span>Dov’è la Panda<h2>${esc(l.place||l.event)}</h2><div>${esc([l.place?l.event:"",q].filter(Boolean).join(", "))}</div></div><div>${l.place?`<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.place)}">Apri la mappa</a> `:""}${safeUrl(l.link)?`<a class="btn o" target="_blank" rel="noopener" href="${esc(safeUrl(l.link))}">Info evento</a>`:""}</div></div></div>`;
+  }
+  const t=[l.on&&l.place?"📍 "+l.place:"",...(P.news||[]).slice(0,4).map(n=>n.title)].filter(Boolean);
+  const tape=t.length?`<div class="ztape"><span>${t.map(esc).join(" 🚙 ")}</span></div>`:"";
+  return home().replace("</section>",()=>"</section>"+tape+box);
+};
+render=()=>{all();fab()};
+renderStaff=()=>{staff();fab()};
+const read=async()=>{const r=await sb.from("site_settings").select("data").eq("id",1).single();if(r.error)throw r.error;return r.data.data||{}};
+$("#zfab").onclick=async()=>{
+  const f=$("#zform");f.reset();$("#zmsg").textContent="";
+  try{const l=(await read()).live||{};for(const k of ["place","event","when","link"])f.elements[k].value=l[k]||"";f.elements.on.checked=!!l.on;$("#zdlg").showModal()}
+  catch(e){toast("Non riesco a leggere i dati. Riprova.")}
+};
+$("#zform").onsubmit=async e=>{
+  e.preventDefault();const f=e.target,live={on:f.elements.on.checked};
+  for(const k of ["place","event","when","link"])live[k]=f.elements[k].value.trim();
+  try{
+    const data={...(await read()),live};
+    const r=await sb.from("site_settings").update({data,updated_at:new Date().toISOString()}).eq("id",1).select("id");
+    if(r.error||!r.data.length)throw 1;
+    P.site=data;$("#zdlg").close();toast("Pubblicato!");
+  }catch(x){$("#zmsg").textContent="Non salvato. Controlla di essere collegato come admin."}
+};
+document.addEventListener("click",e=>{const d=e.target.closest(".hero .drive, .trl .drive");if(d&&d.animate)d.animate([{translate:"0 0",rotate:"0deg"},{translate:"0 -45px",rotate:"-14deg"},{translate:"0 0",rotate:"0deg"}],800)});
+}
 (async function start(){
   D={err:{}};
   if(!configured()){render();return}
