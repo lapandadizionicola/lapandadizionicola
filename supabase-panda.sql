@@ -111,6 +111,7 @@ create table if not exists public.partner_products (
   id uuid primary key default gen_random_uuid(), partner_id uuid not null references public.partners(id) on delete cascade,
   name text not null, received_on date, review_due date, reviewed boolean not null default false, notes text, status text not null default 'ricevuto', created_at timestamptz not null default now());
 alter table public.partner_products add column if not exists status text not null default 'ricevuto';
+alter table public.partner_products add column if not exists image_path text, add column if not exists price text, add column if not exists headline text;
 create table if not exists public.discount_codes (
   id uuid primary key default gen_random_uuid(), partner_id uuid references public.partners(id) on delete cascade,
   code text not null, description text, expires_on date, active boolean not null default true, public boolean not null default true,

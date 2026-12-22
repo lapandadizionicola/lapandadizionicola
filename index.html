@@ -440,6 +440,7 @@ body:not(.xin){padding-bottom:70px}.xin .zbar{display:none}}
 @media(prefers-reduced-motion:reduce){.zdot,.ztape span{animation:none}.ztape span{padding:0;white-space:normal}}
 
 #zpng{width:min(520px,94vw);max-height:94dvh;overflow:auto;background:var(--bg);color:var(--ink);border:2px solid var(--or);border-radius:18px;padding:18px;margin:auto}#zpng::backdrop{background:#000a}
+#zpng input{width:100%;box-sizing:border-box;padding:11px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;margin:6px 0}
 .zrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.zcv{width:100%;height:auto;max-height:58vh;object-fit:contain;border-radius:12px;border:1px solid var(--line)}
 .gz{border:2px solid var(--line);padding:clamp(14px,4vw,34px)}.gzm{text-align:center;border-top:4px double var(--or);border-bottom:4px double var(--or);padding:14px 0;margin-bottom:22px}
 .gzm h2{font:700 clamp(30px,8vw,68px)/1 var(--hf);margin:6px 0}.gz h4{font:700 22px var(--hf);text-transform:uppercase;color:var(--or);border-bottom:2px solid var(--or);margin:26px 0 14px}
@@ -450,7 +451,7 @@ body:not(.xin){padding-bottom:70px}.xin .zbar{display:none}}
 @media print{.ph,.zbar,.zfab,.noprint,footer,.bnr,.ztape{display:none!important}body{background:#fff!important;color:#000!important}.gz{border-color:#000}.gz article{animation:none}}
 /* header migliorato */
 .ph{transition:background .3s,box-shadow .3s}.ph .ph-in{transition:padding .3s}
-.ph.sc{background:color-mix(in srgb,var(--hd0) 85%,transparent)!important;-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 6px 24px #0005}
+.ph.sc{background:color-mix(in srgb,var(--hd0) 85%,transparent)!important;box-shadow:0 6px 24px #0005}
 .ph.sc .ph-in{padding-top:6px;padding-bottom:6px}
 .brand i{transition:transform .6s}.brand:hover i{transform:rotate(360deg)}
 .pn a{position:relative}.pn a::after{content:"";position:absolute;left:13px;right:13px;bottom:3px;height:2px;background:var(--or);transform:scaleX(0);transition:transform .25s}.pn a:hover::after{transform:scaleX(1)}
@@ -463,12 +464,17 @@ body:not(.xin){padding-bottom:70px}.xin .zbar{display:none}}
 .met,.stat{transition:transform .2s,box-shadow .2s}.met:hover,.stat:hover{transform:translateY(-3px);box-shadow:0 10px 26px #0004}
 .mn tbody tr{transition:background .15s}.mn tbody tr:hover{background:var(--hov)}
 .mn input:focus,.mn select:focus,.mn textarea:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 3px #ff7a1a33}
-.mn .top{position:sticky;top:0;z-index:20;padding:10px 0;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.mn .top{position:sticky;top:0;z-index:20;padding:10px 0;background:var(--bg)}
 .zhint{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border:1px dashed var(--or);border-radius:14px;padding:12px 14px;margin-bottom:16px;background:#ff7a1a14}
 .zsite{display:block;margin-top:14px;text-align:center;border:1px solid var(--line);border-radius:11px;padding:10px;text-decoration:none;color:var(--navc);font:700 14px var(--bf)}
-[data-png]{background:var(--or)!important;color:#160a00!important;border-color:var(--or)!important}
-.zfab.on{box-shadow:0 8px 24px #ff7a1a66;animation:zfp 2.6s ease-in-out infinite}@keyframes zfp{50%{transform:translateY(-4px)}}
+[data-png],[data-pcard]{background:var(--or)!important;color:#160a00!important;border-color:var(--or)!important}
+.zfab.on{box-shadow:0 8px 24px #ff7a1a66}
 .tabbar button{transition:transform .2s,color .2s}.tabbar button.on{transform:translateY(-2px)}
+/* prestazioni: niente sfocature a schermo intero e animazioni ferme mentre scrivi */
+.mod{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#000d!important}
+.xin .ph,.xin .tabbar{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body.xin:has(.mod) *,body.xin:has(.mod) *::before,body.xin:has(.mod) *::after,body:has(dialog[open]) *{animation-play-state:paused!important}
+.xin .app{contain:layout style}
 @media(prefers-reduced-motion:reduce){.zfab.on,.pn.open{animation:none}.brand:hover i{transform:none}}
 /* animazioni */
 .btn,.card,.nb,.zbar a{transition:transform .18s,box-shadow .18s,background-color .18s}
@@ -558,7 +564,7 @@ function parallax(){
   const y=Math.min(window.scrollY,900);
   h.querySelectorAll("[data-px]").forEach(l=>{l.style.transform=`translate3d(0,${(y*Number(l.dataset.px)).toFixed(1)}px,0)`});
 }
-window.addEventListener("scroll",()=>requestAnimationFrame(parallax),{passive:true});
+let pxF=0;window.addEventListener("scroll",()=>{if(!pxF)pxF=requestAnimationFrame(()=>{pxF=0;parallax()})},{passive:true});
 
 /* ---------- la Panda 141 4x4 (illustrazione originale) ---------- */
 const PANDA_SVG=`<svg viewBox="0 0 800 420" role="img" aria-label="Fiat Panda 141 4x4 offroad, illustrazione"><defs><linearGradient id="pb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b8a4a"/><stop offset=".55" stop-color="#4f6b3a"/><stop offset="1" stop-color="#2f4122"/></linearGradient><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fc4d4"/><stop offset="1" stop-color="#3c5361"/></linearGradient><radialGradient id="hl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6c8"/><stop offset=".4" stop-color="#ffd35c" stop-opacity=".7"/><stop offset="1" stop-color="#ffd35c" stop-opacity="0"/></radialGradient></defs>
@@ -858,7 +864,7 @@ const ENT={
  stats_snapshots:{tb:"stats_snapshots",sec:"stats",lab:"Snapshot",fields:[{k:"taken_on",l:"Data rilevazione",t:"d",def:iso(new Date()),req:1},{k:"followers",l:"Follower",t:"n",nullable:1},{k:"views",l:"Visualizzazioni totali",t:"n",nullable:1},{k:"likes",l:"Mi piace totali",t:"n",nullable:1},{k:"comments",l:"Commenti totali",t:"n",nullable:1},{k:"shares",l:"Condivisioni totali",t:"n",nullable:1},{k:"note",l:"Nota",full:1}]},
  partners:{tb:"partners",sec:"collab",lab:"Azienda",fields:[{k:"name",l:"Azienda",req:1,full:1},{k:"status",l:"Stato trattativa",t:"sel",opts:[["contatto","Primo contatto"],["trattativa","In trattativa"],["attiva","Collaborazione attiva"],["conclusa","Conclusa"],["rifiutata","Rifiutata"]]},{k:"contact_name",l:"Referente"},{k:"email",l:"Email",t:"email"},{k:"phone",l:"Telefono"},{k:"website",l:"Sito web",t:"url"},{k:"deal_type",l:"Tipo di accordo",t:"sel",opts:[["omaggio","Prodotto in omaggio"],["scambio","Scambio merce / servizi"],["affiliazione","Codice sconto / affiliazione"],["altro","Altro"]]},{k:"deliver_due",l:"Scadenza consegna video",t:"d"},{k:"started_on",l:"Inizio",t:"d"},{k:"ended_on",l:"Fine",t:"d"},{k:"private_notes",l:"Note private",t:"ta",full:1,rows:5}],pre:o=>{o.updated_at=new Date().toISOString()}},
  partner_contacts:{tb:"partner_contacts",sec:"collab",lab:"Contatto",fields:[{k:"kind",l:"Tipo",t:"sel",opts:["email","telefono","messaggio","incontro"]},{k:"at",l:"Quando",t:"dt",def:new Date().toISOString()},{k:"note",l:"Cosa vi siete detti",t:"ta",req:1,full:1}]},
- partner_products:{tb:"partner_products",sec:"collab",lab:"Prodotto",fields:[{k:"name",l:"Prodotto / oggetto",req:1,full:1},{k:"status",l:"Stato",t:"sel",opts:[["atteso","In arrivo"],["ricevuto","Ricevuto"],["installato","Montato / provato"],["recensito","Recensito"]],def:"ricevuto"},{k:"received_on",l:"Data di arrivo",t:"d",def:iso(new Date())},{k:"review_due",l:"Recensione entro",t:"d"},{k:"notes",l:"Note",t:"ta",full:1}],pre:o=>{o.reviewed=o.status==="recensito"}},
+ partner_products:{tb:"partner_products",sec:"collab",lab:"Prodotto",fields:[{k:"name",l:"Prodotto / oggetto",req:1,full:1},{k:"image_path",l:"Foto del prodotto (per l'immagine social)",t:"img",full:1,folder:"Prodotti"},{k:"headline",l:"Frase per l'immagine (*parole* colorate)",full:1},{k:"price",l:"Prezzo (facoltativo)"},{k:"status",l:"Stato",t:"sel",opts:[["atteso","In arrivo"],["ricevuto","Ricevuto"],["installato","Montato / provato"],["recensito","Recensito"]],def:"ricevuto"},{k:"received_on",l:"Data di arrivo",t:"d",def:iso(new Date())},{k:"review_due",l:"Recensione entro",t:"d"},{k:"notes",l:"Note",t:"ta",full:1}],pre:o=>{o.reviewed=o.status==="recensito"}},
  discount_codes:{tb:"discount_codes",sec:"collab",lab:"Codice sconto",fields:[{k:"code",l:"Codice",req:1},{k:"description",l:"Cosa offre",ph:"-10% su tutto il catalogo"},{k:"expires_on",l:"Scade il",t:"d"},{k:"public",l:"Mostra sul sito",t:"chk",def:true},{k:"active",l:"Attivo",t:"chk",def:true}]},
  collabs:{tb:"collabs",sec:"collab",lab:"Scheda sul sito",fields:[{k:"name",l:"Nome mostrato",req:1},{k:"website",l:"Sito del partner",t:"url"},{k:"logo_path",l:"Logo",t:"img",full:1,folder:"Loghi"},{k:"summary",l:"Presentazione",t:"ta",full:1},{k:"products",l:"Prodotti presentati",t:"ta",full:1},{k:"review",l:"Recensione",t:"ta",full:1},{k:"active",l:"Collaborazione attiva",t:"chk",def:true},{k:"published",l:"Mostra sul sito",t:"chk"},{k:"sort",l:"Ordine",t:"n"}],pre:o=>{o.updated_at=new Date().toISOString()}}
 };
@@ -968,7 +974,7 @@ function partnerDetail(p){
   <div class="g4">${met("Tipo di accordo",({omaggio:"Omaggio",scambio:"Scambio",affiliazione:"Affiliazione",altro:"Altro"})[p.deal_type]||"Omaggio","","collab")}${met("Prodotti",PR.length,"ricevuti e in arrivo","garage")}${met("Da recensire",PR.filter(x=>x.status!=="atteso"&&!x.reviewed).length,"","today")}${met("Consegna video",p.deliver_due?fmtD(p.deliver_due):"—","","video")}</div>
   <p style="margin:0">${p.contact_name?`<b>${esc(p.contact_name)}</b> · `:""}${p.email?`<a href="mailto:${esc(p.email)}" style="color:var(--or2)">${esc(p.email)}</a> · `:""}${esc(p.phone||"")}${safeUrl(p.website)?` · <a href="${esc(safeUrl(p.website))}" target="_blank" rel="noopener" style="color:var(--or2)">sito</a>`:""}</p>${p.private_notes?`<p style="margin:12px 0 0;white-space:pre-wrap;color:#c8cfbc"><b>Note private:</b> ${esc(p.private_notes)}</p>`:""}</div>
   <div class="g2"><div class="card"><div class="ch"><h2>Storico contatti</h2><button class="btn sm" data-add="partner_contacts|${id}">+ Aggiungi</button></div>${C.length?C.map(c=>`<div class="todo" style="cursor:default"><i></i><span><b>${esc(c.kind)} · ${fmtDT(c.at)}</b><small style="white-space:pre-wrap;color:#c8cfbc">${esc(c.note)}</small></span><button class="btn d sm" style="margin-left:auto" data-del="partner_contacts|${c.id}">✕</button></div>`).join(""):emptyS("Nessun contatto registrato.")}</div>
-  <div class="card"><div class="ch"><h2>Prodotti e oggetti ricevuti</h2><button class="btn sm" data-add="partner_products|${id}">+ Aggiungi</button></div>${PR.length?PR.map(x=>`<div class="todo" style="cursor:default"><i style="${x.reviewed||x.status==="recensito"?"background:var(--ok)":""}"></i><span><b>${esc(x.name)}</b><small>${stTag(x.status||"ricevuto")} ${fmtD(x.received_on)}${x.review_due?" · recensione entro "+fmtD(x.review_due):""}</small></span><span style="margin-left:auto;display:flex;gap:6px"><button class="btn o sm" data-edit="partner_products|${x.id}">Modifica</button><button class="btn d sm" data-del="partner_products|${x.id}">✕</button></span></div>`).join(""):emptyS("Nessun prodotto ricevuto.")}</div></div>
+  <div class="card"><div class="ch"><h2>Prodotti e oggetti ricevuti</h2><button class="btn sm" data-add="partner_products|${id}">+ Aggiungi</button></div>${PR.length?PR.map(x=>`<div class="todo" style="cursor:default"><i style="${x.reviewed||x.status==="recensito"?"background:var(--ok)":""}"></i><span><b>${esc(x.name)}</b><small>${stTag(x.status||"ricevuto")} ${fmtD(x.received_on)}${x.review_due?" · recensione entro "+fmtD(x.review_due):""}</small></span><span style="margin-left:auto;display:flex;gap:6px"><button class="btn sm" data-pcard="${x.id}">🖼 PNG</button><button class="btn o sm" data-edit="partner_products|${x.id}">Modifica</button><button class="btn d sm" data-del="partner_products|${x.id}">✕</button></span></div>`).join(""):emptyS("Nessun prodotto ricevuto.")}</div></div>
   <div class="g2" style="margin-top:18px"><div class="card"><div class="ch"><h2>Codici sconto</h2><button class="btn sm" data-add="discount_codes|${id}">+ Aggiungi</button></div>${K.length?K.map(k=>`<div class="todo" style="cursor:default"><i></i><span><b>${esc(k.code)}</b><small>${esc(k.description||"")}${k.expires_on?" · scade "+fmtD(k.expires_on):""} · ${k.public?"pubblico":"privato"}${k.active?"":" · disattivato"}</small></span><span style="margin-left:auto;display:flex;gap:6px"><button class="btn o sm" data-edit="discount_codes|${k.id}">Modifica</button><button class="btn d sm" data-del="discount_codes|${k.id}">✕</button></span></div>`).join(""):emptyS("Nessun codice.")}</div>
   <div class="card"><div class="ch"><h2>Scheda sul sito</h2>${S?`<button class="btn o sm" data-edit="collabs|${S.id}">Modifica</button>`:`<button class="btn sm" data-add="collabs|${id}">Crea scheda</button>`}</div>${S?`<p><span class="tag ${S.published?"ok":""}">${S.published?"Visibile sul sito":"Nascosta"}</span> <span class="tag">${S.active?"Attiva":"Passata"}</span></p><p style="color:#c8cfbc">${esc(S.summary||"Nessuna presentazione.")}</p>`:emptyS("Questa azienda non è ancora sul sito pubblico.")}</div></div>`;
 }
@@ -1232,52 +1238,85 @@ addEventListener("hashchange",()=>{
   render();if(!r.staff)scrollTo(0,0);
 });
 /* === NEWS → IMMAGINE PNG + GIORNALE SETTIMANALE === */
-const zWrap=(x,t,mw)=>{const o=[];let l="";for(const w of String(t||"").split(/\s+/).filter(Boolean)){const m=l?l+" "+w:w;if(x.measureText(m).width>mw&&l){o.push(l);l=w}else l=m}if(l)o.push(l);return o};
 const zLoad=u=>new Promise(r=>{if(!u)return r(null);const i=new Image();i.crossOrigin="anonymous";i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
-async function zDisegna(n,story,noImg){
+function zObj(kind,r){
+  if(kind==="news")return{tag:r.category==="Nuove collaborazioni"?"COLLABORAZIONE":"NOVITÀ",name:r.product||r.title,maker:r.maker||"",headline:r.title,image:r.image_path,price:r.price};
+  const p=(D.partners||[]).find(a=>a.id===r.partner_id);
+  return{tag:r.status==="recensito"?"RECENSIONE":"PRODOTTO",name:r.name,maker:p?p.name:"",headline:r.headline||String(r.notes||"").replace(/\s+/g," ").slice(0,110)||"Provato sulla Panda 4x4",image:r.image_path,price:r.price};
+}
+/* Card social nello stile dei canali news: marchio in alto, foto che sfuma, striscia col nome, frase con parole evidenziate (*così*) */
+async function zDisegna(o,story,noImg){
   const w=1080,h=story?1920:1350,c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");
   const hf=(getComputedStyle(document.body).getPropertyValue("--hf").split(",")[0]||"Impact").trim().replace(/["']/g,"")||"Impact";
   try{await document.fonts.load("700 40px "+hf)}catch(e){}
-  const F=(s,wt)=>`${wt||700} ${s}px ${hf},Impact,sans-serif`,O="#ff7a1a",pad=70;
-  x.fillStyle="#0d0f0c";x.fillRect(0,0,w,h);x.fillStyle="rgba(255,122,26,.07)";
-  for(let i=-h;i<w;i+=90){x.beginPath();x.moveTo(i,h);x.lineTo(i+h,0);x.lineTo(i+h+45,0);x.lineTo(i+45,h);x.fill()}
-  x.fillStyle=O;x.fillRect(0,0,w,18);
-  let y=story?230:90;x.textBaseline="top";x.font=F(34);
-  x.fillText(("NOVITÀ DALLA PANDA · "+(n.category||"")).toUpperCase().slice(0,48),pad,y);y+=68;
-  const bh=story?820:560,im=noImg?null:await zLoad(pubUrl(n.image_path)),bw0=w-2*pad;
-  x.save();x.beginPath();x.roundRect(pad,y,bw0,bh,28);x.clip();
-  if(im){const s=Math.max(bw0/im.width,bh/im.height),dw=im.width*s,dh=im.height*s;x.drawImage(im,pad+(bw0-dw)/2,y+(bh-dh)/2,dw,dh)}
-  else{x.fillStyle="#1c2118";x.fillRect(pad,y,bw0,bh);x.fillStyle=O;x.font=F(260);x.textAlign="center";x.fillText("4x4",w/2,y+bh/2-140);x.textAlign="left"}
-  x.restore();x.strokeStyle=O;x.lineWidth=6;x.beginPath();x.roundRect(pad,y,bw0,bh,28);x.stroke();
-  if(n.price){x.font=F(54);const t=String(n.price).slice(0,14),bw=x.measureText(t).width+60;x.fillStyle=O;x.beginPath();x.roundRect(w-pad-bw-24,y+bh-104,bw,80,40);x.fill();x.fillStyle="#1a0f00";x.fillText(t,w-pad-bw+6,y+bh-90)}
-  y+=bh+50;
-  if(n.maker){x.fillStyle=O;x.font=F(36);x.fillText("DI  "+String(n.maker).toUpperCase().slice(0,34),pad,y);y+=62}
-  x.fillStyle="#fff7e6";x.font=F(story?92:84);
-  zWrap(x,(n.product||n.title||"").toUpperCase(),bw0).slice(0,3).forEach(l=>{x.fillText(l,pad,y);y+=story?102:94});y+=14;
-  const body=String(n.body||"").replace(/\s+/g," ").slice(0,150);
-  if(body&&y<h-(story?560:300)){x.fillStyle="rgba(255,247,230,.75)";x.font=F(38,400);zWrap(x,body+(String(n.body||"").length>150?"…":""),bw0).slice(0,story?4:3).forEach(l=>{x.fillText(l,pad,y);y+=50})}
-  const fy=h-(story?300:120);x.fillStyle=O;x.fillRect(pad,fy-24,bw0,4);
-  x.font=F(36);x.fillStyle="#fff7e6";x.fillText("🚙 LA PANDA DI ZIO NICOLA",pad,fy);
-  x.font=F(28,400);x.fillStyle="rgba(255,247,230,.6)";x.fillText("Segui la Panda su TikTok",pad,fy+48);
+  const F=s=>`italic 700 ${s}px ${hf},Impact,sans-serif`,OR="#ff7a1a",BG="#0d0f0c",INK="#ffffff";
+  const sk=(ox,oy,f)=>{x.save();x.translate(ox,oy);x.transform(1,0,-.2,1,0,0);f();x.restore()};
+  const para=(x0,y0,x1,y1,hh)=>{x.beginPath();x.moveTo(x0+26,y0);x.lineTo(x1,y0+6);x.lineTo(x1-26,y0+hh);x.lineTo(x0,y0+hh-6);x.closePath()};
+  x.textBaseline="top";
+  let g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,BG);g.addColorStop(1,"#1d2917");x.fillStyle=g;x.fillRect(0,0,w,h);
+  x.fillStyle="rgba(255,122,26,.05)";for(let i=-h;i<w;i+=90){x.beginPath();x.moveTo(i,h);x.lineTo(i+h,0);x.lineTo(i+h+45,0);x.lineTo(i+45,h);x.fill()}
+  x.save();x.rotate(-.1);x.font=F(560);x.fillStyle="rgba(255,122,26,.08)";x.fillText("4x4",-70,h*.16);x.restore();
+  const hy=story?90:26,pt=hy+134,ph=story?880:700,pe=pt+ph;
+  /* foto */
+  const im=noImg?null:await zLoad(pubUrl(o.image));
+  x.save();x.beginPath();x.rect(0,pt,w,ph);x.clip();
+  if(im){const s=Math.max(w/im.width,ph/im.height),dw=im.width*s,dh=im.height*s;x.drawImage(im,(w-dw)/2,pt+(ph-dh)/2,dw,dh)}
+  else{g=x.createLinearGradient(0,pt,0,pe);g.addColorStop(0,"#2f3d24");g.addColorStop(1,"#171b14");x.fillStyle=g;x.fillRect(0,pt,w,ph);x.font=F(420);x.fillStyle="rgba(255,122,26,.9)";x.textAlign="center";x.fillText("4x4",w/2,pt+ph/2-250);x.textAlign="left"}
+  g=x.createLinearGradient(0,pt,0,pt+110);g.addColorStop(0,"rgba(13,15,12,.95)");g.addColorStop(1,"rgba(13,15,12,0)");x.fillStyle=g;x.fillRect(0,pt,w,110);
+  g=x.createLinearGradient(0,pt+ph*.5,0,pe+30);g.addColorStop(0,"rgba(13,15,12,0)");g.addColorStop(1,"rgba(13,15,12,1)");x.fillStyle=g;x.fillRect(0,pt+ph*.5,w,ph*.5+30);
+  x.restore();
+  /* marchio */
+  x.fillStyle=OR;para(40,hy+52,200,hy+52,14);x.fill();para(880,hy+52,1040,hy+52,14);x.fill();
+  x.font=F(88);x.fillStyle=INK;x.textAlign="center";sk(w/2,hy,()=>x.fillText("LA PANDA",0,0));
+  x.font=F(44);x.fillStyle=OR;sk(w/2,hy+90,()=>x.fillText("DI ZIO NICOLA",0,0));x.textAlign="left";
+  /* prezzo */
+  if(o.price){x.font=F(52);const t=String(o.price).slice(0,14),bw=x.measureText(t).width+64,bx=w-60-bw,by=pt+30;x.fillStyle=OR;para(bx,by,bx+bw,by,84);x.fill();x.fillStyle="#160a00";x.fillText(t,bx+32,by+14)}
+  /* striscia col nome */
+  const sy=pe-34,sw=780,sx=(w-sw)/2,txt=((o.maker?o.maker+" · ":"")+(o.name||"")).toUpperCase();
+  x.fillStyle="rgba(0,0,0,.45)";para(sx+8,sy+10,sx+sw+8,sy+10,88);x.fill();x.fillStyle=OR;para(sx,sy,sx+sw,sy,88);x.fill();
+  let fs=44;x.font=F(fs);while(x.measureText(txt).width>sw-110&&fs>22){fs-=2;x.font=F(fs)}
+  x.fillStyle="#160a00";x.textAlign="center";sk(w/2,sy+(88-fs)/2-4,()=>x.fillText(txt.slice(0,60),0,0));x.textAlign="left";
+  /* frase con parole evidenziate */
+  const ws=[];let on=false,any=false;
+  String(o.headline||"").split(/\s+/).filter(Boolean).forEach(t=>{let hl=on;if(t[0]==="*"){on=true;hl=true;any=true}if(t.slice(1).includes("*")){on=false;hl=true}const tt=t.replace(/\*/g,"");if(tt)ws.push({t:tt,h:hl})});
+  if(!any&&ws.length){const nm=String(o.name||"").toLowerCase().split(/\s+/).map(z=>z.replace(/[^\p{L}\d]/gu,"")).filter(z=>z.length>2);let hit=false;ws.forEach(q=>{if(nm.includes(q.t.toLowerCase().replace(/[^\p{L}\d]/gu,""))){q.h=hit=true}});if(!hit)ws.slice(-2).forEach(q=>q.h=true)}
+  const y0=sy+88+36,yMax=h-(story?400:140)-(story?0:0),maxW=w-120;
+  const wrapL=sz=>{x.font=F(sz);const sp=x.measureText(" ").width,L=[];let cur=[],cw=0;ws.forEach(q=>{const ww=x.measureText(q.t.toUpperCase()).width;if(cur.length&&cw+sp+ww>maxW){L.push({a:cur,w:cw});cur=[q];cw=ww}else{cw=cur.length?cw+sp+ww:ww;cur.push(q)}});if(cur.length)L.push({a:cur,w:cw});return{L,sp}};
+  const room=(story?1500:1215)-y0;let sz=story?86:72,R=wrapL(sz);while((R.L.length*sz*1.1>room||R.L.length>4)&&sz>38){sz-=2;R=wrapL(sz)}
+  x.shadowColor="rgba(0,0,0,.65)";x.shadowBlur=16;let ly=y0;
+  R.L.slice(0,4).forEach(l=>{let px=-l.w/2;x.font=F(sz);const lyy=ly;sk(w/2,lyy,()=>{l.a.forEach(q=>{x.fillStyle=q.h?OR:INK;x.fillText(q.t.toUpperCase(),px,0);px+=x.measureText(q.t.toUpperCase()).width+R.sp})});ly+=sz*1.1});
+  x.shadowBlur=0;
+  /* etichetta tipo + profilo */
+  const ty=story?1545:1250,tg=(o.tag||"").split("").join("\u200a"),sp2=12;x.font=F(30);
+  const tw=[...(o.tag||"")].reduce((a,ch)=>a+x.measureText(ch).width+sp2,-sp2);let cx=(w-tw)/2;
+  x.fillStyle=OR;[...(o.tag||"")].forEach(ch=>{x.fillText(ch,cx,ty);cx+=x.measureText(ch).width+sp2});
+  x.fillRect(70,ty+17,(w-tw)/2-100,3);x.fillRect((w+tw)/2+30,ty+17,(w-tw)/2-100,3);
+  const m=/tiktok\.com\/@([\w.]+)/.exec((SITE().socials||{}).tiktok||"");x.font=F(26);x.fillStyle="rgba(255,255,255,.65)";x.textAlign="center";
+  x.fillText(m?"@"+m[1]+" · TikTok":"La Panda di Zio Nicola",w/2,ty+54);x.textAlign="left";
   return c;
 }
-document.body.insertAdjacentHTML("beforeend",`<dialog id="zpng"><h3>Immagine per i social</h3><div class="zrow"><button class="btn" data-f="0">Post 4:5</button><button class="btn o" data-f="1">Storia 9:16</button></div><div id="zprev"></div><p id="zpm" role="status"></p><div class="zrow"><button class="btn" id="zdl">Scarica PNG</button><button class="btn o" id="zsh">Condividi</button><button class="btn o" onclick="zpng.close()">Chiudi</button></div></dialog>`);
-let zN=null,zC=null,zS=0;
+document.body.insertAdjacentHTML("beforeend",`<dialog id="zpng"><h3>Immagine per i social</h3><div class="zrow"><button class="btn" data-f="0">Post 4:5</button><button class="btn o" data-f="1">Storia 9:16</button></div><div id="zprev"></div><label>Frase in evidenza <small>(metti *asterischi* attorno alle parole da colorare)</small><input id="zhl" maxlength="140"></label><p id="zpm" role="status"></p><div class="zrow"><button class="btn" id="zdl">Scarica PNG</button><button class="btn o" id="zsh">Condividi</button><button class="btn o" onclick="zpng.close()">Chiudi</button></div></dialog>`);
+let zN=null,zC=null,zS=0,zT=0;
 async function zShow(){
   $("#zpm").textContent="Preparo l’immagine…";zC=await zDisegna(zN,zS);
   try{zC.toDataURL()}catch(e){zC=await zDisegna(zN,zS,true);$("#zpm").textContent="La foto non si può inserire: l’immagine è senza foto. Ricaricala dal pannello e riprova."}
   zC.className="zcv";$("#zprev").replaceChildren(zC);if($("#zpm").textContent.startsWith("Preparo"))$("#zpm").textContent="";
 }
 const zBlob=()=>new Promise(r=>zC.toBlob(r,"image/png"));
-const zName=()=>String(zN.product||zN.title).toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)+(zS?"-storia":"-post")+".png";
+const zName=()=>String(zN.name).toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)+(zS?"-storia":"-post")+".png";
+const zOpen=o=>{zN=o;zS=0;$("#zhl").value=o.headline||"";$("#zpng").showModal();zShow()};
+document.addEventListener("input",e=>{if(e.target.id==="zhl"&&zN){zN.headline=e.target.value;clearTimeout(zT);zT=setTimeout(zShow,350)}});
 document.addEventListener("click",async e=>{
-  const b=e.target.closest("[data-png],[data-lastpng]");
-  if(b){zN=b.dataset.lastpng!==undefined?(D.news||[])[0]:(D.news||[]).find(x=>x.id===b.dataset.png)||P.news.find(x=>x.id===b.dataset.png);if(!zN){toast("Scrivi prima una news.");return}if(!zN)return;zS=0;$("#zpng").showModal();zShow();return}
+  const b=e.target.closest("[data-png],[data-lastpng],[data-pcard]");
+  if(b){
+    if(b.dataset.pcard){const r=(D.partner_products||[]).find(x=>x.id===b.dataset.pcard);if(r)zOpen(zObj("prod",r));return}
+    const r=b.dataset.lastpng!==undefined?(D.news||[])[0]:(D.news||[]).find(x=>x.id===b.dataset.png)||P.news.find(x=>x.id===b.dataset.png);
+    if(!r){toast("Scrivi prima una news.");return}zOpen(zObj("news",r));return}
   const f=e.target.closest("#zpng [data-f]");if(f){zS=+f.dataset.f;zShow();return}
   if(e.target.closest("[data-print]")){print();return}
   const dl=e.target.closest("#zdl"),sh=e.target.closest("#zsh");if(!dl&&!sh||!zC)return;
   const bl=await zBlob(),fl=new File([bl],zName(),{type:"image/png"});
-  if(sh&&navigator.canShare&&navigator.canShare({files:[fl]})){navigator.share({files:[fl],title:zN.title}).catch(()=>{});return}
+  if(sh&&navigator.canShare&&navigator.canShare({files:[fl]})){navigator.share({files:[fl],title:zN.name}).catch(()=>{});return}
   const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=zName();a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   if(sh)$("#zpm").textContent="Condivisione non disponibile: ho scaricato il PNG.";
 });
@@ -1309,7 +1348,7 @@ function zDash(){
   if(view==="news"&&t)t.insertAdjacentHTML("afterend",`<div class="zhint">🖼 <span><b>Immagine per Instagram e TikTok:</b> compila Prodotto e Produttore nella news, poi premi <b>🖼 PNG</b> accanto a lei nell’elenco.</span><button class="btn sm" data-lastpng>PNG dell’ultima news</button></div>`);
   const sb=$(".sb");if(sb)sb.insertAdjacentHTML("beforeend",`<a class="zsite" href="#/" target="_blank" rel="noopener">↗ Vai al sito</a>`);
 }
-addEventListener("scroll",()=>{const h=document.querySelector(".ph");if(h)h.classList.toggle("sc",scrollY>12)},{passive:true});
+let zSc=0;addEventListener("scroll",()=>{if(zSc||document.body.classList.contains("xin"))return;zSc=requestAnimationFrame(()=>{zSc=0;const h=document.querySelector(".ph");if(h)h.classList.toggle("sc",scrollY>12)})},{passive:true});
 /* === MIGLIORIE === */
 {
 const head=pHead,home=pHome,all=render,staff=renderStaff;
