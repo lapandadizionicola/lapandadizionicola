@@ -90,6 +90,7 @@ create table if not exists public.news (
   title text not null, body text, category text not null default 'Aggiornamenti', image_path text,
   published boolean not null default false, publish_at timestamptz,
   created_by uuid, created_at timestamptz not null default now(), updated_at timestamptz not null default now());
+alter table public.news add column if not exists product text, add column if not exists maker text, add column if not exists price text;
 create table if not exists public.partners (
   id uuid primary key default gen_random_uuid(),
   name text not null, website text, contact_name text, email text, phone text,

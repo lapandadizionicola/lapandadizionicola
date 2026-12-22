@@ -439,6 +439,15 @@ html[data-theme=dark] .qt button{background:#1a1f17;color:#eef0e6}
 body:not(.xin){padding-bottom:70px}.xin .zbar{display:none}}
 @media(prefers-reduced-motion:reduce){.zdot,.ztape span{animation:none}.ztape span{padding:0;white-space:normal}}
 
+#zpng{width:min(520px,94vw);max-height:94dvh;overflow:auto;background:var(--bg);color:var(--ink);border:2px solid var(--or);border-radius:18px;padding:18px;margin:auto}#zpng::backdrop{background:#000a}
+.zrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.zcv{width:100%;height:auto;max-height:58vh;object-fit:contain;border-radius:12px;border:1px solid var(--line)}
+.gz{border:2px solid var(--line);padding:clamp(14px,4vw,34px)}.gzm{text-align:center;border-top:4px double var(--or);border-bottom:4px double var(--or);padding:14px 0;margin-bottom:22px}
+.gzm h2{font:700 clamp(30px,8vw,68px)/1 var(--hf);margin:6px 0}.gz h4{font:700 22px var(--hf);text-transform:uppercase;color:var(--or);border-bottom:2px solid var(--or);margin:26px 0 14px}
+.gzl{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.gz .im{min-height:240px;height:100%;background-size:cover;background-position:center;border-radius:8px}
+.gzc{columns:2 280px;column-gap:28px}.gz article{break-inside:avoid;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line);animation:zin .6s both}
+.gz article h3,.gz article h2{margin:6px 0}.gz article a{text-decoration:none;color:inherit}.gz small{display:block;opacity:.75}.gz ul{padding-left:20px}
+.gzn{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+@media print{.ph,.zbar,.zfab,.noprint,footer,.bnr,.ztape{display:none!important}body{background:#fff!important;color:#000!important}.gz{border-color:#000}.gz article{animation:none}}
 /* animazioni */
 .btn,.card,.nb,.zbar a{transition:transform .18s,box-shadow .18s,background-color .18s}
 .btn:active,.nb:active,.zbar a:active{transform:scale(.94)}
@@ -461,7 +470,7 @@ input,select,textarea{font-size:16px!important;max-width:100%}
 }
 @media(prefers-reduced-motion:reduce){.btn,.card,.zlive .btn,.sec h2,.zlive,.zbar i,body::after{animation:none!important;transition:none!important}}
 </style>
-<nav class="zbar" aria-label="Menu rapido"><a href="#/"><i>🏠</i>Home</a><a href="#/video"><i>🎬</i>Video</a><a href="#/offroad"><i>🚙</i>Offroad</a><a href="#/collab"><i>🤝</i>Collab</a><a href="#/news"><i>📰</i>News</a></nav>
+<nav class="zbar" aria-label="Menu rapido"><a href="#/"><i>🏠</i>Home</a><a href="#/video"><i>🎬</i>Video</a><a href="#/giornale"><i>🗞️</i>Giornale</a><a href="#/collab"><i>🤝</i>Collab</a><a href="#/news"><i>📰</i>News</a></nav>
 <button class="btn zfab" id="zfab">📍 Dov’è la Panda</button>
 <dialog id="zdlg"><form id="zform"><h3>Dov’è la Panda</h3>
 <label><input type="checkbox" name="on"> Mostra il riquadro in home</label><br><br>
@@ -618,7 +627,7 @@ function setMeta(title,desc){
   [["name","description"],["property","og:title"],["property","og:description"],["name","twitter:title"],["name","twitter:description"]].forEach(([a,k])=>{const m=document.querySelector(`meta[${a}="${k}"]`);if(m)m.setAttribute("content",/title/.test(k)?t:d)});
 }
 const proute=()=>{const h=location.hash||"";if(/^#staff/.test(h)||/access_token|type=recovery|error_description/.test(h))return{staff:true};const p=h.replace(/^#\/?/,"").split("/");return{staff:false,page:p[0]||"home",id:p[1]||""}};
-const NAVP=[["","Home"],["video","Video"],["panda","La Panda"],["offroad","Offroad"],["collab","Collab"],["news","News"],["contatti","Contatti"]];
+const NAVP=[["","Home"],["video","Video"],["panda","La Panda"],["offroad","Offroad"],["collab","Collab"],["news","News"],["giornale","Giornale"],["contatti","Contatti"]];
 function pHead(cur){
   const s=SITE(),b=s.banner||{};
   const ban=b.on&&b.text?`<div class="bnr">${b.link&&safeUrl(b.link)?`<a href="${esc(safeUrl(b.link))}" target="_blank" rel="noopener">${esc(b.text)}</a>`:esc(b.text)}</div>`:"";
@@ -716,7 +725,7 @@ function renderPublic(){
   if(!P.loaded){root.innerHTML=pHead("")+`<div class="w" style="padding:120px 20px;text-align:center;color:var(--muted)">Caricamento…</div>`;return}
   let body,meta=["",""];
   if(P.missing)body=`<section class="pg"><div class="w"><h1>Sito in allestimento</h1><p>Il database non è ancora pronto. Se sei lo staff: esegui <b>supabase-panda.sql</b> in Supabase.</p></div></section>`;
-  else if(pg==="video"){body=pVideo();meta=["Video"]}else if(pg==="panda"){body=pPanda();meta=["La Panda 141 4x4"]}else if(pg==="offroad"){body=pOffroad();meta=["Offroad"]}else if(pg==="collab"){body=pCollab();meta=["Collaborazioni"]}else if(pg==="news"&&!r.id){body=pNews();meta=["News"]}else if(pg==="notizia"||(pg==="news"&&r.id)){body=pNotizia(r.id);const n=P.news.find(x=>x.id===r.id);meta=[n?n.title:"News",n?String(n.body||"").slice(0,150):""]}else if(pg==="contatti"){body=pContatti();meta=["Contatti"]}else{body=pHome()}
+  else if(pg==="video"){body=pVideo();meta=["Video"]}else if(pg==="panda"){body=pPanda();meta=["La Panda 141 4x4"]}else if(pg==="giornale"){body=pGiornale(r.id);meta=["Il Giornale della Panda"]}else if(pg==="offroad"){body=pOffroad();meta=["Offroad"]}else if(pg==="collab"){body=pCollab();meta=["Collaborazioni"]}else if(pg==="news"&&!r.id){body=pNews();meta=["News"]}else if(pg==="notizia"||(pg==="news"&&r.id)){body=pNotizia(r.id);const n=P.news.find(x=>x.id===r.id);meta=[n?n.title:"News",n?String(n.body||"").slice(0,150):""]}else if(pg==="contatti"){body=pContatti();meta=["Contatti"]}else{body=pHome()}
   const key=location.hash||"#/",anim=key!==LASTPUB;LASTPUB=key;
   root.innerHTML=`<div class="pub"><div class="sprog" id="sprog" aria-hidden="true"><div class="sp-t"></div><div class="sp-c"><div class="dust">${"<i></i>".repeat(4)}</div>${PANDA_DRIVE}</div></div>${pHead(cur)}<main id="main" class="${anim?"pgin":""}">${body}</main>${pFoot()}</div>`;
   setMeta(meta[0],meta[1]);hydrate();parallax();if(anim)countUp();if(anim&&hadPub)wipe();hadPub=true;onScrollP();
@@ -816,7 +825,7 @@ const ENT={
   pre:(o,row)=>{o.tiktok_id=tiktokId(o.tiktok_url)||null;o.checklist={cover:o.chk_cover,caption:o.chk_caption,hashtags:o.chk_hashtags};delete o.chk_cover;delete o.chk_caption;delete o.chk_hashtags;o.updated_at=new Date().toISOString();if(o.published&&!o.posted_on)o.posted_on=iso(new Date())},
   fill:r=>({...r,chk_cover:(r.checklist||{}).cover,chk_caption:(r.checklist||{}).caption,chk_hashtags:(r.checklist||{}).hashtags}),
   after:(o,row)=>{if(o.published&&!(row&&row.published))notifyDiscord("🎬 Nuovo video sul sito: "+o.title)}},
- news:{tb:"news",sec:"news",lab:"Notizia",fields:[{k:"title",l:"Titolo",req:1,full:1},{k:"category",l:"Categoria",t:"sel",opts:["Aggiornamenti","Nuovi video","Modifiche alla Panda","Nuove collaborazioni","Annunci"]},{k:"published",l:"Pubblica sul sito",t:"chk"},{k:"body",l:"Testo",t:"ta",full:1,rows:8},{k:"image_path",l:"Immagine",t:"img",full:1,folder:"News"},{k:"publish_at",l:"Programma uscita",t:"dt"}],
+ news:{tb:"news",sec:"news",lab:"Notizia",fields:[{k:"title",l:"Titolo",req:1,full:1},{k:"product",l:"Prodotto (per l'immagine social)",full:1},{k:"maker",l:"Produttore / marca"},{k:"price",l:"Prezzo (facoltativo)"},{k:"category",l:"Categoria",t:"sel",opts:["Aggiornamenti","Nuovi video","Modifiche alla Panda","Nuove collaborazioni","Annunci"]},{k:"published",l:"Pubblica sul sito",t:"chk"},{k:"body",l:"Testo",t:"ta",full:1,rows:8},{k:"image_path",l:"Immagine",t:"img",full:1,folder:"News"},{k:"publish_at",l:"Programma uscita",t:"dt"}],
   pre:o=>{o.updated_at=new Date().toISOString()},after:(o,row)=>{if(o.published&&!(row&&row.published))notifyDiscord("📰 Nuova notizia: "+o.title)}},
  outings:{tb:"outings",sec:"offroad",lab:"Uscita",fields:[{k:"title",l:"Titolo",req:1,full:1},{k:"outing_on",l:"Data",t:"d",def:iso(new Date())},{k:"place",l:"Luogo"},{k:"rally",l:"È un raduno",t:"chk"},{k:"published",l:"Visibile sul sito",t:"chk"},{k:"body",l:"Racconto",t:"ta",full:1,rows:7},{k:"photos",l:"Foto",t:"imgs",full:1,folder:"Offroad"},{k:"publish_at",l:"Programma uscita",t:"dt"}],pre:o=>{o.updated_at=new Date().toISOString()}},
  garage_entries:{tb:"garage_entries",sec:"garage",lab:"Intervento",fields:[{k:"title",l:"Cosa è stato fatto",req:1,full:1},{k:"done_on",l:"Data",t:"d",def:iso(new Date())},{k:"km",l:"Km",t:"n",nullable:1},{k:"kind",l:"Tipo",t:"sel",opts:[["estetica","Modifica estetica"],["meccanica","Modifica meccanica"],["accessorio","Accessorio"],["manutenzione","Manutenzione"],["ricambio","Ricambio"]]},{k:"component",l:"Componente"},{k:"cost",l:"Costo (€)",t:"n"},{k:"notes",l:"Note",t:"ta",full:1},{k:"before_path",l:"Foto prima",t:"img",folder:"Garage"},{k:"after_path",l:"Foto dopo",t:"img",folder:"Garage"},{k:"public",l:"Mostra sul sito",t:"chk"}]},
@@ -857,7 +866,7 @@ async function delRow(key,id){
 /* ---------- componenti UI ---------- */
 const tbl=h=>r=>`<div class="tw"><table class="t"><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${r||""}</tbody></table></div>`;
 const row=(cells,heads,s)=>`<tr data-s="${esc(String(s||"").toLowerCase())}">${cells.map((c,i)=>`<td ${heads[i]?`data-l="${esc(heads[i])}"`:""}>${c}</td>`).join("")}</tr>`;
-const acts=(key,id,extra)=>`${extra||""}<button class="btn o sm" data-edit="${key}|${id}">Modifica</button><button class="btn d sm" data-del="${key}|${id}" aria-label="Elimina">✕</button>`;
+const acts=(key,id,extra)=>`${extra||""}${key==="news"?`<button class="btn sm" data-png="${id}">🖼 PNG</button>`:""}<button class="btn o sm" data-edit="${key}|${id}">Modifica</button><button class="btn d sm" data-del="${key}|${id}" aria-label="Elimina">✕</button>`;
 const MI={video:"video",follower:"dash",visual:"dash",interaz:"dash",crescita:"dash",collab:"collab",aziend:"collab",prodott:"garage",fare:"today",lavor:"video",interv:"garage",spesa:"garage",km:"off",costo:"garage",sul:"news",totali:"video",mess:"mail",account:"staff",sezion:"staff"};
 const iconFor=l=>{const k=Object.keys(MI).find(k=>String(l).toLowerCase().includes(k));return MI[k]||"dash"};
 const met=(l,v,s,ic)=>`<div class="met"><i class="mic">${svg(ic||iconFor(l))}</i><span>${l}</span><b ${typeof v==="number"&&isFinite(v)?`data-count="${v}"`:""}>${v}</b>${s?`<small>${s}</small>`:""}</div>`;
@@ -1200,6 +1209,77 @@ addEventListener("hashchange",()=>{
   const r=proute();if(r.staff&&sb&&!session){render();return}
   render();if(!r.staff)scrollTo(0,0);
 });
+/* === NEWS → IMMAGINE PNG + GIORNALE SETTIMANALE === */
+const zWrap=(x,t,mw)=>{const o=[];let l="";for(const w of String(t||"").split(/\s+/).filter(Boolean)){const m=l?l+" "+w:w;if(x.measureText(m).width>mw&&l){o.push(l);l=w}else l=m}if(l)o.push(l);return o};
+const zLoad=u=>new Promise(r=>{if(!u)return r(null);const i=new Image();i.crossOrigin="anonymous";i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
+async function zDisegna(n,story,noImg){
+  const w=1080,h=story?1920:1350,c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");
+  const hf=(getComputedStyle(document.body).getPropertyValue("--hf").split(",")[0]||"Impact").trim().replace(/["']/g,"")||"Impact";
+  try{await document.fonts.load("700 40px "+hf)}catch(e){}
+  const F=(s,wt)=>`${wt||700} ${s}px ${hf},Impact,sans-serif`,O="#ff7a1a",pad=70;
+  x.fillStyle="#0d0f0c";x.fillRect(0,0,w,h);x.fillStyle="rgba(255,122,26,.07)";
+  for(let i=-h;i<w;i+=90){x.beginPath();x.moveTo(i,h);x.lineTo(i+h,0);x.lineTo(i+h+45,0);x.lineTo(i+45,h);x.fill()}
+  x.fillStyle=O;x.fillRect(0,0,w,18);
+  let y=story?230:90;x.textBaseline="top";x.font=F(34);
+  x.fillText(("NOVITÀ DALLA PANDA · "+(n.category||"")).toUpperCase().slice(0,48),pad,y);y+=68;
+  const bh=story?820:560,im=noImg?null:await zLoad(pubUrl(n.image_path)),bw0=w-2*pad;
+  x.save();x.beginPath();x.roundRect(pad,y,bw0,bh,28);x.clip();
+  if(im){const s=Math.max(bw0/im.width,bh/im.height),dw=im.width*s,dh=im.height*s;x.drawImage(im,pad+(bw0-dw)/2,y+(bh-dh)/2,dw,dh)}
+  else{x.fillStyle="#1c2118";x.fillRect(pad,y,bw0,bh);x.fillStyle=O;x.font=F(260);x.textAlign="center";x.fillText("4x4",w/2,y+bh/2-140);x.textAlign="left"}
+  x.restore();x.strokeStyle=O;x.lineWidth=6;x.beginPath();x.roundRect(pad,y,bw0,bh,28);x.stroke();
+  if(n.price){x.font=F(54);const t=String(n.price).slice(0,14),bw=x.measureText(t).width+60;x.fillStyle=O;x.beginPath();x.roundRect(w-pad-bw-24,y+bh-104,bw,80,40);x.fill();x.fillStyle="#1a0f00";x.fillText(t,w-pad-bw+6,y+bh-90)}
+  y+=bh+50;
+  if(n.maker){x.fillStyle=O;x.font=F(36);x.fillText("DI  "+String(n.maker).toUpperCase().slice(0,34),pad,y);y+=62}
+  x.fillStyle="#fff7e6";x.font=F(story?92:84);
+  zWrap(x,(n.product||n.title||"").toUpperCase(),bw0).slice(0,3).forEach(l=>{x.fillText(l,pad,y);y+=story?102:94});y+=14;
+  const body=String(n.body||"").replace(/\s+/g," ").slice(0,150);
+  if(body&&y<h-(story?560:300)){x.fillStyle="rgba(255,247,230,.75)";x.font=F(38,400);zWrap(x,body+(String(n.body||"").length>150?"…":""),bw0).slice(0,story?4:3).forEach(l=>{x.fillText(l,pad,y);y+=50})}
+  const fy=h-(story?300:120);x.fillStyle=O;x.fillRect(pad,fy-24,bw0,4);
+  x.font=F(36);x.fillStyle="#fff7e6";x.fillText("🚙 LA PANDA DI ZIO NICOLA",pad,fy);
+  x.font=F(28,400);x.fillStyle="rgba(255,247,230,.6)";x.fillText("Segui la Panda su TikTok",pad,fy+48);
+  return c;
+}
+document.body.insertAdjacentHTML("beforeend",`<dialog id="zpng"><h3>Immagine per i social</h3><div class="zrow"><button class="btn" data-f="0">Post 4:5</button><button class="btn o" data-f="1">Storia 9:16</button></div><div id="zprev"></div><p id="zpm" role="status"></p><div class="zrow"><button class="btn" id="zdl">Scarica PNG</button><button class="btn o" id="zsh">Condividi</button><button class="btn o" onclick="zpng.close()">Chiudi</button></div></dialog>`);
+let zN=null,zC=null,zS=0;
+async function zShow(){
+  $("#zpm").textContent="Preparo l’immagine…";zC=await zDisegna(zN,zS);
+  try{zC.toDataURL()}catch(e){zC=await zDisegna(zN,zS,true);$("#zpm").textContent="La foto non si può inserire: l’immagine è senza foto. Ricaricala dal pannello e riprova."}
+  zC.className="zcv";$("#zprev").replaceChildren(zC);if($("#zpm").textContent.startsWith("Preparo"))$("#zpm").textContent="";
+}
+const zBlob=()=>new Promise(r=>zC.toBlob(r,"image/png"));
+const zName=()=>String(zN.product||zN.title).toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)+(zS?"-storia":"-post")+".png";
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-png]");
+  if(b){zN=(D.news||[]).find(x=>x.id===b.dataset.png)||P.news.find(x=>x.id===b.dataset.png);if(!zN)return;zS=0;$("#zpng").showModal();zShow();return}
+  const f=e.target.closest("#zpng [data-f]");if(f){zS=+f.dataset.f;zShow();return}
+  if(e.target.closest("[data-print]")){print();return}
+  const dl=e.target.closest("#zdl"),sh=e.target.closest("#zsh");if(!dl&&!sh||!zC)return;
+  const bl=await zBlob(),fl=new File([bl],zName(),{type:"image/png"});
+  if(sh&&navigator.canShare&&navigator.canShare({files:[fl]})){navigator.share({files:[fl],title:zN.title}).catch(()=>{});return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=zName();a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  if(sh)$("#zpm").textContent="Condivisione non disponibile: ho scaricato il PNG.";
+});
+/* giornale: ogni settimana (lun-dom) è un numero, visibile da sabato */
+const zp=n=>String(n).padStart(2,"0"),zK=d=>{const t=new Date(d);t.setHours(0,0,0,0);t.setDate(t.getDate()-((t.getDay()+6)%7));return t.getFullYear()+"-"+zp(t.getMonth()+1)+"-"+zp(t.getDate())};
+const zD=d=>new Date(d).toLocaleDateString("it-IT",{day:"numeric",month:"long"});
+function zEd(){const m={};const add=(d,t,o)=>{const dt=new Date(d);if(!d||isNaN(dt))return;(m[zK(dt)]||(m[zK(dt)]={n:[],v:[],o:[]}))[t].push({...o,_d:dt})};
+  P.news.forEach(n=>add(n.publish_at||n.created_at,"n",n));P.videos.forEach(v=>add(v.posted_on||v.created_at,"v",v));P.outings.forEach(o=>add(o.outing_on||o.created_at,"o",o));return m}
+function pGiornale(id){
+  const m=zEd(),now=new Date(),out=Object.keys(m).filter(k=>{const s=new Date(k+"T00:00");s.setDate(s.getDate()+5);return s<=now}).sort().reverse(),k=out.includes(id)?id:out[0];
+  const head=`<section class="pg"><div class="w"><div class="kick">Ogni fine settimana</div><h1>Il Giornale della Panda</h1><p>Notizie, video e uscite della settimana in un solo numero. Esce ogni sabato.</p></div></section>`;
+  if(!k)return head+`<section class="sec"><div class="w"><div class="empty">Il primo numero esce sabato${m[zK(now)]?": la redazione ha già del materiale!":". Torna presto!"}</div></div></section>`;
+  const e=m[k],i=out.indexOf(k),a=new Date(k+"T00:00"),b=new Date(a);b.setDate(b.getDate()+6);
+  const S=l=>l.sort((p,q)=>q._d-p._d),ns=S(e.n),lead=ns.find(n=>n.image_path)||ns[0],rest=ns.filter(n=>n!==lead);
+  const pm=n=>n.product||n.maker?`<small>📦 ${esc([n.product,n.maker].filter(Boolean).join(" · "))}</small>`:"";
+  const art=(n,j)=>`<article style="animation-delay:${j*80}ms"><span class="tag">${esc(n.category)}</span><h3><a href="#/news/${esc(n.id)}">${esc(n.title)}</a></h3>${pm(n)}<p>${esc(String(n.body||"").slice(0,170))}${(n.body||"").length>170?"…":""}</p></article>`;
+  const nav=`<div class="gzn noprint">${out[i+1]?`<a class="btn o" href="#/giornale/${out[i+1]}">← Numero prima</a>`:"<span></span>"}<button class="btn" data-print>🖨 Stampa / PDF</button>${out[i-1]?`<a class="btn o" href="#/giornale/${out[i-1]}">Numero dopo →</a>`:"<span></span>"}</div>`;
+  return head+`<section class="sec"><div class="w">${nav}<div class="gz"><div class="gzm"><small>Edizione n° ${out.length-i} · dal ${zD(a)} al ${zD(b)}</small><h2>IL GIORNALE DELLA PANDA</h2><small>Tutto quello che è successo sulla Panda 4x4 di Zio Nicola</small></div>
+  ${lead?`<div class="gzl"><div>${lead.image_path?`<div class="im" ${bg(lead.image_path)}></div>`:""}</div><article><span class="tag">In primo piano</span><h2><a href="#/news/${esc(lead.id)}">${esc(lead.title)}</a></h2>${pm(lead)}<p>${esc(String(lead.body||"").slice(0,420))}</p></article></div>`:""}
+  ${rest.length?`<h4>Le notizie</h4><div class="gzc">${rest.map(art).join("")}</div>`:""}
+  ${e.v.length?`<h4>In video</h4><ul>${S(e.v).map(v=>`<li><b>${esc(v.title)}</b> <small>${esc(v.category||"")}</small>${safeUrl(v.tiktok_url)?` <a href="${esc(safeUrl(v.tiktok_url))}" target="_blank" rel="noopener">Guarda ↗</a>`:""}</li>`).join("")}</ul>`:""}
+  ${e.o.length?`<h4>Sulle strade</h4><ul>${S(e.o).map(o=>`<li><b>${esc(o.title)}</b> ${o.place?"📍 "+esc(o.place):""} <small>${esc(zD(o._d))}</small></li>`).join("")}</ul>`:""}
+  </div>${out.length>1?`<p class="noprint" style="margin-top:22px"><b>Tutti i numeri:</b> ${out.map((x,j)=>`<a href="#/giornale/${x}" ${x===k?'style="font-weight:900"':""}>n° ${out.length-j}</a>`).join(" · ")}</p>`:""}</div></section>`;
+}
 /* === MIGLIORIE === */
 {
 const head=pHead,home=pHome,all=render,staff=renderStaff;
