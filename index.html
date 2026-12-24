@@ -440,7 +440,7 @@ body:not(.xin){padding-bottom:70px}.xin .zbar{display:none}}
 @media(prefers-reduced-motion:reduce){.zdot,.ztape span{animation:none}.ztape span{padding:0;white-space:normal}}
 
 #zpng{width:min(520px,94vw);max-height:94dvh;overflow:auto;background:var(--bg);color:var(--ink);border:2px solid var(--or);border-radius:18px;padding:18px;margin:auto}#zpng::backdrop{background:#000a}
-#zpng input{width:100%;box-sizing:border-box;padding:11px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;margin:6px 0}
+#zpng input,#zpng textarea{width:100%;box-sizing:border-box;padding:11px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;margin:6px 0}
 .zrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.zcv{width:100%;height:auto;max-height:58vh;object-fit:contain;border-radius:12px;border:1px solid var(--line)}
 .gz{border:2px solid var(--line);padding:clamp(14px,4vw,34px)}.gzm{text-align:center;border-top:4px double var(--or);border-bottom:4px double var(--or);padding:14px 0;margin-bottom:22px}
 .gzm h2{font:700 clamp(30px,8vw,68px)/1 var(--hf);margin:6px 0}.gz h4{font:700 22px var(--hf);text-transform:uppercase;color:var(--or);border-bottom:2px solid var(--or);margin:26px 0 14px}
@@ -476,6 +476,23 @@ body:not(.xin){padding-bottom:70px}.xin .zbar{display:none}}
 body.xin:has(.mod) *,body.xin:has(.mod) *::before,body.xin:has(.mod) *::after,body:has(dialog[open]) *{animation-play-state:paused!important}
 .xin .app{contain:layout style}
 @media(prefers-reduced-motion:reduce){.zfab.on,.pn.open{animation:none}.brand:hover i{transform:none}}
+/* agenda, cestino, ricerca, scheda */
+.zday{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.zday>b{min-width:62px;text-transform:capitalize}.zday.oggi>b{color:var(--or)}
+.zchip{display:inline-block;margin:2px 6px 2px 0;padding:5px 10px;border-radius:99px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:14px;cursor:pointer;text-align:left}
+.mn .riga{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--line);padding:10px 0}.mn .riga b{flex:1 1 180px;overflow-wrap:anywhere}.mn .riga small{opacity:.7}
+#zsrch,#zprv,#zed{width:min(560px,94vw);max-height:92dvh;overflow:auto;background:var(--bg);color:var(--ink);border:2px solid var(--or);border-radius:18px;padding:18px;margin:auto}
+#zsrch::backdrop,#zprv::backdrop,#zed::backdrop{background:#000b}
+#zsrch input,#zed textarea,.zf input,.zf textarea,.ztr input{width:100%;box-sizing:border-box;padding:11px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;margin:5px 0}
+.zres{display:block;width:100%;text-align:left;padding:11px 8px;border:0;border-bottom:1px solid var(--line);background:transparent;color:inherit;font:inherit;cursor:pointer}.zres:hover{background:#ff7a1a22}
+.ztr{display:grid;gap:4px;border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}#zdlg{width:min(560px,94vw)}
+.zf label{display:block;margin:8px 0;font-weight:700}.zpv img{width:100%;max-height:260px;object-fit:cover;border-radius:10px}
+.zroad{max-width:1160px;margin:18px auto;padding:18px 20px;border:2px solid var(--or);border-radius:20px;color:var(--ink)}.zrh{display:flex;justify-content:space-between;gap:10px;font:700 20px var(--hf);text-transform:uppercase;margin-bottom:22px}
+.zrb{position:relative;height:16px;border-radius:99px;background:#ffffff1c}.zrb i{display:block;height:100%;width:var(--w);border-radius:99px;background:linear-gradient(90deg,#4f6b3a,var(--or));animation:zg 1.6s cubic-bezier(.2,.8,.2,1)}
+.zrb em{position:absolute;top:-17px;left:var(--w);font-style:normal;font-size:28px;transform:translateX(-50%) scaleX(-1);animation:zc 1.6s cubic-bezier(.2,.8,.2,1)}
+@keyframes zg{from{width:0}}@keyframes zc{from{left:0}}.zmore{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.zmore span{border:1px solid var(--or);border-radius:99px;padding:4px 12px;font-size:14px}
+.zks{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:10px}.zk{border:2px solid var(--or);border-radius:14px;padding:14px;text-align:center}.zk b{display:block;font:700 34px var(--hf);color:var(--or)}
+.gzed{border-left:4px solid var(--or);padding:6px 16px;font-style:italic;white-space:normal}
+@media(prefers-reduced-motion:reduce){.zrb i,.zrb em{animation:none}}
 /* animazioni */
 .btn,.card,.nb,.zbar a{transition:transform .18s,box-shadow .18s,background-color .18s}
 .btn:active,.nb:active,.zbar a:active{transform:scale(.94)}
@@ -500,13 +517,7 @@ input,select,textarea{font-size:16px!important;max-width:100%}
 </style>
 <nav class="zbar" aria-label="Menu rapido"><a href="#/"><i>🏠</i>Home</a><a href="#/video"><i>🎬</i>Video</a><a href="#/giornale"><i>🗞️</i>Giornale</a><a href="#/collab"><i>🤝</i>Collab</a><a href="#/news"><i>📰</i>News</a></nav>
 <button class="btn zfab" id="zfab">📍 Dov’è la Panda</button>
-<dialog id="zdlg"><form id="zform"><h3>Dov’è la Panda</h3>
-<label><input type="checkbox" name="on"> Mostra il riquadro in home</label><br><br>
-<label>Luogo<input name="place" placeholder="Es. Caserta, Piazza Dante"></label>
-<label>Evento<input name="event" placeholder="Es. Raduno 4x4"></label>
-<label>Quando<input name="when" type="datetime-local"></label>
-<label>Link per info<input name="link" type="url" placeholder="https://…"></label>
-<p id="zmsg" role="status"></p><button class="btn">Pubblica</button> <button type="button" class="btn o" onclick="zdlg.close()">Chiudi</button></form></dialog>
+<dialog id="zdlg"><form id="zform"><h3>Dov’è la Panda</h3><label><input type="checkbox" name="on"> Mostra il riquadro in home</label><div id="ztp"></div><button type="button" class="btn o sm" id="ztadd">+ Aggiungi tappa</button><p><small>La prima tappa è quella “di adesso”. Ogni tappa con data sparisce da sola 12 ore dopo.</small></p><p id="zmsg" role="status"></p><button class="btn">Pubblica</button> <button type="button" class="btn o" onclick="zdlg.close()">Chiudi</button></form></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 "use strict";
@@ -753,7 +764,7 @@ function renderPublic(){
   if(!P.loaded){root.innerHTML=pHead("")+`<div class="w" style="padding:120px 20px;text-align:center;color:var(--muted)">Caricamento…</div>`;return}
   let body,meta=["",""];
   if(P.missing)body=`<section class="pg"><div class="w"><h1>Sito in allestimento</h1><p>Il database non è ancora pronto. Se sei lo staff: esegui <b>supabase-panda.sql</b> in Supabase.</p></div></section>`;
-  else if(pg==="video"){body=pVideo();meta=["Video"]}else if(pg==="panda"){body=pPanda();meta=["La Panda 141 4x4"]}else if(pg==="giornale"){body=pGiornale(r.id);meta=["Il Giornale della Panda"]}else if(pg==="offroad"){body=pOffroad();meta=["Offroad"]}else if(pg==="collab"){body=pCollab();meta=["Collaborazioni"]}else if(pg==="news"&&!r.id){body=pNews();meta=["News"]}else if(pg==="notizia"||(pg==="news"&&r.id)){body=pNotizia(r.id);const n=P.news.find(x=>x.id===r.id);meta=[n?n.title:"News",n?String(n.body||"").slice(0,150):""]}else if(pg==="contatti"){body=pContatti();meta=["Contatti"]}else{body=pHome()}
+  else if(pg==="video"){body=pVideo();meta=["Video"]}else if(pg==="panda"){body=pPanda();meta=["La Panda 141 4x4"]}else if(pg==="scheda"){body=pScheda();meta=["Scheda sponsor"]}else if(pg==="giornale"){body=pGiornale(r.id);meta=["Il Giornale della Panda"]}else if(pg==="offroad"){body=pOffroad();meta=["Offroad"]}else if(pg==="collab"){body=pCollab();meta=["Collaborazioni"]}else if(pg==="news"&&!r.id){body=pNews();meta=["News"]}else if(pg==="notizia"||(pg==="news"&&r.id)){body=pNotizia(r.id);const n=P.news.find(x=>x.id===r.id);meta=[n?n.title:"News",n?String(n.body||"").slice(0,150):""]}else if(pg==="contatti"){body=pContatti();meta=["Contatti"]}else{body=pHome()}
   const key=location.hash||"#/",anim=key!==LASTPUB;LASTPUB=key;
   root.innerHTML=`<div class="pub"><div class="sprog" id="sprog" aria-hidden="true"><div class="sp-t"></div><div class="sp-c"><div class="dust">${"<i></i>".repeat(4)}</div>${PANDA_DRIVE}</div></div>${pHead(cur)}<main id="main" class="${anim?"pgin":""}">${body}</main>${pFoot()}</div>`;
   setMeta(meta[0],meta[1]);hydrate();parallax();if(anim)countUp();if(anim&&hadPub)wipe();hadPub=true;onScrollP();
@@ -769,11 +780,11 @@ function openVideo(id){
 
 /* ======================= STAFF: base, moduli, form ======================= */
 const ADMIN="__admin__";
-const SECS=[["oggi","Oggi","today",null],["stats","Dashboard creator","dash","stats"],["video","Video e TikTok","video","video"],["news","News","news","news"],["offroad","Diario offroad","off","offroad"],["media","Media Center","media","media"],["collab","Collaborazioni","collab","collab"],["community","Community","comm","community"],["garage","Garage Panda","garage","garage"],["social","Social","social","social"],["staff","Staff","staff",ADMIN],["settings","Impostazioni","cog",ADMIN]];
-const GROUPS=[["Panoramica",["oggi","stats"]],["Contenuti",["video","news","offroad","media"]],["Business",["collab","community"]],["Panda e social",["garage","social"]],["Amministrazione",["staff","settings"]]];
+const SECS=[["oggi","Oggi","today",null],["agenda","Agenda e controlli","today",null],["strumenti","Cestino e strumenti","media",null],["stats","Dashboard creator","dash","stats"],["video","Video e TikTok","video","video"],["news","News","news","news"],["offroad","Diario offroad","off","offroad"],["media","Media Center","media","media"],["collab","Collaborazioni","collab","collab"],["community","Community","comm","community"],["garage","Garage Panda","garage","garage"],["social","Social","social","social"],["staff","Staff","staff",ADMIN],["settings","Impostazioni","cog",ADMIN]];
+const GROUPS=[["Panoramica",["oggi","agenda","stats"]],["Contenuti",["video","news","offroad","media"]],["Business",["collab","community"]],["Panda e social",["garage","social"]],["Amministrazione",["staff","settings","strumenti"]]];
 const isAdmin=()=>profile&&profile.role==="admin";
 /* Sezioni nascoste dal pannello: svuota la lista per rivederle */
-const NASCOSTE=["stats","community","social","garage","economia"];
+const NASCOSTE=["community","garage"];
 const can=id=>{const s=SECS.find(x=>x[0]===id);if(!s)return false;if(NASCOSTE.includes(id))return false;if(!s[3])return true;if(isAdmin())return true;if(s[3]===ADMIN)return false;return(profile.sections||[]).includes(s[3])};
 const hasSec=k=>isAdmin()||(profile&&(profile.sections||[]).includes(k));
 const ROLES={admin:"Admin",editor:"Editor",collaboratore:"Collaboratore"};
@@ -887,7 +898,11 @@ async function saveForm(form){
   }catch(e){btn.disabled=false;fail(e)}
 }
 async function delRow(key,id){
-  const E=ENT[key];if(!confirm("Eliminare definitivamente questa voce?"))return;
+  const E=ENT[key],useTrash=key!=="partners";
+  if(!confirm(useTrash?"Spostare nel cestino? Potrai recuperarla per 30 giorni.":"Eliminare l’azienda con contatti, prodotti e codici collegati? Non si può annullare."))return;
+  const old=(D[E.tb]||[]).find(r=>r.id===id);
+  if(useTrash&&old){const t=await sb.from("trash").insert({tbl:E.tb,rec:old,label:String(old.title||old.name||old.code||old.body||"voce").slice(0,80),deleted_by:profile.id});
+    if(t.error&&!confirm("Il cestino non è attivo (manca lo script SQL). Eliminare definitivamente?"))return;D.trash=undefined;zTL=0}
   const {error}=await sb.from(E.tb).delete().eq("id",id);if(error)throw error;
   toast("Eliminato.");await reloadTable(E.tb);if(key==="partners"){for(const t of["partner_contacts","partner_products","discount_codes","collabs"])await reloadTable(t);if(P.sel===id)P.sel=null}render();
 }
@@ -1070,7 +1085,7 @@ async function saveSettings(form){
     let v=el.type==="checkbox"?el.checked:el.value.trim();if(el.type==="number")v=v===""?"":Number(v);set(s,k,v);
   });
   if(heroPath)s.hero_image=heroPath;
-  const cur=await sb.from("site_settings").select("data").eq("id",1).single();if(cur.error)throw cur.error;if(cur.data.data.live)s.live=cur.data.data.live;else delete s.live;
+  const cur=await sb.from("site_settings").select("data").eq("id",1).single();if(cur.error)throw cur.error;for(const k of["live","stats","ed"]){if(cur.data.data[k]!==undefined)s[k]=cur.data.data[k];else delete s[k]}
   const r=await sb.from("site_settings").update({data:s,updated_at:new Date().toISOString()}).eq("id",1);if(r.error)throw r.error;
   const wh=$("#whInput").value.trim();if(wh&&!/^https:\/\/(discord|discordapp)\.com\/api\/webhooks\//.test(wh))throw new Error("Il link non sembra un webhook Discord.");
   const goals={followers:N(form.querySelector('[data-set="goal.followers"]').value),videos:N(form.querySelector('[data-set="goal.videos"]').value)};
@@ -1086,7 +1101,7 @@ function renderLogin(){
 function renderPending(){
   root.innerHTML=`<section class="login"><div class="lb"><div class="brand"><i>ZN</i><span>La Panda di Zio Nicola</span></div><h1>${profile&&profile.status==="rejected"?"Accesso non autorizzato":"Richiesta in attesa"}</h1><p>${profile&&profile.status==="rejected"?"L'admin non ha autorizzato questo account.":"Il tuo account è stato creato: l'admin deve approvarlo prima che tu possa entrare."}</p><p style="display:flex;gap:8px;flex-wrap:wrap">${profile&&profile.status==="pending"?`<button class="btn" data-recheck>Controlla di nuovo</button>`:""}<button class="btn o" data-logout>Esci</button></p></div></section>`;
 }
-const VIEWS={oggi:["Oggi","Scadenze, promemoria e cose da fare.",viewOggi],stats:["Dashboard creator","Follower, visualizzazioni, interazioni e crescita (dati inseriti da te).",viewStats],video:["Video e TikTok","Dall'idea al video pubblicato.",viewVideo],news:["News","Annunci e aggiornamenti per il sito.",viewNews],offroad:["Diario offroad","Uscite, raduni e luoghi.",viewOffroad],media:["Media Center","Foto, video e materiali.",viewMedia],collab:["Collaborazioni","CRM aziende e sponsor.",viewCollab],community:["Community","Messaggi dal sito e suggerimenti.",viewCommunity],garage:["Garage Panda","Modifiche, ricambi, costi e scadenze.",viewGarage],social:["Social","Calendario editoriale, idee e caption.",viewSocial],staff:["Staff","Account, permessi e registro modifiche.",viewStaff],settings:["Impostazioni","Home, banner, social, SEO e backup.",viewSettings]};
+const VIEWS={agenda:["Agenda e controlli","Calendario, scadenze e cose da sistemare.",()=>zAgenda()],strumenti:["Cestino e strumenti","Cestino, numeri pubblici ed esportazione dati.",()=>zTools()],oggi:["Oggi","Scadenze, promemoria e cose da fare.",viewOggi],stats:["Dashboard creator","Follower, visualizzazioni, interazioni e crescita (dati inseriti da te).",viewStats],video:["Video e TikTok","Dall'idea al video pubblicato.",viewVideo],news:["News","Annunci e aggiornamenti per il sito.",viewNews],offroad:["Diario offroad","Uscite, raduni e luoghi.",viewOffroad],media:["Media Center","Foto, video e materiali.",viewMedia],collab:["Collaborazioni","CRM aziende e sponsor.",viewCollab],community:["Community","Messaggi dal sito e suggerimenti.",viewCommunity],garage:["Garage Panda","Modifiche, ricambi, costi e scadenze.",viewGarage],social:["Social","Calendario editoriale, idee e caption.",viewSocial],staff:["Staff","Account, permessi e registro modifiche.",viewStaff],settings:["Impostazioni","Home, banner, social, SEO e backup.",viewSettings]};
 let LASTV="";
 function renderStaff(){
   if(!can(view))view="oggi";
@@ -1295,7 +1310,7 @@ async function zDisegna(o,story,noImg){
   x.fillText(m?"@"+m[1]+" · TikTok":"La Panda di Zio Nicola",w/2,ty+54);x.textAlign="left";
   return c;
 }
-document.body.insertAdjacentHTML("beforeend",`<dialog id="zpng"><h3>Immagine per i social</h3><div class="zrow"><button class="btn" data-f="0">Post 4:5</button><button class="btn o" data-f="1">Storia 9:16</button></div><div id="zprev"></div><label>Frase in evidenza <small>(metti *asterischi* attorno alle parole da colorare)</small><input id="zhl" maxlength="140"></label><p id="zpm" role="status"></p><div class="zrow"><button class="btn" id="zdl">Scarica PNG</button><button class="btn o" id="zsh">Condividi</button><button class="btn o" onclick="zpng.close()">Chiudi</button></div></dialog>`);
+document.body.insertAdjacentHTML("beforeend",`<dialog id="zpng"><h3>Immagine per i social</h3><div class="zrow"><button class="btn" data-f="0">Post 4:5</button><button class="btn o" data-f="1">Storia 9:16</button></div><div id="zprev"></div><label>Frase in evidenza <small>(metti *asterischi* attorno alle parole da colorare)</small><input id="zhl" maxlength="140"></label><label>Testo per il post <textarea id="zcap" rows="7"></textarea></label><button class="btn o sm" id="zcp">Copia testo</button><p id="zpm" role="status"></p><div class="zrow"><button class="btn" id="zdl">Scarica PNG</button><button class="btn o" id="zsh">Condividi</button><button class="btn o" onclick="zpng.close()">Chiudi</button></div></dialog>`);
 let zN=null,zC=null,zS=0,zT=0;
 async function zShow(){
   $("#zpm").textContent="Preparo l’immagine…";zC=await zDisegna(zN,zS);
@@ -1304,8 +1319,8 @@ async function zShow(){
 }
 const zBlob=()=>new Promise(r=>zC.toBlob(r,"image/png"));
 const zName=()=>String(zN.name).toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)+(zS?"-storia":"-post")+".png";
-const zOpen=o=>{zN=o;zS=0;$("#zhl").value=o.headline||"";$("#zpng").showModal();zShow()};
-document.addEventListener("input",e=>{if(e.target.id==="zhl"&&zN){zN.headline=e.target.value;clearTimeout(zT);zT=setTimeout(zShow,350)}});
+const zOpen=o=>{zN=o;zS=0;$("#zhl").value=o.headline||"";$("#zcap").value=zCapTxt(o);$("#zpng").showModal();zShow()};
+document.addEventListener("input",e=>{if(e.target.id==="zhl"&&zN){zN.headline=e.target.value;$("#zcap").value=zCapTxt(zN);clearTimeout(zT);zT=setTimeout(zShow,350)}});
 document.addEventListener("click",async e=>{
   const b=e.target.closest("[data-png],[data-lastpng],[data-pcard]");
   if(b){
@@ -1331,11 +1346,12 @@ function pGiornale(id){
   if(!k)return head+`<section class="sec"><div class="w"><div class="empty">Il primo numero esce sabato${m[zK(now)]?": la redazione ha già del materiale!":". Torna presto!"}</div></div></section>`;
   const e=m[k],i=out.indexOf(k),a=new Date(k+"T00:00"),b=new Date(a);b.setDate(b.getDate()+6);
   const S=l=>l.sort((p,q)=>q._d-p._d),ns=S(e.n),lead=ns.find(n=>n.image_path)||ns[0],rest=ns.filter(n=>n!==lead);
-  const pm=n=>n.product||n.maker?`<small>📦 ${esc([n.product,n.maker].filter(Boolean).join(" · "))}</small>`:"";
+  const ed=(SITE().ed||{})[k];zGN={k,n:out.length-i,a,b,lead};const pm=n=>n.product||n.maker?`<small>📦 ${esc([n.product,n.maker].filter(Boolean).join(" · "))}</small>`:"";
   const art=(n,j)=>`<article style="animation-delay:${j*80}ms"><span class="tag">${esc(n.category)}</span><h3><a href="#/news/${esc(n.id)}">${esc(n.title)}</a></h3>${pm(n)}<p>${esc(String(n.body||"").slice(0,170))}${(n.body||"").length>170?"…":""}</p></article>`;
-  const nav=`<div class="gzn noprint">${out[i+1]?`<a class="btn o" href="#/giornale/${out[i+1]}">← Numero prima</a>`:"<span></span>"}<button class="btn" data-print>🖨 Stampa / PDF</button>${out[i-1]?`<a class="btn o" href="#/giornale/${out[i-1]}">Numero dopo →</a>`:"<span></span>"}</div>`;
+  const nav=`<div class="gzn noprint">${out[i+1]?`<a class="btn o" href="#/giornale/${out[i+1]}">← Numero prima</a>`:"<span></span>"}<button class="btn" data-print>🖨 Stampa / PDF</button><button class="btn o" data-gcover>🖼 Copertina PNG</button>${zIsAdm()?`<button class="btn o" data-ged="${k}">✍️ Editoriale</button>`:""}${out[i-1]?`<a class="btn o" href="#/giornale/${out[i-1]}">Numero dopo →</a>`:"<span></span>"}</div>`;
   return head+`<section class="sec"><div class="w">${nav}<div class="gz"><div class="gzm"><small>Edizione n° ${out.length-i} · dal ${zD(a)} al ${zD(b)}</small><h2>IL GIORNALE DELLA PANDA</h2><small>Tutto quello che è successo sulla Panda 4x4 di Zio Nicola</small></div>
   ${lead?`<div class="gzl"><div>${lead.image_path?`<div class="im" ${bg(lead.image_path)}></div>`:""}</div><article><span class="tag">In primo piano</span><h2><a href="#/news/${esc(lead.id)}">${esc(lead.title)}</a></h2>${pm(lead)}<p>${esc(String(lead.body||"").slice(0,420))}</p></article></div>`:""}
+  ${ed?`<h4>L’editoriale</h4><div class="gzed">${esc(ed).replace(/\n/g,"<br>")}</div>`:""}
   ${rest.length?`<h4>Le notizie</h4><div class="gzc">${rest.map(art).join("")}</div>`:""}
   ${e.v.length?`<h4>In video</h4><ul>${S(e.v).map(v=>`<li><b>${esc(v.title)}</b> <small>${esc(v.category||"")}</small>${safeUrl(v.tiktok_url)?` <a href="${esc(safeUrl(v.tiktok_url))}" target="_blank" rel="noopener">Guarda ↗</a>`:""}</li>`).join("")}</ul>`:""}
   ${e.o.length?`<h4>Sulle strade</h4><ul>${S(e.o).map(o=>`<li><b>${esc(o.title)}</b> ${o.place?"📍 "+esc(o.place):""} <small>${esc(zD(o._d))}</small></li>`).join("")}</ul>`:""}
@@ -1346,42 +1362,137 @@ function zDash(){
   const mn=$(".mn");if(!mn)return;
   const t=mn.querySelector(".top");
   if(view==="news"&&t)t.insertAdjacentHTML("afterend",`<div class="zhint">🖼 <span><b>Immagine per Instagram e TikTok:</b> compila Prodotto e Produttore nella news, poi premi <b>🖼 PNG</b> accanto a lei nell’elenco.</span><button class="btn sm" data-lastpng>PNG dell’ultima news</button></div>`);
+  const us=$(".usr");if(us&&!us.querySelector("[data-zs]"))us.insertAdjacentHTML("afterbegin",'<button class="btn o sm" data-zs aria-label="Cerca (tasto /)">🔍</button>');
   const sb=$(".sb");if(sb)sb.insertAdjacentHTML("beforeend",`<a class="zsite" href="#/" target="_blank" rel="noopener">↗ Vai al sito</a>`);
 }
 let zSc=0;addEventListener("scroll",()=>{if(zSc||document.body.classList.contains("xin"))return;zSc=requestAnimationFrame(()=>{zSc=0;const h=document.querySelector(".ph");if(h)h.classList.toggle("sc",scrollY>12)})},{passive:true});
+/* === AGENDA, CESTINO, RICERCA, TAPPE, SCHEDA SPONSOR === */
+const zIsAdm=()=>!!(session&&profile&&profile.status==="active"&&isAdmin());
+const zRead=async()=>{const r=await sb.from("site_settings").select("data").eq("id",1).single();if(r.error)throw r.error;return r.data.data||{}};
+async function zSave(fn){const d=await zRead();fn(d);const r=await sb.from("site_settings").update({data:d,updated_at:new Date().toISOString()}).eq("id",1).select("id");if(r.error||!r.data.length)throw 1;P.site=d;return d}
+const zTappe=l=>{l=l||{};const t=Array.isArray(l.tappe)?l.tappe:(l.place||l.event?[{place:l.place,event:l.event,when:l.when,link:l.link}]:[]);const now=Date.now();return t.filter(x=>x&&(x.place||x.event)&&(!x.when||new Date(x.when).getTime()+12*36e5>=now)).sort((a,b)=>(a.when?new Date(a.when):0)-(b.when?new Date(b.when):0))};
+const zNum=v=>v||v===0?Number(v).toLocaleString("it-IT"):"—";
+/* caption pronta per il post */
+function zCapTxt(o){
+  const clean=String(o.headline||"").replace(/\*/g,""),lib=(D.caption_library||[]).find(x=>x.kind==="hashtags"),mk=String(o.maker||"").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"");
+  const tags=(lib&&lib.body?lib.body.trim():"#lapandadizionicola #panda4x4 #fiatpanda #offroad #4x4")+(mk?" #"+mk:"");
+  const head={RECENSIONE:"✅ Recensione",PRODOTTO:"📦 Prodotto provato",COLLABORAZIONE:"🤝 Nuova collaborazione"}[o.tag]||"🚙 Novità";
+  return `${head}: ${o.name}${o.maker?" di "+o.maker:""}\n\n${clean}\n\n${o.price?"💶 "+o.price+"\n":""}Dalla Panda 4x4 di Zio Nicola.\n\n${tags}`;
+}
+/* agenda */
+let zCal=0;
+function zEvents(a,b){
+  const E=[],now=new Date(),add=(d,t,txt,key,id)=>{if(!d)return;const dt=new Date(String(d).length===10?d+"T12:00":d);if(!isNaN(dt)&&dt>=a&&dt<b)E.push({d:dt,t,txt,key,id})};
+  (D.outings||[]).forEach(o=>add(o.outing_on,"🚙",o.title,"outings",o.id));
+  (D.partner_products||[]).forEach(p=>{if(p.status!=="recensito")add(p.review_due,"⏰","Recensione: "+p.name,"partner_products",p.id)});
+  (D.news||[]).forEach(n=>{if(n.published&&n.publish_at&&new Date(n.publish_at)>now)add(n.publish_at,"📰","Esce: "+n.title,"news",n.id)});
+  (D.videos||[]).forEach(v=>{if(v.published&&v.publish_at&&new Date(v.publish_at)>now)add(v.publish_at,"🎬","Esce: "+v.title,"videos",v.id)});
+  (D.social_posts||[]).forEach(p=>add(p.planned_on,"📣",(p.platform?p.platform+": ":"")+p.title,"social_posts",p.id));
+  (D.garage_deadlines||[]).forEach(g=>add(g.due_on,"🔧",g.title,"garage_deadlines",g.id));
+  zTappe((SITE().live||{})).forEach(t=>add(t.when,"📍",(t.place||"")+(t.event?" · "+t.event:"")));
+  for(let d=new Date(a);d<b;d.setDate(d.getDate()+1))if(d.getDay()===6)add(new Date(d.getFullYear(),d.getMonth(),d.getDate(),12),"🗞","Esce il Giornale della Panda");
+  return E;
+}
+function zChecks(){
+  const c=[],now=new Date(),add=(k,id,t,w)=>c.push({k,id,t,w});
+  (D.news||[]).forEach(n=>{if(!n.image_path)add("news",n.id,n.title,"news senza foto");if((n.product||n.maker)&&!(n.product&&n.maker))add("news",n.id,n.title,"manca prodotto o produttore");if(!n.published&&now-new Date(n.created_at)>14*864e5)add("news",n.id,n.title,"bozza ferma da più di 14 giorni")});
+  (D.partner_products||[]).forEach(p=>{if(!p.image_path)add("partner_products",p.id,p.name,"prodotto senza foto (serve per l’immagine social)");if(p.status!=="recensito"&&p.review_due&&new Date(p.review_due)<now)add("partner_products",p.id,p.name,"recensione in ritardo")});
+  (D.videos||[]).forEach(v=>{if(v.published&&!v.tiktok_url)add("videos",v.id,v.title,"online senza link TikTok")});
+  return c;
+}
+function zAgenda(){
+  const now=new Date(),m0=new Date(now.getFullYear(),now.getMonth()+zCal,1),m1=new Date(m0.getFullYear(),m0.getMonth()+1,1),by={};
+  zEvents(m0,m1).sort((p,q)=>p.d-q.d).forEach(e=>(by[e.d.toDateString()]=by[e.d.toDateString()]||[]).push(e));
+  const days=Object.keys(by).map(k=>`<div class="zday ${k===now.toDateString()?"oggi":""}"><b>${esc(new Date(k).toLocaleDateString("it-IT",{weekday:"short",day:"numeric"}))}</b><div>${by[k].map(e=>`<${e.key?'button':'span'} class="zchip" ${e.key?`data-edit="${e.key}|${e.id}"`:""}>${e.t} ${esc(e.txt)}</${e.key?'button':'span'}>`).join("")}</div></div>`).join("");
+  const ch=zChecks();
+  return `<div class="card"><div class="zrow" style="justify-content:space-between;align-items:center"><button class="btn o sm" data-cal="-1">←</button><b style="text-transform:capitalize">${esc(m0.toLocaleDateString("it-IT",{month:"long",year:"numeric"}))}</b><span><button class="btn o sm" data-cal="0">Oggi</button> <button class="btn o sm" data-cal="1">→</button></span></div>${days||"<p>Niente in programma questo mese.</p>"}</div>
+  <div class="card" style="margin-top:16px"><h3>Controllo qualità</h3>${ch.length?ch.map(x=>`<div class="riga"><b>${esc(x.t)}</b><small>${esc(x.w)}</small><button class="btn o sm" data-edit="${x.k}|${x.id}">Correggi</button></div>`).join(""):"<p>✅ Tutto in ordine.</p>"}</div>`;
+}
+/* cestino, numeri pubblici, esportazione */
+let zTL=0;
+async function zLoadTrash(){zTL=1;const r=await sb.from("trash").select("*").order("deleted_at",{ascending:false}).limit(200);
+  if(r.error){D.trash=null;D.trashErr=true}else{D.trashErr=false;D.trash=r.data||[];if(isAdmin())sb.from("trash").delete().lt("deleted_at",new Date(Date.now()-30*864e5).toISOString()).then(()=>{})}render()}
+const zCsv=rows=>{const cols=[...new Set(rows.flatMap(r=>Object.keys(r)))],q=v=>{let s=v==null?"":typeof v==="object"?JSON.stringify(v):String(v);if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};return "\ufeff"+[cols.join(";"),...rows.map(r=>cols.map(c=>q(r[c])).join(";"))].join("\r\n")};
+function zTools(){
+  const S=SITE().stats||{},tr=(D.trash||[]).filter(r=>Date.now()-new Date(r.deleted_at)<30*864e5);
+  const lab=t=>{const e=Object.values(ENT).find(x=>x.tb===t);return e?e.lab:t};
+  const trash=D.trashErr?"<p>Il cestino non è attivo: esegui lo script SQL.</p>":D.trash===undefined?"<p>Carico…</p>":tr.length?tr.map(r=>`<div class="riga"><b>${esc(r.label)}</b><small>${esc(lab(r.tbl))} · ${fmtD(r.deleted_at)}</small><button class="btn o sm" data-trs="${r.id}">Ripristina</button><button class="btn d sm" data-trd="${r.id}" aria-label="Elimina per sempre">✕</button></div>`).join(""):"<p>Il cestino è vuoto. Le voci eliminate restano qui 30 giorni.</p>";
+  if(D.trash===undefined&&!zTL)zLoadTrash();
+  const ex=[["news","News"],["videos","Video"],["partners","Aziende"],["partner_products","Prodotti"],["outings","Uscite"],["social_posts","Post social"]].filter(([t])=>D[t]);
+  const num=isAdmin()?`<form id="zstForm" class="zf"><label>Follower<input name="followers" type="number" min="0" value="${esc(S.followers||"")}"></label><label>Obiettivo<input name="goal" type="number" min="1" value="${esc(S.goal||5000)}"></label><label>Visualizzazioni medie<input name="views" type="number" min="0" value="${esc(S.views||"")}"></label><label>Cosa offri agli sponsor (una voce per riga)<textarea name="offer" rows="5">${esc(S.offer||"")}</textarea></label><button class="btn">Salva numeri</button> <small id="zstm"></small></form>`:"<p>Solo gli admin possono modificare i numeri.</p>";
+  return `<div class="card"><h3>Cestino</h3>${trash}</div>
+  <div class="card" style="margin-top:16px"><h3>Numeri pubblici</h3><p>Compaiono in home (“Strada verso l’obiettivo”) e nella scheda sponsor.</p>${num}<p><a class="btn o sm" href="#/scheda" target="_blank">Apri la scheda sponsor</a></p></div>
+  <div class="card" style="margin-top:16px"><h3>Esporta i dati</h3><p>File CSV apribili con Excel, per avere una copia di sicurezza.</p><div class="zrow">${ex.map(([t,n])=>`<button class="btn o sm" data-exp="${t}">${n} (${D[t].length})</button>`).join("")||"<small>Nessun dato disponibile.</small>"}</div></div>`;
+}
+/* ricerca unica */
+document.body.insertAdjacentHTML("beforeend",`<dialog id="zsrch"><input id="zsq" placeholder="Cerca news, video, prodotti, aziende…" autocomplete="off" aria-label="Cerca"><div id="zsr"></div><button class="btn o" onclick="zsrch.close()">Chiudi</button></dialog>
+<dialog id="zprv"><div id="zprc"></div><button class="btn o" onclick="zprv.close()">Chiudi anteprima</button></dialog>
+<dialog id="zed"><form id="zedForm"><h3>Editoriale del numero</h3><textarea name="t" rows="8" maxlength="1500" placeholder="Due righe dal direttore: cosa è successo questa settimana…"></textarea><p id="zedm" role="status"></p><button class="btn">Salva</button> <button type="button" class="btn o" onclick="zed.close()">Chiudi</button></form></dialog>`);
+const ZS=[["news","title","📰"],["videos","title","🎬"],["partner_products","name","📦"],["partners","name","🏢"],["outings","title","🚙"],["social_posts","title","📣"]];
+function zFind(q){q=q.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");if(q.length<2)return"";
+  const out=ZS.flatMap(([t,f,i])=>(D[t]||[]).filter(r=>(String(r[f]||"")+" "+(r.product||"")+" "+(r.maker||"")).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").includes(q)).slice(0,5).map(r=>`<button class="zres" data-edit="${t}|${r.id}">${i} ${esc(r[f])}</button>`));
+  return out.join("")||"<p>Nessun risultato.</p>"}
+/* giornale: ultimo numero visualizzato (per copertina) */
+let zGN=null;
+/* scheda sponsor */
+function pScheda(){
+  const S=SITE().stats||{},offer=(S.offer||"Video dedicato su TikTok con il tuo prodotto in azione\nProva e recensione sulla Panda 4x4\nPost e storia con immagine dedicata\nMenzione nel Giornale della Panda, ogni sabato\nScheda nella pagina Collaborazioni del sito").split("\n").filter(Boolean),cl=(P.collabs||[]).map(c=>c.name).filter(Boolean);
+  const k=(n,l)=>`<div class="zk"><b>${n}</b><span>${l}</span></div>`;
+  return `<section class="pg"><div class="w"><div class="kick">Per le aziende</div><h1>Scheda sponsor</h1><p>La Panda 4x4 di Zio Nicola: una community appassionata di fuoristrada, divertimento e prodotti provati sul campo.</p></div></section>
+  <section class="sec"><div class="w gz"><div class="zks">${k(zNum(S.followers),"follower su TikTok")}${k(zNum(S.views),"visualizzazioni medie")}${k(zNum((P.videos||[]).length),"video online")}${k(zNum(cl.length),"collaborazioni")}</div>
+  <h4>Cosa offriamo</h4><ul>${offer.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+  ${cl.length?`<h4>Hanno già collaborato</h4><p>${cl.map(esc).join(" · ")}</p>`:""}
+  <h4>Contatti</h4><p>Scrivici dalla pagina <a href="#/contatti">Contatti</a> o su TikTok.</p>
+  <p class="noprint"><button class="btn" data-print>🖨 Stampa / Salva PDF</button></p></div></section>`;
+}
 /* === MIGLIORIE === */
 {
-const head=pHead,home=pHome,all=render,staff=renderStaff;
-const fab=()=>$("#zfab").classList.toggle("on",!!(proute().staff&&session&&profile&&profile.status==="active"&&isAdmin()));
-pHead=c=>{const l=SITE().live||{},pill=l.on&&l.place?`<a class="zpill" href="#/" title="Dov’è la Panda"><span class="zdot"></span>${esc(l.place)}</a>`:"";return head(c).replace('<nav class="pn"',pill+'<nav class="pn"').replace("</nav>",'</nav><a class="zstaff" href="#staff" aria-label="Login staff">🔒<span class="zl"> Login</span> staff</a>')};
+const head=pHead,home=pHome,all=render,staff=renderStaff,of=openForm;
+const fab=()=>$("#zfab").classList.toggle("on",!!(proute().staff&&zIsAdm()));
+const when=w=>w?new Date(w).toLocaleString("it-IT",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}):"";
+pHead=c=>{const L=SITE().live||{},T=L.on?zTappe(L):[],pill=T.length?`<a class="zpill" href="#/" title="Dov’è la Panda"><span class="zdot"></span>${esc(T[0].place||T[0].event)}</a>`:"";return head(c).replace('<nav class="pn"',pill+'<nav class="pn"').replace("</nav>",'</nav><a class="zstaff" href="#staff" aria-label="Login staff">🔒<span class="zl"> Login</span> staff</a>')};
 pHome=()=>{
-  const l=SITE().live||{};let box="";
-  if(l.on&&(l.place||l.event)){
-    const q=l.when?new Date(l.when).toLocaleString("it-IT",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}):"";
-    box=`<div style="padding:0 16px"><div class="zlive"><div><span class="zdot"></span>Dov’è la Panda<h2>${esc(l.place||l.event)}</h2><div>${esc([l.place?l.event:"",q].filter(Boolean).join(", "))}</div></div><div>${l.place?`<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.place)}">Apri la mappa</a> `:""}${safeUrl(l.link)?`<a class="btn o" target="_blank" rel="noopener" href="${esc(safeUrl(l.link))}">Info evento</a>`:""}</div></div></div>`;
-  }
-  const t=[l.on&&l.place?"📍 "+l.place:"",...(P.news||[]).slice(0,4).map(n=>n.title)].filter(Boolean);
-  const tape=t.length?`<div class="ztape"><span>${t.map(esc).join(" 🚙 ")}</span></div>`:"";
-  return home().replace("</section>",()=>"</section>"+tape+box);
+  const L=SITE().live||{},T=L.on?zTappe(L):[],S=SITE().stats||{};let box="",road="";
+  if(T.length){const t=T[0];box=`<div style="padding:0 16px"><div class="zlive"><div><span class="zdot"></span>Dov’è la Panda<h2>${esc(t.place||t.event)}</h2><div>${esc([t.place?t.event:"",when(t.when)].filter(Boolean).join(", "))}</div></div><div>${t.place?`<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(t.place)}">Apri la mappa</a> `:""}${safeUrl(t.link)?`<a class="btn o" target="_blank" rel="noopener" href="${esc(safeUrl(t.link))}">Info evento</a>`:""}</div>${T.length>1?`<div class="zmore"><b>Prossime tappe</b>${T.slice(1,4).map(x=>`<span>📍 ${esc(x.place||x.event)}${x.when?" · "+esc(new Date(x.when).toLocaleDateString("it-IT",{day:"numeric",month:"short"})):""}</span>`).join("")}</div>`:""}</div></div>`}
+  if(S.followers&&S.goal){const pc=Math.min(100,Math.round(S.followers/S.goal*100)),tk=safeUrl((SITE().socials||{}).tiktok);road=`<div style="padding:0 16px"><div class="zroad"><div class="zrh"><b>Strada verso i ${zNum(S.goal)} follower</b><span>${zNum(S.followers)} · ${pc}%</span></div><div class="zrb"><i style="--w:${pc}%"></i><em style="--w:${pc}%">🚙</em></div><small>Ogni follower fa avanzare la Panda. ${tk?`<a href="${esc(tk)}" target="_blank" rel="noopener">Seguici su TikTok</a>`:""}</small></div></div>`}
+  const t=[T.length?"📍 "+(T[0].place||T[0].event):"",...(P.news||[]).slice(0,4).map(n=>n.title)].filter(Boolean),tape=t.length?`<div class="ztape"><span>${t.map(esc).join(" 🚙 ")}</span></div>`:"";
+  return home().replace("</section>",()=>"</section>"+tape+box+road);
 };
 render=()=>{all();fab()};
 renderStaff=()=>{staff();fab();zDash()};
-const read=async()=>{const r=await sb.from("site_settings").select("data").eq("id",1).single();if(r.error)throw r.error;return r.data.data||{}};
-$("#zfab").onclick=async()=>{
-  const f=$("#zform");f.reset();$("#zmsg").textContent="";
-  try{const l=(await read()).live||{};for(const k of ["place","event","when","link"])f.elements[k].value=l[k]||"";f.elements.on.checked=!!l.on;$("#zdlg").showModal()}
-  catch(e){toast("Non riesco a leggere i dati. Riprova.")}
-};
+openForm=(k,id,d)=>{of(k,id,d);if(["news","partner_products","videos"].includes(k)){const b=document.querySelector("#entForm button[type=submit]");if(b)b.insertAdjacentHTML("beforebegin",'<button type="button" class="btn o" data-prev>👁 Anteprima</button>')}};
+const tpRow=(t={})=>`<div class="ztr"><input name="place" placeholder="Luogo" value="${esc(t.place||"")}"><input name="event" placeholder="Evento" value="${esc(t.event||"")}"><input name="when" type="datetime-local" aria-label="Quando" value="${esc(t.when||"")}"><input name="link" type="url" placeholder="Link info (https://…)" value="${esc(t.link||"")}"><button type="button" class="btn o sm" data-trm>Togli tappa</button></div>`;
+$("#zfab").onclick=async()=>{try{const L=await zRead();const l=L.live||{},T=Array.isArray(l.tappe)?l.tappe:zTappe(l);$("#zform").elements.on.checked=!!l.on;$("#ztp").innerHTML=(T.length?T:[{}]).map(tpRow).join("");$("#zmsg").textContent="";$("#zdlg").showModal()}catch(e){toast("Non riesco a leggere i dati. Riprova.")}};
 $("#zform").onsubmit=async e=>{
-  e.preventDefault();const f=e.target,live={on:f.elements.on.checked};
-  for(const k of ["place","event","when","link"])live[k]=f.elements[k].value.trim();
-  try{
-    const data={...(await read()),live};
-    const r=await sb.from("site_settings").update({data,updated_at:new Date().toISOString()}).eq("id",1).select("id");
-    if(r.error||!r.data.length)throw 1;
-    P.site=data;$("#zdlg").close();toast("Pubblicato!");
-  }catch(x){$("#zmsg").textContent="Non salvato. Controlla di essere collegato come admin."}
+  e.preventDefault();const f=e.target,tappe=[...f.querySelectorAll(".ztr")].map(r=>{const g=n=>r.querySelector(`[name=${n}]`).value.trim();return{place:g("place"),event:g("event"),when:g("when"),link:g("link")}}).filter(t=>t.place||t.event);
+  try{await zSave(d=>{d.live={on:f.elements.on.checked,tappe}});$("#zdlg").close();toast("Pubblicato!");render()}catch(x){$("#zmsg").textContent="Non salvato. Controlla di essere collegato come admin."}
 };
+document.addEventListener("submit",async e=>{
+  const f=e.target;
+  if(f.id==="zstForm"){e.preventDefault();const g=n=>f.elements[n].value.trim();try{await zSave(d=>{d.stats={followers:+g("followers")||0,goal:+g("goal")||5000,views:+g("views")||0,offer:g("offer")}});$("#zstm").textContent="Salvato.";render()}catch(x){$("#zstm").textContent="Non salvato."}}
+  if(f.id==="zedForm"){e.preventDefault();const k=zGN&&zGN.k;if(!k)return;try{await zSave(d=>{d.ed=Object.assign({},d.ed,{[k]:f.elements.t.value.trim()})});$("#zed").close();render()}catch(x){$("#zedm").textContent="Non salvato. Serve il collegamento come admin."}}
+});
+document.addEventListener("click",async e=>{
+  const T=s=>e.target.closest(s);let b;
+  if(b=T("[data-cal]")){zCal=b.dataset.cal==="0"?0:zCal+ +b.dataset.cal;render();return}
+  if(T("[data-zs]")){$("#zsrch").showModal();$("#zsq").value="";$("#zsr").innerHTML="";$("#zsq").focus();return}
+  if(T("#zsr [data-edit]")){$("#zsrch").close();return}
+  if(T("#ztadd")){if($("#ztp").children.length<6)$("#ztp").insertAdjacentHTML("beforeend",tpRow());return}
+  if(b=T("[data-trm]")){b.closest(".ztr").remove();return}
+  if(b=T("[data-trs]")){const r=(D.trash||[]).find(x=>x.id===b.dataset.trs);if(!r)return;const t=await sb.from(r.tbl).insert(r.rec);if(t.error){toast("Non riesco a ripristinare: l’elemento collegato non esiste più.");return}await sb.from("trash").delete().eq("id",r.id);await reloadTable(r.tbl);D.trash=undefined;zTL=0;toast("Ripristinata.");render();return}
+  if(b=T("[data-trd]")){if(!confirm("Eliminare per sempre?"))return;await sb.from("trash").delete().eq("id",b.dataset.trd);D.trash=undefined;zTL=0;render();return}
+  if(b=T("[data-exp]")){const rows=D[b.dataset.exp]||[],a=document.createElement("a");a.href=URL.createObjectURL(new Blob([zCsv(rows)],{type:"text/csv;charset=utf-8"}));a.download=b.dataset.exp+"-"+iso(new Date())+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return}
+  if(T("#zcp")){const c=$("#zcap");c.select();try{await navigator.clipboard.writeText(c.value)}catch(x){document.execCommand("copy")}toast("Testo copiato.");return}
+  if(T("[data-gcover]")&&zGN){const g=zGN;zOpen({tag:"EDIZIONE N° "+g.n,name:"Il Giornale della Panda",maker:"Dal "+zD(g.a)+" al "+zD(g.b),headline:g.lead?g.lead.title:"Tutte le notizie della settimana",image:g.lead&&g.lead.image_path,price:""});return}
+  if(b=T("[data-ged]")){$("#zedForm").elements.t.value=(SITE().ed||{})[b.dataset.ged]||"";$("#zedm").textContent="";$("#zed").showModal();return}
+  if(T("[data-prev]")){
+    const f=$("#entForm"),fd=new FormData(f),g=k=>fd.get(k)||"",fl=f.querySelector("input[type=file]"),cur=g("image_path__cur")||g("thumb_path__cur"),img=fl&&fl.files[0]?URL.createObjectURL(fl.files[0]):cur?pubUrl(cur):"";
+    const st=fd.get("published")?(g("publish_at")&&new Date(g("publish_at"))>new Date()?"Programmata: "+new Date(g("publish_at")).toLocaleString("it-IT"):"Online subito"):"Bozza: non visibile sul sito";
+    $("#zprc").innerHTML=`<small class="tag">${esc(st)}</small><article class="zpv">${img?`<img src="${esc(img)}" alt="">`:""}<span class="tag">${esc(g("category")||"")}</span><h3>${esc(g("title")||g("name"))}</h3>${g("product")||g("maker")?`<small>📦 ${esc([g("product"),g("maker")].filter(Boolean).join(" · "))}</small>`:""}${g("price")?`<small>💶 ${esc(g("price"))}</small>`:""}<p>${esc(g("body")||g("description")||g("headline")||g("notes")).replace(/\n/g,"<br>")}</p></article>`;
+    $("#zprv").showModal();return}
+});
+document.addEventListener("input",e=>{if(e.target.id==="zsq")$("#zsr").innerHTML=zFind(e.target.value)});
+document.addEventListener("keydown",e=>{if(e.key==="/"&&document.body.classList.contains("xin")&&session&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&!document.querySelector("dialog[open],#mod")){e.preventDefault();$("#zsrch").showModal();$("#zsq").focus()}});
 document.addEventListener("click",e=>{const d=e.target.closest(".hero .drive, .trl .drive");if(d&&d.animate)d.animate([{translate:"0 0",rotate:"0deg"},{translate:"0 -45px",rotate:"-14deg"},{translate:"0 0",rotate:"0deg"}],800)});
 }
 (async function start(){

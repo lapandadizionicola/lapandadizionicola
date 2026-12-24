@@ -309,3 +309,19 @@ create policy "panda file: lettura pubblica immagini" on storage.objects for sel
 -- DOPO LA REGISTRAZIONE: diventa amministratore (cambia l'email con la TUA)
 --   update public.profiles set role='admin', status='active' where email='latua@email.it';
 -- =====================================================================
+
+-- ---------- CESTINO (le voci eliminate restano 30 giorni) ----------
+create table if not exists public.trash (
+  id uuid primary key default gen_random_uuid(),
+  tbl text not null, label text, rec jsonb not null,
+  deleted_by uuid, deleted_at timestamptz not null default now());
+alter table public.trash enable row level security;
+drop policy if exists "cestino: staff inserisce" on public.trash;
+create policy "cestino: staff inserisce" on public.trash for insert to authenticated with check (public.is_active());
+drop policy if exists "cestino: staff vede" on public.trash;
+create policy "cestino: staff vede" on public.trash for select to authenticated using (public.is_active() and (deleted_by = auth.uid() or public.is_admin()));
+drop policy if exists "cestino: gestione" on public.trash;
+create policy "cestino: gestione" on public.trash for delete to authenticated using (public.is_active() and (deleted_by = auth.uid() or public.is_admin()));
+revoke all on public.trash from anon;
+grant select, insert, delete on public.trash to authenticated;
+notify pgrst, 'reload schema';
