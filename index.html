@@ -1447,10 +1447,14 @@ function pScheda(){
 }
 /* === MIGLIORIE === */
 {
-const head=pHead,home=pHome,all=render,staff=renderStaff,of=openForm;
+const head=pHead,home=pHome,all=render,staff=renderStaff,of=openForm,vid=pVideo;
 const fab=()=>$("#zfab").classList.toggle("on",!!(proute().staff&&zIsAdm()));
 const when=w=>w?new Date(w).toLocaleString("it-IT",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}):"";
 pHead=c=>{const L=SITE().live||{},T=L.on?zTappe(L):[],pill=T.length?`<a class="zpill" href="#/" title="Dov’è la Panda"><span class="zdot"></span>${esc(T[0].place||T[0].event)}</a>`:"";return head(c).replace('<nav class="pn"',pill+'<nav class="pn"').replace("</nav>",'</nav><a class="zstaff" href="#staff" aria-label="Login staff">🔒<span class="zl"> Login</span> staff</a>')};
+pVideo=()=>{
+  const h=vid(),m=/tiktok\.com\/@([\w.]+)/.exec((SITE().socials||{}).tiktok||"");if(!m)return h;
+  return h.replace("</section>",()=>`</section><section class="sec" style="padding-bottom:0"><div class="w"><div class="zlive" style="margin:0"><div><span class="zdot"></span>Direttamente da TikTok<h2 style="font-size:clamp(24px,5vw,36px)">Gli ultimi video</h2><small>Si aggiornano da soli quando pubblichi su TikTok. Caricandoli accetti i contenuti e i cookie di TikTok.</small></div><div id="ztt"><button class="btn" data-tt="${esc(m[1])}">Carica i video da TikTok</button></div></div></div></section>`);
+};
 pHome=()=>{
   const L=SITE().live||{},T=L.on?zTappe(L):[],S=SITE().stats||{};let box="",road="";
   if(T.length){const t=T[0];box=`<div style="padding:0 16px"><div class="zlive"><div><span class="zdot"></span>Dov’è la Panda<h2>${esc(t.place||t.event)}</h2><div>${esc([t.place?t.event:"",when(t.when)].filter(Boolean).join(", "))}</div></div><div>${t.place?`<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(t.place)}">Apri la mappa</a> `:""}${safeUrl(t.link)?`<a class="btn o" target="_blank" rel="noopener" href="${esc(safeUrl(t.link))}">Info evento</a>`:""}</div>${T.length>1?`<div class="zmore"><b>Prossime tappe</b>${T.slice(1,4).map(x=>`<span>📍 ${esc(x.place||x.event)}${x.when?" · "+esc(new Date(x.when).toLocaleDateString("it-IT",{day:"numeric",month:"short"})):""}</span>`).join("")}</div>`:""}</div></div>`}
@@ -1477,6 +1481,7 @@ document.addEventListener("click",async e=>{
   if(b=T("[data-cal]")){zCal=b.dataset.cal==="0"?0:zCal+ +b.dataset.cal;render();return}
   if(T("[data-zs]")){$("#zsrch").showModal();$("#zsq").value="";$("#zsr").innerHTML="";$("#zsq").focus();return}
   if(T("#zsr [data-edit]")){$("#zsrch").close();return}
+  if(b=T("[data-tt]")){const u=b.dataset.tt.replace(/[^\w.]/g,"");$("#ztt").innerHTML=`<blockquote class="tiktok-embed" cite="https://www.tiktok.com/@${u}" data-unique-id="${u}" data-embed-type="creator" style="max-width:780px;min-width:288px"><section><a target="_blank" rel="noopener" href="https://www.tiktok.com/@${u}?refer=creator_embed">@${u}</a></section></blockquote>`;const sc=document.createElement("script");sc.src="https://www.tiktok.com/embed.js";sc.async=true;document.body.appendChild(sc);return}
   if(T("#ztadd")){if($("#ztp").children.length<6)$("#ztp").insertAdjacentHTML("beforeend",tpRow());return}
   if(b=T("[data-trm]")){b.closest(".ztr").remove();return}
   if(b=T("[data-trs]")){const r=(D.trash||[]).find(x=>x.id===b.dataset.trs);if(!r)return;const t=await sb.from(r.tbl).insert(r.rec);if(t.error){toast("Non riesco a ripristinare: l’elemento collegato non esiste più.");return}await sb.from("trash").delete().eq("id",r.id);await reloadTable(r.tbl);D.trash=undefined;zTL=0;toast("Ripristinata.");render();return}
